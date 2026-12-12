@@ -112,6 +112,8 @@ export interface WorkVariant {
   videoPreviewUrl: string | null;
   /** True when videoUrl keeps its soundtrack (detail page offers unmute). */
   videoHasAudio: boolean;
+  /** YouTube video id (MV series): played with the YouTube player. */
+  youtubeVideoId: string | null;
   offers: WorkOffer[];
 }
 
@@ -181,6 +183,8 @@ export interface WorkListItem {
   slides?: WorkCardSlide[];
   /** Present when the primary variant is a video (Motion series). */
   video?: WorkCardVideo;
+  /** YouTube video id when the work is a music video (MV series). */
+  youtubeVideoId?: string | null;
 }
 
 export interface WorkCardVideo {
@@ -281,6 +285,7 @@ export interface WorkVariantRow {
   video_storage_key: string | null;
   video_preview_storage_key: string | null;
   video_has_audio: boolean | null;
+  youtube_video_id?: string | null;
 }
 
 export interface WorkOfferRow {

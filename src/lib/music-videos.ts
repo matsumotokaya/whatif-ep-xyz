@@ -1,10 +1,10 @@
 // WHATIF music videos published on YouTube (https://www.youtube.com/@WHATIF-u3t).
-// Each one is built on an Episode artwork. The list is maintained here by
-// hand: add an entry when a new MV goes public (newest first). How to add one
-// is in docs/MV.md; the production records live in the gen-video repository
-// (projects/whatif/<date>_<slug>-mv/release/).
-
-import type { GallerySeries } from "@/lib/types";
+// Each one is also a work in the "mv" series (so it can be saved and picked
+// for Recommend); the work's variant carries the YouTube id. This list adds
+// what the database does not hold: the English title, a one-line summary, the
+// length and the Episode artwork the video is built on. Keep the two in step
+// (newest first here); docs/MV.md has the steps. Production records live in
+// the gen-video repository (projects/whatif/<date>_<slug>-mv/release/).
 
 export interface MusicVideo {
   /** 11-character YouTube video id. */
@@ -70,17 +70,10 @@ export const MUSIC_VIDEOS: MusicVideo[] = [
 export const MUSIC_VIDEO_SLUG = "mv";
 export const MUSIC_VIDEO_CHANNEL_URL = "https://www.youtube.com/@WHATIF-u3t";
 
-// The MV page is a gallery mode alongside the database series.
-export const MUSIC_VIDEO_SERIES: GallerySeries = {
-  id: MUSIC_VIDEO_SLUG,
-  slug: MUSIC_VIDEO_SLUG,
-  name: "MV",
-  routeBase: `/works/${MUSIC_VIDEO_SLUG}`,
-  numberPadding: 4,
-  sortOrder: 1000,
-  isPublic: true,
-  workCount: MUSIC_VIDEOS.length,
-};
+export function musicVideoByYoutubeId(youtubeId: string | null | undefined): MusicVideo | null {
+  if (!youtubeId) return null;
+  return MUSIC_VIDEOS.find((video) => video.youtubeId === youtubeId) ?? null;
+}
 
 export function musicVideoForEpisode(displayCode: string): MusicVideo | null {
   return MUSIC_VIDEOS.find((video) => video.episodeCode === displayCode) ?? null;

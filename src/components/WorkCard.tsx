@@ -242,7 +242,7 @@ export function WorkCard({ work, purchased = false, style, eager = false }: Work
             )}
           </div>
 
-          {work.video && (
+          {(work.video || work.youtubeVideoId) && (
             // Always-visible "this is a video" marker; yields to the save
             // button that appears in the same corner on hover.
             <div

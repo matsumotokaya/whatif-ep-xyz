@@ -2,6 +2,8 @@ import Link from "next/link";
 import type { GallerySeries } from "@/lib/types";
 import { GallerySeriesSelect } from "@/components/GallerySeriesSelect";
 import { YouTubePlayer } from "@/components/YouTubePlayer";
+import { SaveButton } from "@/components/SaveButton";
+import { SavedWorksProvider } from "@/context/SavedWorksContext";
 import {
   MUSIC_VIDEOS,
   MUSIC_VIDEO_CHANNEL_URL,
@@ -16,9 +18,22 @@ function formatDate(iso: string): string {
   return iso.slice(0, 10).replace(/-/g, ".");
 }
 
+export interface MusicVideoWorkRef {
+  id: string;
+  displayCode: string;
+}
+
 /** The MV gallery mode: WHATIF music videos as YouTube cards. */
-export function MusicVideoGallery({ series }: { series: GallerySeries[] }) {
+export function MusicVideoGallery({
+  series,
+  works,
+}: {
+  series: GallerySeries[];
+  /** The "mv" work behind each video, by YouTube id. */
+  works: Record<string, MusicVideoWorkRef>;
+}) {
   return (
+    <SavedWorksProvider hydrateUrl="/api/works/mv/user-state">
     <div>
       <div className="sticky top-14 z-40 -mx-3 bg-background sm:-mx-5">
         <div className="flex items-center gap-2 px-3 pt-3 pb-1 sm:px-5">
@@ -48,7 +63,9 @@ export function MusicVideoGallery({ series }: { series: GallerySeries[] }) {
       </div>
 
       <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 2xl:grid-cols-3">
-        {MUSIC_VIDEOS.map((video) => (
+        {MUSIC_VIDEOS.map((video) => {
+          const work = works[video.youtubeId];
+          return (
           <li
             key={video.youtubeId}
             id={`mv-${video.youtubeId}`}
@@ -60,11 +77,20 @@ export function MusicVideoGallery({ series }: { series: GallerySeries[] }) {
               thumbnailUrl={youtubeThumbnailUrl(video)}
             />
             <div className="flex flex-col gap-2 px-4 py-3">
-              <div>
+              <div className="flex items-start justify-between gap-3">
                 <h2 className="text-base font-semibold text-foreground">
-                  {video.titleJa}
+                  {work ? (
+                    <Link href={`/works/mv/${work.displayCode}`} className="hover:underline">
+                      {video.titleJa}
+                    </Link>
+                  ) : (
+                    video.titleJa
+                  )}
                   <span className="ml-2 text-sm font-normal text-muted">{video.titleEn}</span>
                 </h2>
+                {work && <SaveButton workId={work.id} size="card" />}
+              </div>
+              <div>
                 <p className="mt-1 text-xs text-muted">
                   <span lang="en">{video.summaryEn}</span>
                 </p>
@@ -89,8 +115,10 @@ export function MusicVideoGallery({ series }: { series: GallerySeries[] }) {
               </div>
             </div>
           </li>
-        ))}
+          );
+        })}
       </ul>
     </div>
+    </SavedWorksProvider>
   );
 }

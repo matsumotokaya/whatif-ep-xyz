@@ -9,7 +9,16 @@ import { WorkDetailActions } from "@/components/WorkDetailActions";
 import { BackToListButton } from "@/components/BackToListButton";
 import { SeoText } from "@/components/SeoText";
 import { YouTubePlayer } from "@/components/YouTubePlayer";
-import { musicVideoForEpisode, youtubeThumbnailUrl, youtubeWatchUrl } from "@/lib/music-videos";
+import {
+  episodePath,
+  formatDuration,
+  isoDuration,
+  musicVideoByYoutubeId,
+  musicVideoForEpisode,
+  youtubeThumbnailUrl,
+  youtubeWatchUrl,
+} from "@/lib/music-videos";
+import { buildMvSeo } from "@/lib/seo/mv-copy";
 import { buildWorkSeo } from "@/lib/seo/work-copy";
 import { seriesLabel, workImageAlt } from "@/lib/seo/tag-titles";
 import { SITE_URL, absoluteUrl, breadcrumbJsonLd, jsonLdGraph } from "@/lib/seo/site";
@@ -75,7 +84,8 @@ export async function generateMetadata({
   if (!work) return { title: "Not Found" };
 
   const canonical = `/works/${work.seriesSlug}/${work.displayCode}`;
-  const seo = buildWorkSeo(workSeoInput(work));
+  const mv = musicVideoByYoutubeId(work.primaryVariant?.youtubeVideoId);
+  const seo = mv ? { ...buildWorkSeo(workSeoInput(work)), ...buildMvSeo(mv) } : buildWorkSeo(workSeoInput(work));
   // The curator's own note, when there is one, leads the description.
   const note = work.summary?.trim();
   const description = note ? `${note} — ${seo.description}`.slice(0, 200) : seo.description;
@@ -221,11 +231,14 @@ export default async function WorkDetailPage({
     slideVariants.findIndex((variant) => variant.id === currentVariant.id)
   );
 
-  const seo = buildWorkSeo({
+  // An MV work is a YouTube video: its page is the player and the song.
+  const mv = musicVideoByYoutubeId(currentVariant.youtubeVideoId);
+  const baseSeo = buildWorkSeo({
     ...workSeoInput(work),
     hasWallpaper: Boolean(wallpaperPack),
     hasImagine: Boolean(imagineUrl),
   });
+  const seo = mv ? { ...baseSeo, ...buildMvSeo(mv) } : baseSeo;
   const workPath = `/works/${work.seriesSlug}/${work.displayCode}`;
   const musicVideo = work.seriesSlug === "episode" ? musicVideoForEpisode(work.displayCode) : null;
   const seriesTitle = seriesLabel(work.seriesSlug, work.seriesName);
@@ -268,6 +281,21 @@ export default async function WorkDetailPage({
             })),
           }
         : {}),
+      ...(mv
+        ? {
+            video: {
+              "@type": "VideoObject",
+              name: seo.pageTitle,
+              description: seo.description,
+              thumbnailUrl: youtubeThumbnailUrl(mv),
+              uploadDate: mv.publishedAt,
+              duration: isoDuration(mv.durationSeconds),
+              embedUrl: `https://www.youtube-nocookie.com/embed/${mv.youtubeId}`,
+              url: youtubeWatchUrl(mv),
+            },
+            isBasedOn: absoluteUrl(episodePath(mv)),
+          }
+        : {}),
       ...(primaryVideo && work.primaryVariant
         ? {
             video: {
@@ -299,7 +327,17 @@ export default async function WorkDetailPage({
     <div className="flex min-h-0 flex-1 flex-col overflow-y-auto bg-background lg:overflow-hidden">
       <div className="flex flex-col lg:grid lg:min-h-0 lg:flex-1 lg:grid-cols-[minmax(0,1fr)_360px]">
         <div className="relative h-[58vh] shrink-0 bg-surface/30 lg:h-auto lg:min-h-0">
-          {slides.length > 1 ? (
+          {currentVariant.youtubeVideoId ? (
+            <div className="absolute inset-0 flex items-center justify-center p-2 sm:p-4 lg:p-8">
+              <div className="w-full max-w-5xl overflow-hidden rounded-xl">
+                <YouTubePlayer
+                  videoId={currentVariant.youtubeVideoId}
+                  title={mv ? `${mv.titleJa} — ${mv.titleEn}` : work.title}
+                  thumbnailUrl={`https://i.ytimg.com/vi/${currentVariant.youtubeVideoId}/maxresdefault.jpg`}
+                />
+              </div>
+            </div>
+          ) : slides.length > 1 ? (
             <WorkDetailCarousel
               key={work.id}
               slides={slides}
@@ -492,6 +530,28 @@ export default async function WorkDetailPage({
               </dl>
             </div>
 
+            {mv ? (
+              <div className="mt-6 space-y-3 text-sm">
+                <p className="text-muted">{mv.titleEn} · {formatDuration(mv.durationSeconds)}</p>
+                <p className="text-xs leading-relaxed text-muted">{mv.summaryEn}</p>
+                <div className="flex flex-col gap-2">
+                  <a
+                    href={youtubeWatchUrl(mv)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-press inline-flex items-center justify-center gap-2 rounded-lg bg-[#ff0033] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#e0002d]"
+                  >
+                    Watch on YouTube ↗
+                  </a>
+                  <Link
+                    href={episodePath(mv)}
+                    className="btn-press inline-flex items-center justify-center rounded-lg border border-border px-4 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-surface-hover"
+                  >
+                    Artwork: EPISODE {mv.episodeCode}
+                  </Link>
+                </div>
+              </div>
+            ) : (
             <WorkDetailActions
               editHref={
                 work.legacyEpisodeId
@@ -522,6 +582,7 @@ export default async function WorkDetailPage({
               // Only Content Factory (Episode) works get IMAGINE templates.
               showImaginePending={work.seriesSlug === "episode"}
             />
+            )}
 
             <Suspense fallback={null}>
               <NearbyWallpapers
@@ -533,8 +594,8 @@ export default async function WorkDetailPage({
             </Suspense>
 
             <SeoText
-              headingEn="About this work"
-              headingJa="この作品について"
+              headingEn={mv ? "About this music video" : "About this work"}
+              headingJa={mv ? "このミュージックビデオについて" : "この作品について"}
               bodyEn={seo.bodyEn}
               bodyJa={seo.bodyJa}
               className="mt-8 border-t border-border pt-5"

@@ -18,7 +18,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/imagine/about-mcp`, lastModified: now, changeFrequency: "monthly", priority: 0.4 },
     { url: `${SITE_URL}/plans`, lastModified: now, changeFrequency: "monthly", priority: 0.5 },
     { url: `${SITE_URL}/the-club`, lastModified: now, changeFrequency: "monthly", priority: 0.5 },
-    { url: `${SITE_URL}/works/mv`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
   ];
 
   // All public series (cached) — used for the listing URLs, the tag landing
@@ -54,7 +53,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const images = work.variants
       .filter((variant) => variant.status !== "hidden" && variant.originalStorageKey)
       .map((variant) => getVariantDisplayImageCandidates(variant)[0])
-      .filter((url): url is string => Boolean(url));
+      // Our own hosts only: an MV's thumbnail belongs to YouTube.
+      .filter((url): url is string => Boolean(url) && !url.startsWith("https://i.ytimg.com/"));
     return {
       url: `${SITE_URL}/works/${work.seriesSlug}/${work.displayCode}`,
       lastModified: work.updatedAt ? new Date(work.updatedAt) : now,

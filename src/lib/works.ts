@@ -30,7 +30,6 @@ import {
   getGalleryListThumbnailUrl,
   getVariantThumbnailCandidates,
 } from "./work-images";
-import { MUSIC_VIDEO_SERIES } from "@/lib/music-videos";
 
 const SERIES_COLUMNS = [
   "id",
@@ -80,6 +79,7 @@ const VARIANT_COLUMNS = [
   "video_storage_key",
   "video_preview_storage_key",
   "video_has_audio",
+  "youtube_video_id",
 ].join(", ");
 
 const OFFER_COLUMNS = [
@@ -184,6 +184,7 @@ function mapVariant(
     videoUrl: row.video_storage_key ?? null,
     videoPreviewUrl: row.video_preview_storage_key ?? row.video_storage_key ?? null,
     videoHasAudio: row.video_has_audio === true,
+    youtubeVideoId: row.youtube_video_id ?? null,
     offers,
   };
 }
@@ -615,7 +616,7 @@ const _cachedCardsByIds = unstable_cache(
   { tags: ["works", "work_tags", "production"], revalidate: 300 }
 );
 
-/** Gallery mode selector entries: Recommend first, the public series, then MV. */
+/** Gallery mode selector entries: Recommend first, then the public series. */
 export async function getGalleryNavSeries(): Promise<GallerySeries[]> {
   const [series, refs] = await Promise.all([getGallerySeries(), loadRecommendedWorkRefs()]);
   return [
@@ -630,7 +631,6 @@ export async function getGalleryNavSeries(): Promise<GallerySeries[]> {
       workCount: refs.length,
     },
     ...series,
-    MUSIC_VIDEO_SERIES,
   ];
 }
 
@@ -1022,7 +1022,7 @@ async function attachCardVariantExtras(seriesSlug: string, items: WorkListItem[]
 
   const { data, error } = await supabase
     .from("work_variants")
-    .select("work_id, variant_number, thumbnail_storage_key, original_storage_key, updated_at, video_storage_key, video_preview_storage_key, width, height")
+    .select("work_id, variant_number, thumbnail_storage_key, original_storage_key, updated_at, video_storage_key, video_preview_storage_key, width, height, youtube_video_id")
     .in("work_id", items.map((item) => item.id))
     .eq("status", "ready")
     .order("is_primary", { ascending: false })
@@ -1045,6 +1045,7 @@ async function attachCardVariantExtras(seriesSlug: string, items: WorkListItem[]
     video_preview_storage_key: string | null;
     width: number | null;
     height: number | null;
+    youtube_video_id: string | null;
   };
   const variantsByWorkId = new Map<string, SlideVariantRow[]>();
   for (const row of (data ?? []) as SlideVariantRow[]) {
@@ -1056,6 +1057,7 @@ async function attachCardVariantExtras(seriesSlug: string, items: WorkListItem[]
   for (const item of items) {
     const primary = variantsByWorkId.get(item.id)?.[0];
     if (primary) item.aspectRatio = cardAspectRatio(primary.width, primary.height);
+    if (primary?.youtube_video_id) item.youtubeVideoId = primary.youtube_video_id;
     // Series outside Content Factory (Experiment, ...) have no feed_thumb and
     // no gallery-thumbs backfill: their registered thumbnail is the list image.
     if (

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import {
+  getWorksBySeries,
   getGalleryNavSeries,
   getSeriesDisplayName,
   getWorkCardsPageBySeries,
@@ -11,7 +12,6 @@ import { MusicVideoGallery } from "./MusicVideoGallery";
 import {
   MUSIC_VIDEOS,
   MUSIC_VIDEO_CHANNEL_URL,
-  MUSIC_VIDEO_SERIES,
   MUSIC_VIDEO_SLUG,
   episodePath,
   isoDuration,
@@ -37,7 +37,7 @@ function firstParam(value: string | string[] | undefined): string | undefined {
 }
 
 async function resolveListSeo(series: string, tagParam: string | undefined) {
-  const name = series === MUSIC_VIDEO_SLUG ? MUSIC_VIDEO_SERIES.name : await getSeriesDisplayName(series);
+  const name = await getSeriesDisplayName(series);
   const seriesPath = `/works/${series}`;
   if (tagParam && series !== MUSIC_VIDEO_SLUG) {
     const meta = await getWorkFilterMetaBySeries(series);
@@ -155,7 +155,17 @@ export default async function WorksSeriesPage({
 }
 
 async function MusicVideoPage() {
-  const seriesOptions = await getGalleryNavSeries();
+  const [seriesOptions, mvWorks] = await Promise.all([
+    getGalleryNavSeries(),
+    getWorksBySeries(MUSIC_VIDEO_SLUG, "newest"),
+  ]);
+  // The work behind each video, for saving and for its page.
+  const workByYoutubeId = Object.fromEntries(
+    mvWorks.flatMap((work) => {
+      const youtubeId = work.primaryVariant?.youtubeVideoId;
+      return youtubeId ? [[youtubeId, { id: work.id, displayCode: work.displayCode }]] : [];
+    })
+  );
   const { copy, canonical } = await resolveListSeo(MUSIC_VIDEO_SLUG, undefined);
   const jsonLd = jsonLdGraph(
     {
@@ -199,7 +209,7 @@ async function MusicVideoPage() {
   return (
     <div className="w-full px-3 pb-6 sm:px-5 sm:pb-8">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
-      <MusicVideoGallery series={seriesOptions} />
+      <MusicVideoGallery series={seriesOptions} works={workByYoutubeId} />
       <SeoText
         headingEn={copy.headingEn}
         headingJa={copy.headingJa}
