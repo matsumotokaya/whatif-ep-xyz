@@ -6,6 +6,7 @@ import { EpisodeDetailImage } from "@/components/EpisodeDetailImage";
 import { MotionDetailVideo } from "@/components/MotionDetailVideo";
 import { WorkDetailCarousel, type WorkDetailSlide } from "@/components/WorkDetailCarousel";
 import { WorkDetailActions } from "@/components/WorkDetailActions";
+import { BackToListButton } from "@/components/BackToListButton";
 import { GallerySeriesSelect } from "@/components/GallerySeriesSelect";
 import {
   getVariantDetailImageCandidates,
@@ -260,13 +261,8 @@ export default async function WorkDetailPage({
                 </span>
               )}
 
-              {/* Back to the Works top (Recommend), not the work's own series. */}
-              <Link
-                href="/works/recommend"
-                className="btn-press inline-flex items-center justify-center rounded-full border border-border bg-background/70 px-4 py-1.5 text-[10px] font-medium uppercase tracking-[0.15em] text-foreground backdrop-blur-sm transition-colors hover:bg-surface-hover"
-              >
-                Works
-              </Link>
+              {/* Back to the list the visitor came from, where they left it. */}
+              <BackToListButton className="btn-press inline-flex items-center justify-center rounded-full border border-border bg-background/70 px-4 py-1.5 text-[10px] font-medium uppercase tracking-[0.15em] text-foreground backdrop-blur-sm transition-colors hover:bg-surface-hover" />
 
               {adjacent.next ? (
                 <Link

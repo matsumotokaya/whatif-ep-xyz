@@ -18,6 +18,13 @@ import {
   useSavedWorks,
 } from "@/context/SavedWorksContext";
 import { cn } from "@/lib/utils";
+import {
+  clearGalleryRestoreRequest,
+  currentListKey,
+  saveGallerySnapshot,
+  takeGallerySnapshot,
+  type GallerySnapshot,
+} from "@/lib/gallery-return";
 
 const COPY: Record<
   Language,
@@ -169,18 +176,28 @@ function WorksPageInner({
   const { isSaved } = useSavedWorks();
 
   const purchasedCodeSet = useMemo(() => new Set(purchasedCodes), [purchasedCodes]);
-  const [sort, setSort] = useState<"newest" | "oldest">("newest");
-  const [filterOpen, setFilterOpen] = useState(false);
-  const [selectedRange, setSelectedRange] = useState<WorkRange | null>(null);
-  const [savedOnly, setSavedOnly] = useState(false);
-  const [wallpaperOnly, setWallpaperOnly] = useState(false);
-  const [selectedTagId, setSelectedTagId] = useState<string | null>(
-    initialSelectedTagId ?? null
+  // Coming back to this list (browser back, or the detail page's back
+  // button): pick up the cards, filters and scroll position the visitor left.
+  // Null on the server and on a fresh visit, so hydration always matches.
+  const [restored] = useState<GallerySnapshot<WorkListItem> | null>(() =>
+    typeof window === "undefined" ? null : takeGallerySnapshot<WorkListItem>(currentListKey())
   );
-  const [works, setWorks] = useState<WorkListItem[]>(initialPage.items);
-  const [total, setTotal] = useState(initialPage.total);
-  const [hasMore, setHasMore] = useState(initialPage.hasMore);
-  const [nextCursor, setNextCursor] = useState(initialPage.nextCursor);
+  const [sort, setSort] = useState<"newest" | "oldest">(restored?.sort ?? "newest");
+  const [filterOpen, setFilterOpen] = useState(false);
+  const [selectedRange, setSelectedRange] = useState<WorkRange | null>(() =>
+    restored?.rangeId
+      ? buildWorkRanges(filterMeta.maxSequence).find((range) => range.id === restored.rangeId) ?? null
+      : null
+  );
+  const [savedOnly, setSavedOnly] = useState(restored?.savedOnly ?? false);
+  const [wallpaperOnly, setWallpaperOnly] = useState(restored?.wallpaperOnly ?? false);
+  const [selectedTagId, setSelectedTagId] = useState<string | null>(
+    restored ? restored.selectedTagId : initialSelectedTagId ?? null
+  );
+  const [works, setWorks] = useState<WorkListItem[]>(restored?.works ?? initialPage.items);
+  const [total, setTotal] = useState(restored?.total ?? initialPage.total);
+  const [hasMore, setHasMore] = useState(restored?.hasMore ?? initialPage.hasMore);
+  const [nextCursor, setNextCursor] = useState(restored?.nextCursor ?? initialPage.nextCursor);
   const [isLoading, setIsLoading] = useState(false);
   const [loadFailure, setLoadFailure] = useState<LoadFailure | null>(null);
   const filterRef = useRef<HTMLDivElement>(null);
@@ -371,7 +388,24 @@ function WorksPageInner({
     selectedSeriesSlug,
   ]);
 
+  // (Re)load only when the query or the server's first page actually
+  // changes. Saved-work ids arriving after mount (a new `loadPage`), or the
+  // router re-sending the same first page on back/forward, must not throw
+  // away pages that were already loaded or restored.
+  const initialPageSignature = [
+    initialPage.total,
+    initialPage.items.length,
+    initialPage.items[0]?.id ?? "",
+    initialPage.items.at(-1)?.id ?? "",
+  ].join("|");
+  const loadedQueryRef = useRef<string | null>(
+    restored ? `${queryKey}#${initialPageSignature}` : null
+  );
   useEffect(() => {
+    const loaded = `${queryKey}#${initialPageSignature}`;
+    if (loadedQueryRef.current === loaded) return;
+    loadedQueryRef.current = loaded;
+
     if (queryKey === defaultQueryKey) {
       requestAbortRef.current?.abort();
       requestAbortRef.current = null;
@@ -387,9 +421,86 @@ function WorksPageInner({
     }
 
     loadPage(null, true);
-  }, [defaultQueryKey, initialPage, loadPage, queryKey]);
+  }, [defaultQueryKey, initialPage, initialPageSignature, loadPage, queryKey]);
 
   useEffect(() => () => requestAbortRef.current?.abort(), []);
+
+  // Keep a snapshot of the list for the way back. The scroll position is
+  // frozen the moment the visitor follows a link (or goes back), because the
+  // route change scrolls the window before this component unmounts.
+  const snapshotRef = useRef<Omit<GallerySnapshot<WorkListItem>, "scrollY" | "savedAt"> | null>(null);
+  useEffect(() => {
+    snapshotRef.current = {
+      works,
+      total,
+      hasMore,
+      nextCursor,
+      sort,
+      rangeId: selectedRange?.id ?? null,
+      savedOnly,
+      wallpaperOnly,
+      selectedTagId,
+    };
+  }, [works, total, hasMore, nextCursor, sort, selectedRange, savedOnly, wallpaperOnly, selectedTagId]);
+
+  useEffect(() => {
+    clearGalleryRestoreRequest();
+    const key = currentListKey();
+    let scrollY = window.scrollY;
+    let frozen = false;
+    let unfreezeTimer: number | undefined;
+    const save = () => {
+      if (!snapshotRef.current) return;
+      saveGallerySnapshot(key, { ...snapshotRef.current, scrollY, savedAt: Date.now() });
+    };
+    const freeze = () => {
+      frozen = true;
+      save();
+      // If no navigation follows (a link that was cancelled), keep recording.
+      window.clearTimeout(unfreezeTimer);
+      unfreezeTimer = window.setTimeout(() => {
+        frozen = false;
+      }, 2000);
+    };
+    const handleScroll = () => {
+      if (!frozen) scrollY = window.scrollY;
+    };
+    const handleClick = (event: MouseEvent) => {
+      const link = (event.target as Element | null)?.closest?.("a[href]");
+      if (!link) return;
+      // A link opened in another tab leaves this list where it is.
+      if (event.metaKey || event.ctrlKey || event.shiftKey || link.getAttribute("target") === "_blank") {
+        save();
+        return;
+      }
+      freeze();
+    };
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    document.addEventListener("click", handleClick, true);
+    window.addEventListener("popstate", freeze);
+    window.addEventListener("pagehide", save);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      document.removeEventListener("click", handleClick, true);
+      window.removeEventListener("popstate", freeze);
+      window.removeEventListener("pagehide", save);
+      window.clearTimeout(unfreezeTimer);
+      save();
+    };
+  }, []);
+
+  // Put the visitor back where they were. The masonry layout depends only on
+  // the cards' aspect ratios, so the page has its full height on first paint.
+  useLayoutEffect(() => {
+    if (!restored) return;
+    const target = restored.scrollY;
+    window.scrollTo(0, target);
+    // The router may still adjust the scroll position after this commit.
+    const frame = window.requestAnimationFrame(() => {
+      if (Math.abs(window.scrollY - target) > 2) window.scrollTo(0, target);
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [restored]);
 
   const displayedWorks = savedOnly ? works.filter((work) => isSaved(work.id)) : works;
 
