@@ -1,6 +1,6 @@
 # WHATIF 外部サービス接続ガイド
 
-最終確認: 2026-11-14
+最終確認: 2026-12-13
 
 この文書はClaude CodeとCodexで共有する、WHATIFの外部サービス**接続先**の正本とする。
 MCP の一般的な使い方（接続確認・フォールバック禁止・書き込み可否と承認）は `~/playbooks/mcp-servers.md` が正本で、ここには複製しない。
@@ -39,12 +39,34 @@ Codexでは有効化・接続確認済み。Claudeでは同じ共有ランチャ
 - Project ID: `prj_66h8Sg7hAbcFQbR1ht6rSI85b41I`
 
 CodexのVercelプラグインは2026-08-08にインストール・接続確認済み。`list_teams` と
-`list_projects` で上記プロジェクトを取得できた。Claudeには `https://mcp.vercel.com` が
-登録済みだが、同日時点ではOAuth認証待ち。
+`list_projects` で上記プロジェクトを取得できた。Claudeの `https://mcp.vercel.com` は
+2026-12-12にOAuth接続済み（プロジェクト設定の変更・再デプロイに使用）。
+
+### 関数の実行リージョン（2026-12-12 変更）
+
+- 関数は**東京 `hnd1`**。`vercel.json` の `"regions": ["hnd1"]` と、プロジェクト設定の既定値
+  （`resourceConfig.functionDefaultRegions = ["hnd1"]`）の両方で指定している。DB（Supabase）が東京のため。
+- 確認: 本番の API に1回アクセスし、応答ヘッダー `x-vercel-id` の2つ目が `hnd1` であること
+  （例 `kix1::hnd1::…`。1つ目は受け付けた CDN 拠点）。
+- 経緯と計測は `docs/ARCHITECTURE_OVERVIEW.md` の「Performance: function region and edge caching」。
+  チーム内の他プロジェクトも同日に東京へ揃えた（`~/playbooks/vercel.md`）。
 
 セッション開始時は、Vercelツールが存在すればプロジェクト取得で接続確認する。ツールが
 存在しなければ `/plugins` でVercelプラグインの状態を確認する。一度接続した後は、通常は
 毎セッション再インストールせず、失効・解除・ツール未読込時だけ再認証する。
+
+## Cloudflare
+
+- ゾーン: `whatif-ep.xyz`（Zone ID `7b1ac9c831a58cd22708477645a44a06`、Free プラン）。DNS は Cloudflare、レジストラはお名前.com
+- `assets.whatif-ep.xyz` は R2 のカスタムドメイン（CNAME `public.r2.dev`、プロキシ有効）
+- **キャッシュルール**（2026-12-12 追加、Cache Rules フェーズ `http_request_cache_settings`）:
+  `http.host eq "assets.whatif-ep.xyz"` → キャッシュ対象、Edge TTL・Browser TTL とも「オリジンに従う」。
+  R2 のオブジェクトは `public, max-age=31536000, immutable` を持つので、実質1年キャッシュ。
+  内容を差し替えるときはキーを変える（同じキーの上書きはエッジに古い版が残る）
+- レスポンスヘッダー変換ルール `assets-cors-always-on`（同ホストに CORS を付与。エディタが画像を
+  キャンバスに読むのに必要）。キャッシュルールを触るときもこれは残す
+- 確認: `curl -sI https://assets.whatif-ep.xyz/<key>` で `cf-cache-status: HIT`
+- 操作: Claude の Cloudflare MCP（2026-12-12 接続済み）の `execute` で Rulesets API を呼ぶ
 
 ## Stripe
 

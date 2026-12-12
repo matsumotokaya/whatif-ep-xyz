@@ -1,6 +1,6 @@
 # WHATIF Architecture Overview
 
-最終更新: 2026-09-04
+最終更新: 2026-12-13
 想定読者: 新規参画エンジニア / 現行構成を思い出したい人
 
 ## TL;DR
@@ -20,9 +20,9 @@
 | Framework | Next.js 16 (App Router) |
 | Language | TypeScript |
 | Styling | Tailwind CSS v4 |
-| Database | Supabase |
-| Asset delivery | Cloudflare R2 |
-| Hosting | Vercel |
+| Database | Supabase（BANALIST、**東京 ap-northeast-1**） |
+| Asset delivery | Cloudflare R2（`assets.whatif-ep.xyz`、**Cloudflare のエッジでキャッシュ**） |
+| Hosting | Vercel（**関数は東京 `hnd1`**。`vercel.json` の `regions`） |
 
 ## Current Surface Area
 
@@ -41,10 +41,13 @@
 
 ```text
 Browser
-  -> whatif-ep.xyz (Next.js app)
-       -> Supabase (auth, relational data)
-       -> Cloudflare R2 (image / asset delivery)
-       -> Stripe / Resend / other external services
+  -> Vercel edge (nearest PoP, e.g. kix1)
+       -> Next.js functions in hnd1 (Tokyo)        ← 2026-12-12 まで iad1 (Washington DC)
+            -> Supabase in ap-northeast-1 (Tokyo)
+            -> Stripe / Resend / other external services
+  -> assets.whatif-ep.xyz
+       -> Cloudflare edge cache (cache rule, respects origin Cache-Control)
+            -> Cloudflare R2 (origin)
 
 app.whatif-ep.xyz
   -> 301
@@ -261,6 +264,58 @@ UX checklist is in `UX_BILLING_FIX_LIST.md`.
 
 Phase 0/1 の適用・検証実績と後続フェーズの完了条件は
 [ADR 0001](./adr/0001-revisioned-banner-previews.md) を正本とする。
+
+## Performance: function region and edge caching (2026-12-12)
+
+ギャラリーの次ページ（無限スクロール）がキャッシュなしで **1.1〜4.8秒**かかり、
+「もう終わり」に見えて離脱される問題の調査と対策。これまでの改善で最も効果が大きかった。
+
+### 原因（実測）
+
+| 計測 | 値 |
+|---|---|
+| カード API 全体（`/api/works/[series]/cards`、CDN MISS） | 1.1〜4.8 秒 |
+| うちサーバー内のデータ取得（`Server-Timing: gallery-data`） | 0.5〜1.0 秒 |
+| うち DB での実行（`EXPLAIN ANALYZE get_gallery_work_cards_page`） | **0.02 秒** |
+| R2 画像 1 枚（約70KB、`cf-cache-status: DYNAMIC`） | 0.15〜0.35 秒 |
+
+- **Vercel の関数が米国東部 `iad1`（Vercel の既定値）で動き、DB は東京**だった。1ページで DB へ
+  3回続けて往復する（RPC → 変種 → feed 画像マップ）ので、太平洋往復が積み上がっていた。
+  プロジェクト作成以来ずっと既定値のままで、誰も気づいていなかった。
+- 次ページの取得開始が下端の 600px 手前と遅く、普通のスクロールで追いついていた。
+- R2 のオブジェクトは `Cache-Control: public, max-age=31536000, immutable` を持つのに、
+  ゾーンにキャッシュルールが無く、毎回 R2 本体へ取りに行っていた。
+
+### 対策
+
+| 対策 | 場所 | 結果（本番） |
+|---|---|---|
+| 関数を東京へ | `vercel.json` の `"regions": ["hnd1"]`（プロジェクト設定の既定値も `hnd1`） | データ取得 0.5〜1.0秒 → **0.07〜0.21秒** |
+| 先読みを早める | `src/components/WorkGallery.tsx`（`rootMargin: "0px 0px 250% 0px"`。届いた時点で終端が近ければ続けて次も取る） | 高速スクロールでも終端に追いつかない（デスクトップ・スマホで確認） |
+| 読み込み中の表示 | 同上 + `globals.css` の `.gallery-skeleton`（続きがある間はカード形の仮枠を1列） | 「終わった」と誤解されない |
+| 画像をエッジでキャッシュ | Cloudflare ゾーン `whatif-ep.xyz` のキャッシュルール（`docs/AGENT_TOOLING.md` の Cloudflare 節） | 画像 0.15〜0.35秒 → **0.08〜0.14秒**（`HIT`） |
+
+### 守ること
+
+- **関数は DB の隣に置く。** `vercel.json` の `regions` を消したり別リージョンにしたりしない。
+  DB を移す場合は関数も一緒に移す。確認は応答ヘッダー `x-vercel-id: <edge>::<関数リージョン>::…`
+  の2つ目（`hnd1` であること）。
+- 海外の閲覧者も遅くはならない（太平洋の往復が DB 往復3回分から、閲覧者⇔関数の1回分に減る）。
+  画像・キャッシュ済みページは各地のエッジから返る。中国本土は回線規制のため別問題で、
+  YouTube（MV）も再生できない。
+- R2 に置くファイルは、内容を変えるならキーを変える（`immutable` で1年キャッシュされる）。
+  既存のアップロード処理（`scripts/motion.mjs`・`scripts/still.mjs`・バナープレビューの revision キー）は
+  この前提で書かれている。
+
+### 同時期に入った体感改善
+
+- **一覧と詳細の行き来**（2026-12-12）: 一覧は読み込んだカード・絞り込み・スクロール位置を
+  `src/lib/gallery-return.ts` で保存し、ブラウザバックと詳細ページの「一覧へ」ボタン
+  （`src/components/BackToListButton.tsx`）で元の位置に戻る。メニュー・リンク・再読み込みで
+  来たときは先頭から。戻り判定は Navigation API の `navigate`（traverse）と `popstate` の両方
+  （ルーターが `popstate` より前に描画するため）。
+- **詳細のカルーセル**: 自分で書き換えた `?variant=` の再描画結果を外部ナビゲーションと
+  取り違えて巻き戻る不具合を修正（`src/components/WorkDetailCarousel.tsx`）。
 
 ## Historical Note
 
