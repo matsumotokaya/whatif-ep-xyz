@@ -114,10 +114,12 @@ export function WorkGallery({
     hasMore,
     isLoading,
     onLoadMore: onLoadMore ?? (() => {}),
-    // Start the bounded API request before the sentinel itself is visible. The
-    // appended images remain browser-lazy, so this warms data without eagerly
-    // downloading the next page's image payload.
-    rootMargin: "600px 0px",
+    // Fetch the next page while the visitor is still about two and a half
+    // screens away from the end, so it is usually on the page before they get
+    // there. When a page arrives and the end is still that close, the observer
+    // fires again and the following page is fetched too. Images stay
+    // browser-lazy, so this warms data, not image payload.
+    rootMargin: "0px 0px 250% 0px",
   });
   const chunks: WorkListItem[][] = [];
   for (let index = 0; index < works.length; index += GALLERY_RENDER_CHUNK_SIZE) {
@@ -145,16 +147,20 @@ export function WorkGallery({
       <div
         ref={sentinelRef}
         data-gallery-sentinel
-        className="flex justify-center py-8"
+        className="flex justify-center pb-8"
       >
-        {isLoading && (
-          <div className="dot-loader flex gap-1.5">
-            <span />
-            <span />
-            <span />
+        {hasMore ? (
+          // Card-shaped placeholders while more works exist, so the end of
+          // what has loaded never looks like the end of the gallery.
+          <div aria-hidden="true" className="gallery-skeleton w-full">
+            {Array.from({ length: 5 }, (_, index) => (
+              <span key={index} className="animate-pulse rounded-2xl bg-surface-hover" />
+            ))}
           </div>
+        ) : (
+          works.length > 0 && <p className="text-xs text-muted">All works loaded</p>
         )}
-        {!hasMore && works.length > 0 && <p className="text-xs text-muted">All works loaded</p>}
+        {isLoading && <span className="sr-only" role="status">Loading more works</span>}
       </div>
     </div>
   );

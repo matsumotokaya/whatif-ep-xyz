@@ -55,8 +55,10 @@ async function gotoHydratedGallery(page: Page) {
   await hydrationEffect;
 }
 
-async function expectVisibleCards(page: Page, expectedCount = PAGE_SIZE) {
-  await expect(cards(page)).toHaveCount(expectedCount);
+// The gallery prefetches the next page while the end is still a few screens
+// away, so right after a load it may already hold more than one page.
+async function expectVisibleCards(page: Page, minimumCount = PAGE_SIZE) {
+  await expect.poll(() => cards(page).count()).toBeGreaterThanOrEqual(minimumCount);
   await expect
     .poll(async () =>
       cards(page).evaluateAll((elements) =>
@@ -224,9 +226,11 @@ test.describe("gallery regression coverage", () => {
     const sequences = await cardSequences(page);
     expect(sequences).toEqual([...sequences].sort((a, b) => a - b));
 
-    const uniqueRequests = new Set(cardRequests);
-    expect(uniqueRequests.size).toBe(cardRequests.length);
-    expect(cardRequests).toHaveLength(Math.ceil(total / PAGE_SIZE));
+    // Pages fetched for the newest-first order before the switch (prefetch)
+    // do not count; every oldest-first page is fetched exactly once.
+    const oldestRequests = cardRequests.filter((url) => new URL(url).searchParams.get("sort") === "oldest");
+    expect(new Set(oldestRequests).size).toBe(oldestRequests.length);
+    expect(oldestRequests).toHaveLength(Math.ceil(total / PAGE_SIZE));
 
     const animatedCards = await page.locator("[data-card].animate-fade-in-up").count();
     expect(animatedCards).toBeLessThanOrEqual(PAGE_SIZE);
