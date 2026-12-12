@@ -21,7 +21,14 @@ import {
 import { SeoText } from "@/components/SeoText";
 import { seriesListCopy, tagListCopy } from "@/lib/seo/list-copy";
 import { workImageAlt } from "@/lib/seo/tag-titles";
-import { SITE_URL, absoluteUrl, breadcrumbJsonLd, jsonLdGraph } from "@/lib/seo/site";
+import {
+  DEFAULT_OG_IMAGE,
+  SITE_URL,
+  absoluteUrl,
+  breadcrumbJsonLd,
+  defaultOgImages,
+  jsonLdGraph,
+} from "@/lib/seo/site";
 
 interface WorksSeriesPageProps {
   params: Promise<{ series: string }>;
@@ -72,11 +79,13 @@ export async function generateMetadata({
       title: copy.title,
       description: copy.description,
       url: canonical,
+      images: defaultOgImages,
     },
     twitter: {
       card: "summary_large_image",
       title: copy.title,
       description: copy.description,
+      images: [DEFAULT_OG_IMAGE],
     },
   };
 }

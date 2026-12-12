@@ -8,6 +8,7 @@ import { LanguageProvider } from "@/context/LanguageContext";
 import { InputModality } from "@/components/InputModality";
 import {
   DEFAULT_OG_IMAGE,
+  defaultOgImages,
   SITE_DESCRIPTION,
   SITE_NAME,
   SITE_TITLE,
@@ -57,14 +58,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     alternateLocale: ["ja_JP"],
     url: SITE_URL,
-    images: [
-      {
-        url: DEFAULT_OG_IMAGE,
-        width: 1200,
-        height: 630,
-        alt: "WHATIF — an AI-driven art project of anime-style illustrations",
-      },
-    ],
+    images: defaultOgImages,
   },
   twitter: {
     card: "summary_large_image",

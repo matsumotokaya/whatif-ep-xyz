@@ -21,7 +21,7 @@ import {
 import { buildMvSeo } from "@/lib/seo/mv-copy";
 import { buildWorkSeo } from "@/lib/seo/work-copy";
 import { seriesLabel, workImageAlt } from "@/lib/seo/tag-titles";
-import { SITE_URL, absoluteUrl, breadcrumbJsonLd, jsonLdGraph } from "@/lib/seo/site";
+import { SITE_URL, absoluteUrl, breadcrumbJsonLd, defaultOgImages, jsonLdGraph } from "@/lib/seo/site";
 import type { Work } from "@/lib/types";
 import { GallerySeriesSelect } from "@/components/GallerySeriesSelect";
 import {
@@ -93,7 +93,7 @@ export async function generateMetadata({
   const ogImage = work.primaryVariant
     ? getVariantDisplayImageCandidates(work.primaryVariant)[0]
     : undefined;
-  const images = ogImage ? [{ url: ogImage, alt: seo.alt }] : undefined;
+  const images = ogImage ? [{ url: ogImage, alt: seo.alt }] : defaultOgImages;
 
   return {
     title: seo.pageTitle,

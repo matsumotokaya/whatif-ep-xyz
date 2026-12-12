@@ -14,7 +14,16 @@ export const SITE_DESCRIPTION =
 export const SITE_DESCRIPTION_JA =
   "WHATIF は AI を用いたアートプロジェクトです。番号付きのエピソードとして発表してきた数百点のオリジナル・アニメ調イラストを、スマートフォン・PC 用の壁紙や、作品を自分仕様に編集できるブラウザデザインツール IMAGINE とともに公開しています。";
 
-export const DEFAULT_OG_IMAGE = `${SITE_URL}/img/artwork_falling/12_bg.jpg`;
+// 1200×630: five Episode artworks under the WHATIF wordmark.
+export const DEFAULT_OG_IMAGE = `${SITE_URL}/og/whatif-og.jpg`;
+export const DEFAULT_OG_IMAGE_ALT =
+  "WHATIF — AI-driven art project of anime-style illustrations, wallpapers and music videos";
+
+// For pages that set their own Open Graph data: Next replaces the layout's
+// openGraph object as a whole, so the image has to be repeated.
+export const defaultOgImages = [
+  { url: DEFAULT_OG_IMAGE, width: 1200, height: 630, alt: DEFAULT_OG_IMAGE_ALT },
+];
 
 export const SOCIAL_PROFILES = [
   "https://www.instagram.com/whatif.ep/",
@@ -30,7 +39,8 @@ export const organizationJsonLd = {
   name: SITE_NAME,
   alternateName: SITE_ALTERNATE_NAMES,
   url: SITE_URL,
-  logo: DEFAULT_OG_IMAGE,
+  logo: `${SITE_URL}/icon-512.png`,
+  image: DEFAULT_OG_IMAGE,
   description: SITE_DESCRIPTION,
   sameAs: SOCIAL_PROFILES,
 };

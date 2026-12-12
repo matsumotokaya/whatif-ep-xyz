@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { HomeHeroWithBanner } from "@/components/HomeHeroWithBanner";
 import { SeoText } from "@/components/SeoText";
+import { defaultOgImages } from "@/lib/seo/site";
 
 const description =
   "WHATIF is an AI-driven art project publishing original anime-style illustrations as numbered episodes, with wallpapers and the IMAGINE design tool.";
@@ -26,6 +27,7 @@ export const metadata: Metadata = {
     description,
     type: "website",
     url: "/about",
+    images: defaultOgImages,
   },
 };
 
