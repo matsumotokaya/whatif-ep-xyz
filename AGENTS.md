@@ -48,6 +48,10 @@ For wallpaper asset preparation, Content Factory registration, or resuming this 
 
 過去のリール動画をギャラリーの Motion シリーズへ登録するときは `docs/MOTION.md` を読む。
 
+## MV (music video) list
+
+YouTube で公開した MV をギャラリーの MV に追加するときは `docs/MV.md` を読む。
+
 ## Experiment (still image) workflow
 
 Episode 以外の静止画（Experiment シリーズ、旧 Remix を含む）を登録するときは `docs/EXPERIMENT.md` を読む。

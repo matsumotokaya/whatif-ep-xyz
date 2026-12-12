@@ -8,6 +8,8 @@ import { WorkDetailCarousel, type WorkDetailSlide } from "@/components/WorkDetai
 import { WorkDetailActions } from "@/components/WorkDetailActions";
 import { BackToListButton } from "@/components/BackToListButton";
 import { SeoText } from "@/components/SeoText";
+import { YouTubePlayer } from "@/components/YouTubePlayer";
+import { musicVideoForEpisode, youtubeThumbnailUrl, youtubeWatchUrl } from "@/lib/music-videos";
 import { buildWorkSeo } from "@/lib/seo/work-copy";
 import { seriesLabel, workImageAlt } from "@/lib/seo/tag-titles";
 import { SITE_URL, absoluteUrl, breadcrumbJsonLd, jsonLdGraph } from "@/lib/seo/site";
@@ -225,6 +227,7 @@ export default async function WorkDetailPage({
     hasImagine: Boolean(imagineUrl),
   });
   const workPath = `/works/${work.seriesSlug}/${work.displayCode}`;
+  const musicVideo = work.seriesSlug === "episode" ? musicVideoForEpisode(work.displayCode) : null;
   const seriesTitle = seriesLabel(work.seriesSlug, work.seriesName);
   const variantImages = slideVariants
     .map((variant) => getVariantDisplayImageCandidates(variant)[0])
@@ -409,6 +412,32 @@ export default async function WorkDetailPage({
                   </p>
                   <p className="mt-2 text-sm leading-6 text-muted">
                     {work.summary}
+                  </p>
+                </div>
+              )}
+
+              {musicVideo && (
+                <div className="mt-6">
+                  <p className="text-[10px] uppercase tracking-[0.2em] text-muted">Music Video</p>
+                  <div className="mt-2 overflow-hidden rounded-xl border border-border">
+                    <YouTubePlayer
+                      videoId={musicVideo.youtubeId}
+                      title={`${musicVideo.titleJa} — ${musicVideo.titleEn}`}
+                      thumbnailUrl={youtubeThumbnailUrl(musicVideo)}
+                    />
+                  </div>
+                  <p className="mt-2 flex items-baseline justify-between gap-3 text-xs">
+                    <Link href="/works/mv" className="text-foreground hover:underline">
+                      {musicVideo.titleJa} <span className="text-muted">{musicVideo.titleEn}</span>
+                    </Link>
+                    <a
+                      href={youtubeWatchUrl(musicVideo)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="shrink-0 text-muted hover:text-foreground"
+                    >
+                      YouTube ↗
+                    </a>
                   </p>
                 </div>
               )}

@@ -7,6 +7,17 @@ import {
   getWorkFilterMetaBySeries,
 } from "@/lib/works";
 import { WorksPageClient } from "./WorksPageClient";
+import { MusicVideoGallery } from "./MusicVideoGallery";
+import {
+  MUSIC_VIDEOS,
+  MUSIC_VIDEO_CHANNEL_URL,
+  MUSIC_VIDEO_SERIES,
+  MUSIC_VIDEO_SLUG,
+  episodePath,
+  isoDuration,
+  youtubeThumbnailUrl,
+  youtubeWatchUrl,
+} from "@/lib/music-videos";
 import { SeoText } from "@/components/SeoText";
 import { seriesListCopy, tagListCopy } from "@/lib/seo/list-copy";
 import { workImageAlt } from "@/lib/seo/tag-titles";
@@ -26,9 +37,9 @@ function firstParam(value: string | string[] | undefined): string | undefined {
 }
 
 async function resolveListSeo(series: string, tagParam: string | undefined) {
-  const name = await getSeriesDisplayName(series);
+  const name = series === MUSIC_VIDEO_SLUG ? MUSIC_VIDEO_SERIES.name : await getSeriesDisplayName(series);
   const seriesPath = `/works/${series}`;
-  if (tagParam) {
+  if (tagParam && series !== MUSIC_VIDEO_SLUG) {
     const meta = await getWorkFilterMetaBySeries(series);
     const tag = meta.tagFilters.find((item) => item.id === tagParam);
     if (tag && tag.count >= MIN_INDEXABLE_TAG_WORKS) {
@@ -81,6 +92,8 @@ export default async function WorksSeriesPage({
   ]);
   const initialSelectedTagId = firstParam(resolvedSearchParams.tag);
 
+  if (series === MUSIC_VIDEO_SLUG) return <MusicVideoPage />;
+
   // Catalog data (cached via unstable_cache) — fast, forms the static shell.
   const [seriesOptions, initialPage, filterMeta] = await Promise.all([
     getGalleryNavSeries(),
@@ -130,6 +143,63 @@ export default async function WorksSeriesPage({
         filterMeta={filterMeta}
         initialSelectedTagId={initialSelectedTagId ?? null}
       />
+      <SeoText
+        headingEn={copy.headingEn}
+        headingJa={copy.headingJa}
+        bodyEn={copy.bodyEn}
+        bodyJa={copy.bodyJa}
+        className="mx-auto mt-16 max-w-3xl border-t border-border pt-6"
+      />
+    </div>
+  );
+}
+
+async function MusicVideoPage() {
+  const seriesOptions = await getGalleryNavSeries();
+  const { copy, canonical } = await resolveListSeo(MUSIC_VIDEO_SLUG, undefined);
+  const jsonLd = jsonLdGraph(
+    {
+      "@type": "CollectionPage",
+      "@id": `${absoluteUrl(canonical)}#collection`,
+      name: copy.title,
+      description: copy.description,
+      url: absoluteUrl(canonical),
+      inLanguage: ["en", "ja"],
+      isPartOf: { "@id": `${SITE_URL}/#website` },
+      mainEntity: {
+        "@type": "ItemList",
+        numberOfItems: MUSIC_VIDEOS.length,
+        itemListElement: MUSIC_VIDEOS.map((video, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          item: {
+            "@type": "VideoObject",
+            name: `${video.titleJa} (${video.titleEn}) — WHATIF`,
+            description: `${video.summaryEn} ${video.summaryJa}`,
+            thumbnailUrl: youtubeThumbnailUrl(video),
+            uploadDate: video.publishedAt,
+            duration: isoDuration(video.durationSeconds),
+            embedUrl: `https://www.youtube-nocookie.com/embed/${video.youtubeId}`,
+            url: youtubeWatchUrl(video),
+            inLanguage: "ja",
+            genre: "Music video",
+            publisher: { "@id": `${SITE_URL}/#organization` },
+            isBasedOn: absoluteUrl(episodePath(video)),
+          },
+        })),
+      },
+      sameAs: MUSIC_VIDEO_CHANNEL_URL,
+    },
+    breadcrumbJsonLd([
+      { name: "Works", path: "/works/recommend" },
+      { name: "MV", path: canonical },
+    ])
+  );
+
+  return (
+    <div className="w-full px-3 pb-6 sm:px-5 sm:pb-8">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
+      <MusicVideoGallery series={seriesOptions} />
       <SeoText
         headingEn={copy.headingEn}
         headingJa={copy.headingJa}

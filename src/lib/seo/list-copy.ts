@@ -67,6 +67,21 @@ const SERIES_COPY: Record<string, ListCopy> = {
       "本編よりも作風の幅が広いのが特徴で、完成した本の隣にあるスケッチブックのような存在です。どのサイドシリーズやリミックスに属するかは、タグで示しています。",
     ],
   },
+  mv: {
+    title: "Music Videos — Original Songs Set to WHATIF Artwork",
+    description:
+      "WHATIF music videos: original songs set to anime-style artwork from the Episode series, playable right here or on the WHATIF YouTube channel.",
+    headingEn: "About the music videos",
+    headingJa: "ミュージックビデオについて",
+    bodyEn: [
+      "WHATIF makes music too. Each music video takes an illustration from the Episode series as its stage and sets an original song to it, with lyrics by WHATIF and the artwork prepared in IMAGINE. The songs are generated with Suno, and the lyrics run in Japanese with English alongside.",
+      "Every card plays the full video in place. Follow the artwork link to see the illustration each video is built on, with its variants and wallpapers, or subscribe on YouTube for new releases and Shorts.",
+    ],
+    bodyJa: [
+      "WHATIF は音楽もつくっています。ミュージックビデオはどれも、Episode シリーズのイラストを舞台に、オリジナル曲を合わせたものです。作詞は WHATIF、アートワークは IMAGINE で仕上げ、曲は Suno で生成しています。歌詞は日本語で、英訳も添えています。",
+      "カードを押すと、その場でフルサイズの動画を再生できます。アートワークのリンクからは、それぞれの動画のもとになったイラストを、バリエーションや壁紙とあわせて見られます。新作やショート動画は YouTube チャンネルでも公開しています。",
+    ],
+  },
   motion: {
     title: "Motion Gallery — Short Animated AI Art Clips",
     description:

@@ -30,6 +30,7 @@ import {
   getGalleryListThumbnailUrl,
   getVariantThumbnailCandidates,
 } from "./work-images";
+import { MUSIC_VIDEO_SERIES } from "@/lib/music-videos";
 
 const SERIES_COLUMNS = [
   "id",
@@ -614,7 +615,7 @@ const _cachedCardsByIds = unstable_cache(
   { tags: ["works", "work_tags", "production"], revalidate: 300 }
 );
 
-/** Gallery mode selector entries: Recommend first, then the public series. */
+/** Gallery mode selector entries: Recommend first, the public series, then MV. */
 export async function getGalleryNavSeries(): Promise<GallerySeries[]> {
   const [series, refs] = await Promise.all([getGallerySeries(), loadRecommendedWorkRefs()]);
   return [
@@ -629,6 +630,7 @@ export async function getGalleryNavSeries(): Promise<GallerySeries[]> {
       workCount: refs.length,
     },
     ...series,
+    MUSIC_VIDEO_SERIES,
   ];
 }
 
