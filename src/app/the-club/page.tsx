@@ -6,8 +6,10 @@ import { getClubAccess, canAccessClub } from "@/lib/club/access";
 import { getClubStats } from "@/lib/club/catalog";
 
 export const metadata: Metadata = {
-  title: "The Club",
-  description: "WHATIF EP - The Club member area",
+  title: "The Club — Members-Only Artwork Downloads",
+  description:
+    "The Club is WHATIF's members-only download service, open to Instagram subscribers and IMAGINE Premium members with unlimited downloads.",
+  alternates: { canonical: "/the-club" },
 };
 
 export default async function TheClubPage() {

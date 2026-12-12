@@ -1,49 +1,67 @@
 import type { MetadataRoute } from "next";
-import { getGallerySeries, getWorksBySeries } from "@/lib/works";
+import { getGallerySeries, getWorkFilterMetaBySeries, getWorksBySeries } from "@/lib/works";
+import { getVariantDisplayImageCandidates } from "@/lib/work-images";
+import { SITE_URL } from "@/lib/seo/site";
 
-const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, "") || "https://whatif-ep.xyz";
+// Keep in step with MIN_INDEXABLE_TAG_WORKS in works/[series]/page.tsx: only
+// tag landing pages that are indexable belong in the sitemap.
+const MIN_INDEXABLE_TAG_WORKS = 3;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
 
   const staticEntries: MetadataRoute.Sitemap = [
-    {
-      url: `${SITE_URL}/about`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.5,
-    },
-    {
-      url: `${SITE_URL}/the-club`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.6,
-    },
+    { url: `${SITE_URL}/works/recommend`, lastModified: now, changeFrequency: "daily", priority: 1 },
+    { url: `${SITE_URL}/about`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
+    { url: `${SITE_URL}/imagine`, lastModified: now, changeFrequency: "weekly", priority: 0.7 },
+    { url: `${SITE_URL}/imagine/about`, lastModified: now, changeFrequency: "monthly", priority: 0.4 },
+    { url: `${SITE_URL}/imagine/about-mcp`, lastModified: now, changeFrequency: "monthly", priority: 0.4 },
+    { url: `${SITE_URL}/plans`, lastModified: now, changeFrequency: "monthly", priority: 0.5 },
+    { url: `${SITE_URL}/the-club`, lastModified: now, changeFrequency: "monthly", priority: 0.5 },
   ];
 
-  // All public series (cached) — used for both the listing URLs and as the
-  // source of published works per series.
-  const series = await getGallerySeries();
+  // All public series (cached) — used for the listing URLs, the tag landing
+  // pages and as the source of published works per series.
+  const series = (await getGallerySeries()).filter((item) => item.slug !== "recommend");
 
   const seriesEntries: MetadataRoute.Sitemap = series.map((item) => ({
     url: `${SITE_URL}/works/${item.slug}`,
     lastModified: now,
     changeFrequency: "weekly",
-    priority: 0.8,
+    priority: 0.9,
   }));
 
-  // Published works per series (reuses the same cached query as the pages).
-  const worksPerSeries = await Promise.all(
-    series.map((item) => getWorksBySeries(item.slug, "newest"))
+  const [worksPerSeries, filterMetaPerSeries] = await Promise.all([
+    Promise.all(series.map((item) => getWorksBySeries(item.slug, "newest"))),
+    Promise.all(series.map((item) => getWorkFilterMetaBySeries(item.slug))),
+  ]);
+
+  const tagEntries: MetadataRoute.Sitemap = series.flatMap((item, index) =>
+    filterMetaPerSeries[index].tagFilters
+      .filter((tag) => tag.count >= MIN_INDEXABLE_TAG_WORKS)
+      .map((tag) => ({
+        url: `${SITE_URL}/works/${item.slug}?tag=${encodeURIComponent(tag.id)}`,
+        lastModified: now,
+        changeFrequency: "weekly" as const,
+        priority: 0.6,
+      }))
   );
 
-  const workEntries: MetadataRoute.Sitemap = worksPerSeries.flat().map((work) => ({
-    url: `${SITE_URL}/works/${work.seriesSlug}/${work.displayCode}`,
-    lastModified: work.updatedAt ? new Date(work.updatedAt) : now,
-    changeFrequency: "monthly",
-    priority: 0.7,
-  }));
+  // Each work lists the images a visitor can see on its page, so they are
+  // eligible for image search.
+  const workEntries: MetadataRoute.Sitemap = worksPerSeries.flat().map((work) => {
+    const images = work.variants
+      .filter((variant) => variant.status !== "hidden" && variant.originalStorageKey)
+      .map((variant) => getVariantDisplayImageCandidates(variant)[0])
+      .filter((url): url is string => Boolean(url));
+    return {
+      url: `${SITE_URL}/works/${work.seriesSlug}/${work.displayCode}`,
+      lastModified: work.updatedAt ? new Date(work.updatedAt) : now,
+      changeFrequency: "monthly",
+      priority: 0.7,
+      ...(images.length > 0 ? { images: [...new Set(images)] } : {}),
+    };
+  });
 
-  return [...staticEntries, ...seriesEntries, ...workEntries];
+  return [...staticEntries, ...seriesEntries, ...tagEntries, ...workEntries];
 }

@@ -455,3 +455,9 @@ body {
 @media (min-width: 1024px) {
   .gallery-masonry-grid { --gallery-cols: 5; }
 }
+
+/* Bilingual descriptive text (SeoText): Japanese first when the visitor
+   browses in Japanese. Both languages always stay in the page. */
+html[lang="ja"] .seo-text .seo-text-en {
+  order: 2;
+}

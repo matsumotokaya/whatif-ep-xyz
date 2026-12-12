@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { workImageAlt } from "@/lib/seo/tag-titles";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import type { WorkCardVideo, WorkListItem } from "@/lib/types";
@@ -203,7 +204,7 @@ export function WorkCard({ work, purchased = false, style, eager = false }: Work
                 <div key={slide.variantNumber} className="relative h-full w-full shrink-0 snap-start">
                   <CardImage
                     candidates={slide.candidates}
-                    alt={index === 0 ? work.title : `${work.title} (${index + 1})`}
+                    alt={workImageAlt(work, { variant: index + 1 })}
                     code={work.displayCode}
                     eager={eager && index === 0}
                   />
@@ -213,7 +214,7 @@ export function WorkCard({ work, purchased = false, style, eager = false }: Work
           ) : (
             <CardImage
               candidates={primaryCandidates}
-              alt={work.title}
+              alt={workImageAlt(work)}
               code={work.displayCode}
               eager={eager}
             />

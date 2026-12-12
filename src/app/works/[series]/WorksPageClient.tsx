@@ -696,9 +696,11 @@ function WorksPageInner({
 
       {/* Compact summary — scrolls away with the page. */}
       <div className="mb-4 mt-3 flex flex-wrap items-baseline gap-x-2 text-sm">
-        <h1 className="font-semibold text-foreground">Works</h1>
-        <span aria-hidden="true" className="text-muted">·</span>
-        <h2 className="text-muted">{seriesName}</h2>
+        <h1 className="flex items-baseline gap-x-2">
+          <span className="font-semibold text-foreground">Works</span>
+          <span aria-hidden="true" className="text-muted">·</span>
+          <span className="text-muted">{seriesName}</span>
+        </h1>
         <span aria-hidden="true" className="text-muted">·</span>
         <p className="tabular-nums text-muted">
           {isFiltered ? `${total} / ${filterMeta.total}` : total} works

@@ -5,6 +5,7 @@ import UpdatePasswordPageClient from "./UpdatePasswordPageClient";
 export const metadata: Metadata = {
   title: "Set new password",
   description: "Set a new password for your WHATIF account",
+  robots: { index: false },
 };
 
 function UpdatePasswordFallback() {

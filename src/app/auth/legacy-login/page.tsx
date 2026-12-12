@@ -5,6 +5,7 @@ import LegacyLoginPageClient from "./LegacyLoginPageClient";
 export const metadata: Metadata = {
   title: "Legacy Login",
   description: "Legacy The Club member login",
+  robots: { index: false },
 };
 
 function LegacyLoginFallback() {

@@ -7,21 +7,66 @@ import {
   getWorkFilterMetaBySeries,
 } from "@/lib/works";
 import { WorksPageClient } from "./WorksPageClient";
+import { SeoText } from "@/components/SeoText";
+import { seriesListCopy, tagListCopy } from "@/lib/seo/list-copy";
+import { workImageAlt } from "@/lib/seo/tag-titles";
+import { SITE_URL, absoluteUrl, breadcrumbJsonLd, jsonLdGraph } from "@/lib/seo/site";
 
 interface WorksSeriesPageProps {
   params: Promise<{ series: string }>;
   searchParams?: Promise<Record<string, string | string[] | undefined>>;
 }
 
+// A tag landing page (?tag=) is worth indexing on its own once it has a few
+// works; thinner ones point back to the series.
+const MIN_INDEXABLE_TAG_WORKS = 3;
+
+function firstParam(value: string | string[] | undefined): string | undefined {
+  return Array.isArray(value) ? value[0] : value;
+}
+
+async function resolveListSeo(series: string, tagParam: string | undefined) {
+  const name = await getSeriesDisplayName(series);
+  const seriesPath = `/works/${series}`;
+  if (tagParam) {
+    const meta = await getWorkFilterMetaBySeries(series);
+    const tag = meta.tagFilters.find((item) => item.id === tagParam);
+    if (tag && tag.count >= MIN_INDEXABLE_TAG_WORKS) {
+      return {
+        name,
+        copy: tagListCopy(series, name, { slug: tag.id, label: tag.label, count: tag.count }),
+        canonical: `${seriesPath}?tag=${encodeURIComponent(tag.id)}`,
+        tagLabel: tag.label as string | null,
+      };
+    }
+  }
+  return { name, copy: seriesListCopy(series, name), canonical: seriesPath, tagLabel: null };
+}
+
 export async function generateMetadata({
   params,
+  searchParams,
 }: WorksSeriesPageProps): Promise<Metadata> {
-  const { series } = await params;
-  const name = await getSeriesDisplayName(series);
+  const [{ series }, resolvedSearchParams] = await Promise.all([
+    params,
+    searchParams ?? Promise.resolve({} as Record<string, string | string[] | undefined>),
+  ]);
+  const { copy, canonical } = await resolveListSeo(series, firstParam(resolvedSearchParams.tag));
   return {
-    title: `${name} Gallery`,
-    description: `Browse WHATIF ${name.toLowerCase()} works`,
-    alternates: { canonical: `/works/${series}` },
+    title: copy.title,
+    description: copy.description,
+    alternates: { canonical },
+    openGraph: {
+      type: "website",
+      title: copy.title,
+      description: copy.description,
+      url: canonical,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: copy.title,
+      description: copy.description,
+    },
   };
 }
 
@@ -34,8 +79,7 @@ export default async function WorksSeriesPage({
     params,
     searchParams ?? Promise.resolve(emptySearchParams),
   ]);
-  const tagParam = resolvedSearchParams.tag;
-  const initialSelectedTagId = Array.isArray(tagParam) ? tagParam[0] : tagParam;
+  const initialSelectedTagId = firstParam(resolvedSearchParams.tag);
 
   // Catalog data (cached via unstable_cache) — fast, forms the static shell.
   const [seriesOptions, initialPage, filterMeta] = await Promise.all([
@@ -47,8 +91,37 @@ export default async function WorksSeriesPage({
   const selectedSeries = seriesOptions.find((item) => item.slug === series);
   if (!selectedSeries) notFound();
 
+  const { copy, canonical, tagLabel } = await resolveListSeo(series, initialSelectedTagId);
+  const jsonLd = jsonLdGraph(
+    {
+      "@type": "CollectionPage",
+      "@id": `${absoluteUrl(canonical)}#collection`,
+      name: copy.title,
+      description: copy.description,
+      url: absoluteUrl(canonical),
+      inLanguage: ["en", "ja"],
+      isPartOf: { "@id": `${SITE_URL}/#website` },
+      mainEntity: {
+        "@type": "ItemList",
+        numberOfItems: initialPage.total,
+        itemListElement: initialPage.items.map((item, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          url: absoluteUrl(`/works/${item.seriesSlug}/${item.displayCode}`),
+          name: workImageAlt(item),
+        })),
+      },
+    },
+    breadcrumbJsonLd([
+      { name: "Works", path: "/works/recommend" },
+      ...(series === "recommend" ? [] : [{ name: selectedSeries.name, path: `/works/${series}` }]),
+      ...(tagLabel ? [{ name: tagLabel, path: canonical }] : []),
+    ])
+  );
+
   return (
     <div className="w-full px-3 pb-6 sm:px-5 sm:pb-8">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
       <WorksPageClient
         series={seriesOptions}
         selectedSeriesSlug={series}
@@ -56,6 +129,13 @@ export default async function WorksSeriesPage({
         initialPage={initialPage}
         filterMeta={filterMeta}
         initialSelectedTagId={initialSelectedTagId ?? null}
+      />
+      <SeoText
+        headingEn={copy.headingEn}
+        headingJa={copy.headingJa}
+        bodyEn={copy.bodyEn}
+        bodyJa={copy.bodyJa}
+        className="mx-auto mt-16 max-w-3xl border-t border-border pt-6"
       />
     </div>
   );

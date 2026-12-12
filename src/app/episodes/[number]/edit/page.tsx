@@ -20,6 +20,7 @@ interface EditEpisodePageProps {
 export const metadata: Metadata = {
   title: "Edit Episode",
   description: "Edit a WHATIF episode",
+  robots: { index: false },
 };
 
 export const runtime = "nodejs";

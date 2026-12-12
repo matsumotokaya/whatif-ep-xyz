@@ -6,6 +6,7 @@ import { NewEpisodeForm } from "./NewEpisodeForm";
 export const metadata: Metadata = {
   title: "New Episode",
   description: "Create a new WHATIF episode",
+  robots: { index: false },
 };
 
 export const runtime = "nodejs";

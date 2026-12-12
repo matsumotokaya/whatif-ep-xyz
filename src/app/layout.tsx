@@ -6,6 +6,16 @@ import { GoogleAnalytics } from "@/components/GoogleAnalytics";
 import { AuthProvider } from "@/context/AuthContext";
 import { LanguageProvider } from "@/context/LanguageContext";
 import { InputModality } from "@/components/InputModality";
+import {
+  DEFAULT_OG_IMAGE,
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_TITLE,
+  SITE_URL,
+  jsonLdGraph,
+  organizationJsonLd,
+  websiteJsonLd,
+} from "@/lib/seo/site";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -18,47 +28,54 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, "") || "https://whatif-ep.xyz";
-
-const DEFAULT_OG_IMAGE = `${SITE_URL}/img/artwork_falling/12_bg.jpg`;
-
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "WHATIF Gallery",
-    template: "%s | WHATIF Gallery",
+    default: SITE_TITLE,
+    template: `%s | ${SITE_NAME}`,
   },
-  description: "WHATIF EP - Digital Art Gallery",
+  description: SITE_DESCRIPTION,
+  applicationName: SITE_NAME,
   keywords: [
     "WHATIF",
     "WHATIF EP",
-    "digital art",
-    "art gallery",
-    "illustration",
-    "wallpaper",
-    "IMAGINE",
+    "AI art",
+    "anime illustration",
+    "digital art gallery",
+    "anime wallpaper",
+    "phone wallpaper",
+    "desktop wallpaper",
+    "IMAGINE design tool",
+    "AIイラスト",
+    "壁紙",
   ],
   openGraph: {
-    title: "WHATIF Gallery",
-    description: "WHATIF EP - Digital Art Gallery",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
     type: "website",
-    siteName: "WHATIF Gallery",
+    siteName: SITE_NAME,
+    locale: "en_US",
+    alternateLocale: ["ja_JP"],
     url: SITE_URL,
     images: [
       {
         url: DEFAULT_OG_IMAGE,
         width: 1200,
         height: 630,
-        alt: "WHATIF Gallery",
+        alt: "WHATIF — an AI-driven art project of anime-style illustrations",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "WHATIF Gallery",
-    description: "WHATIF EP - Digital Art Gallery",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
     images: [DEFAULT_OG_IMAGE],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
   },
 };
 
@@ -77,13 +94,7 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "Organization",
-              name: "WHATIF Gallery",
-              url: SITE_URL,
-              logo: DEFAULT_OG_IMAGE,
-            }),
+            __html: jsonLdGraph(organizationJsonLd, websiteJsonLd),
           }}
         />
         <GoogleAnalytics />

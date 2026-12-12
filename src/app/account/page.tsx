@@ -13,6 +13,7 @@ import AccountPageClient, {
 export const metadata: Metadata = {
   title: "My Account",
   description: "WHATIF account settings and membership",
+  robots: { index: false },
 };
 
 // Authenticated users only — render the My Page dashboard. This is a dynamic,

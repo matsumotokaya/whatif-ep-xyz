@@ -12,6 +12,7 @@ import { getClubItems, getClubStats } from "@/lib/club/catalog";
 export const metadata: Metadata = {
   title: "The Club Library",
   description: "Premium The Club download library",
+  robots: { index: false },
 };
 
 export default async function ClubLibraryPage() {

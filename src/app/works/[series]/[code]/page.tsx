@@ -7,6 +7,11 @@ import { MotionDetailVideo } from "@/components/MotionDetailVideo";
 import { WorkDetailCarousel, type WorkDetailSlide } from "@/components/WorkDetailCarousel";
 import { WorkDetailActions } from "@/components/WorkDetailActions";
 import { BackToListButton } from "@/components/BackToListButton";
+import { SeoText } from "@/components/SeoText";
+import { buildWorkSeo } from "@/lib/seo/work-copy";
+import { seriesLabel, workImageAlt } from "@/lib/seo/tag-titles";
+import { SITE_URL, absoluteUrl, breadcrumbJsonLd, jsonLdGraph } from "@/lib/seo/site";
+import type { Work } from "@/lib/types";
 import { GallerySeriesSelect } from "@/components/GallerySeriesSelect";
 import {
   getVariantDetailImageCandidates,
@@ -68,36 +73,58 @@ export async function generateMetadata({
   if (!work) return { title: "Not Found" };
 
   const canonical = `/works/${work.seriesSlug}/${work.displayCode}`;
-  const descriptionParts = [
-    work.title,
-    work.themeCategory,
-    work.summary,
-  ].filter((part): part is string => Boolean(part && part.trim().length > 0));
-  const description =
-    descriptionParts.join(" - ") || `WHATIF ${work.seriesName} ${work.displayCode}`;
+  const seo = buildWorkSeo(workSeoInput(work));
+  // The curator's own note, when there is one, leads the description.
+  const note = work.summary?.trim();
+  const description = note ? `${note} — ${seo.description}`.slice(0, 200) : seo.description;
 
   const ogImage = work.primaryVariant
     ? getVariantDisplayImageCandidates(work.primaryVariant)[0]
     : undefined;
-  const images = ogImage ? [ogImage] : undefined;
+  const images = ogImage ? [{ url: ogImage, alt: seo.alt }] : undefined;
 
   return {
-    title: `${work.seriesName} ${work.displayCode}`,
+    title: seo.pageTitle,
     description,
+    keywords: seo.keywords,
     alternates: { canonical },
     openGraph: {
       type: "article",
-      title: `${work.seriesName} ${work.displayCode} - ${work.title}`,
+      title: seo.pageTitle,
       description,
       url: canonical,
+      ...(work.publishedAt ? { publishedTime: work.publishedAt } : {}),
+      ...(work.updatedAt ? { modifiedTime: work.updatedAt } : {}),
+      tags: work.tags.map((tag) => tag.label),
       ...(images ? { images } : {}),
     },
     twitter: {
       card: "summary_large_image",
-      title: `${work.seriesName} ${work.displayCode} - ${work.title}`,
+      title: seo.pageTitle,
       description,
       ...(images ? { images } : {}),
     },
+  };
+}
+
+// Variants a visitor can open, in carousel order semantics (hidden and
+// still-preparing ones excluded).
+function displayableVariants(work: Work) {
+  return work.variants.filter(
+    (variant) => variant.status !== "hidden" && variant.originalStorageKey
+  );
+}
+
+function workSeoInput(work: Work) {
+  return {
+    seriesSlug: work.seriesSlug,
+    seriesName: work.seriesName,
+    displayCode: work.displayCode,
+    sequenceNumber: work.sequenceNumber,
+    title: work.title,
+    tags: work.tags,
+    variantCount: displayableVariants(work).length,
+    isVideo: Boolean(work.primaryVariant?.videoUrl),
   };
 }
 
@@ -192,22 +219,79 @@ export default async function WorkDetailPage({
     slideVariants.findIndex((variant) => variant.id === currentVariant.id)
   );
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "CreativeWork",
-    name: work.title,
-    headline: `${work.seriesName} ${work.displayCode}`,
-    ...(work.themeCategory ? { genre: work.themeCategory } : {}),
-    ...(imageCandidates.length > 0 ? { image: imageCandidates } : {}),
-    ...(work.publishedAt ? { datePublished: work.publishedAt } : {}),
-    ...(work.updatedAt ? { dateModified: work.updatedAt } : {}),
-  };
+  const seo = buildWorkSeo({
+    ...workSeoInput(work),
+    hasWallpaper: Boolean(wallpaperPack),
+    hasImagine: Boolean(imagineUrl),
+  });
+  const workPath = `/works/${work.seriesSlug}/${work.displayCode}`;
+  const seriesTitle = seriesLabel(work.seriesSlug, work.seriesName);
+  const variantImages = slideVariants
+    .map((variant) => getVariantDisplayImageCandidates(variant)[0])
+    .filter((url): url is string => Boolean(url));
+  const primaryVideo = work.primaryVariant?.videoUrl ?? null;
+  const jsonLd = jsonLdGraph(
+    {
+      "@type": "VisualArtwork",
+      "@id": `${SITE_URL}${workPath}#artwork`,
+      name: `${seriesTitle} ${work.displayCode}`,
+      alternateName: work.title,
+      headline: seo.headline,
+      description: seo.bodyEn[0] ?? seo.description,
+      url: absoluteUrl(workPath),
+      mainEntityOfPage: absoluteUrl(workPath),
+      artform: primaryVideo ? "Motion graphic" : "Digital illustration",
+      artMedium: "AI-assisted digital art",
+      genre: "Anime-style illustration",
+      keywords: work.tags.map((tag) => tag.label).join(", "),
+      inLanguage: ["en", "ja"],
+      creator: { "@id": `${SITE_URL}/#organization` },
+      publisher: { "@id": `${SITE_URL}/#organization` },
+      isPartOf: {
+        "@type": "CreativeWorkSeries",
+        name: `WHATIF ${seriesTitle}`,
+        url: absoluteUrl(`/works/${work.seriesSlug}`),
+      },
+      ...(variantImages.length > 0
+        ? {
+            image: variantImages.map((url, index) => ({
+              "@type": "ImageObject",
+              contentUrl: url,
+              url,
+              name: workImageAlt(work, { variant: index + 1 }),
+              creator: { "@id": `${SITE_URL}/#organization` },
+              creditText: "WHATIF",
+              copyrightNotice: "© WHATIF",
+            })),
+          }
+        : {}),
+      ...(primaryVideo && work.primaryVariant
+        ? {
+            video: {
+              "@type": "VideoObject",
+              name: seo.pageTitle,
+              description: seo.description,
+              contentUrl: primaryVideo,
+              thumbnailUrl: variantImages[0],
+              uploadDate: work.publishedAt ?? work.createdAt,
+            },
+          }
+        : {}),
+      ...(work.publishedAt ? { datePublished: work.publishedAt } : {}),
+      ...(work.updatedAt ? { dateModified: work.updatedAt } : {}),
+    },
+    breadcrumbJsonLd([
+      { name: "Works", path: "/works/recommend" },
+      { name: seriesTitle, path: `/works/${work.seriesSlug}` },
+      { name: `#${work.displayCode}`, path: workPath },
+    ])
+  );
 
   return (
     <SavedWorksProvider hydrateUrl={userStateUrl}>
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      dangerouslySetInnerHTML={{ __html: jsonLd }}
     />
     <div className="flex min-h-0 flex-1 flex-col overflow-y-auto bg-background lg:overflow-hidden">
       <div className="flex flex-col lg:grid lg:min-h-0 lg:flex-1 lg:grid-cols-[minmax(0,1fr)_360px]">
@@ -218,6 +302,7 @@ export default async function WorkDetailPage({
               slides={slides}
               activeIndex={activeSlideIndex}
               title={work.title}
+              alts={slideVariants.map((_, index) => workImageAlt(work, { variant: index + 1 }))}
               basePath={`/works/${work.seriesSlug}/${work.displayCode}`}
             />
           ) : currentVariant.videoUrl ? (
@@ -229,7 +314,7 @@ export default async function WorkDetailPage({
               hasAudio={currentVariant.videoHasAudio}
             />
           ) : (
-            <EpisodeDetailImage candidates={imageCandidates} alt={work.title} />
+            <EpisodeDetailImage candidates={imageCandidates} alt={seo.alt} />
           )}
 
           {/* Save button overlaid at the top-right of the image */}
@@ -298,6 +383,7 @@ export default async function WorkDetailPage({
             <div className="mt-5">
               <p className="font-mono text-lg text-muted">#{work.displayCode}</p>
               <h1 className="mt-1 text-xl font-bold sm:text-2xl">{work.title}</h1>
+              <h2 className="mt-1 text-sm text-muted">{seo.headline}</h2>
               {work.tags.length > 0 && (
                 <div className="mt-4">
                   <p className="text-[10px] uppercase tracking-[0.2em] text-muted">
@@ -416,6 +502,14 @@ export default async function WorkDetailPage({
                 count={9}
               />
             </Suspense>
+
+            <SeoText
+              headingEn="About this work"
+              headingJa="この作品について"
+              bodyEn={seo.bodyEn}
+              bodyJa={seo.bodyJa}
+              className="mt-8 border-t border-border pt-5"
+            />
           </div>
 
         </aside>

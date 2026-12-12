@@ -12,6 +12,7 @@ import {
 } from "@/lib/wallpaper-purchases";
 import { getWorkBySeriesAndCode } from "@/lib/works";
 import WallpaperPageContent from "./WallpaperPageContent";
+import { seriesLabel, workHeadline } from "@/lib/seo/tag-titles";
 
 const IMAGINE_PLANS_BASE_URL = "/plans";
 
@@ -42,9 +43,13 @@ export async function generateMetadata({
   const work = await getWorkBySeriesAndCode(series, code);
   if (!work) return { title: "Not Found" };
 
+  const ref = `${seriesLabel(work.seriesSlug, work.seriesName)} ${work.displayCode}`;
+  const headline = workHeadline(work.tags, work.seriesSlug);
+  const canonical = `/works/${work.seriesSlug}/${work.displayCode}/wallpaper`;
   return {
-    title: `${work.seriesName} ${work.displayCode} Wallpaper`,
-    description: `${work.title} wallpaper pack`,
+    title: `${ref} Wallpaper Pack — Phone & Desktop`,
+    description: `${headline} wallpaper from WHATIF ${ref}, in Full HD and QHD for phone and desktop. Included with Premium or sold on its own.`,
+    alternates: { canonical },
   };
 }
 

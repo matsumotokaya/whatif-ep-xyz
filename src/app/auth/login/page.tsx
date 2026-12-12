@@ -5,6 +5,7 @@ import LoginPageClient from "./LoginPageClient";
 export const metadata: Metadata = {
   title: "Login",
   description: "WHATIF account login",
+  robots: { index: false },
 };
 
 function LoginFallback() {

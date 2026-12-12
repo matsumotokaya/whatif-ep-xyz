@@ -17,6 +17,8 @@ interface WorkDetailCarouselProps {
   /** Index of the variant the server rendered (from ?variant=). */
   activeIndex: number;
   title: string;
+  /** Alt text per slide, in slide order. */
+  alts?: string[];
   /** Base path of the work, e.g. /works/episode/0473. */
   basePath: string;
 }
@@ -48,7 +50,7 @@ function Chevron({ direction }: { direction: "left" | "right" }) {
  * never treated as navigation: only a variant changed from outside (the
  * Variants pills) scrolls the track.
  */
-export function WorkDetailCarousel({ slides, activeIndex, title, basePath }: WorkDetailCarouselProps) {
+export function WorkDetailCarousel({ slides, activeIndex, title, alts, basePath }: WorkDetailCarouselProps) {
   const router = useRouter();
   const trackRef = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(activeIndex);
@@ -142,7 +144,7 @@ export function WorkDetailCarousel({ slides, activeIndex, title, basePath }: Wor
             ) : (
               <EpisodeDetailImage
                 candidates={slide.candidates}
-                alt={slideIndex === 0 ? title : `${title} (${slideIndex + 1})`}
+                alt={alts?.[slideIndex] ?? (slideIndex === 0 ? title : `${title} (${slideIndex + 1})`)}
                 priority={slideIndex === activeIndex}
               />
             )}
