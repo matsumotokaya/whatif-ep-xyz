@@ -3,16 +3,18 @@
  * Register a finished still image (credited feed image) as a Gallery work in a
  * non-Content-Factory series such as "experiment".
  *
- *   npm run still -- add <image> --series experiment [--title "..."]
+ *   npm run still -- add <image> [<image>...] --series experiment [--title "..."]
  *        [--summary "..."] [--tag "Label"]... [--released YYYY-MM-DD]
  *        [--draft] [--dry-run]
  *
- * Uploads the original file plus a 720px WebP list thumbnail to the
- * whatif-assets R2 bucket (works/<series>/<code>/1/), then inserts works +
- * work_variants (+ work_tags / work_tag_map for each --tag, created if new,
- * tag_type 'general'). The source SHA-256 is stored in works.source_notes and
- * the same file is refused twice. Episode works come from Content Factory —
- * this script refuses series "episode".
+ * Several images make one work with one variant per image, in the order given
+ * (a carousel on the detail page; the first is the card image).
+ * Each original plus a 720px WebP list thumbnail goes to the whatif-assets R2
+ * bucket (works/<series>/<code>/<variant>/), then works + work_variants
+ * (+ work_tags / work_tag_map for each --tag, created if new, tag_type
+ * 'general') are inserted. Each source SHA-256 is stored in works.source_notes
+ * and a file already registered in the series is refused. Episode works come
+ * from Content Factory — this script refuses series "episode".
  *
  * Configuration: repository-local, gitignored .env.r2backfill.local.
  */
@@ -27,10 +29,13 @@ import sharp from "sharp";
 const EXPECTED_BUCKET = "whatif-assets";
 const EXPECTED_SUPABASE_HOST = "rgqduwojvylkulhyodqg.supabase.co";
 const USAGE =
-  'Usage: npm run still -- add <image> --series <slug> [--title "..."] [--summary "..."] [--tag "Label"]... [--released YYYY-MM-DD] [--draft] [--dry-run]';
+  'Usage: npm run still -- add <image> [<image>...] --series <slug> [--title "..."] [--summary "..."] [--tag "Label"]... [--released YYYY-MM-DD] [--draft] [--dry-run]';
 
 function parseArgs(argv) {
-  const [command, file, ...rest] = argv;
+  const [command, ...args] = argv;
+  const firstOption = args.findIndex((arg) => arg.startsWith("--"));
+  const files = firstOption === -1 ? args : args.slice(0, firstOption);
+  const rest = firstOption === -1 ? [] : args.slice(firstOption);
   const options = { series: null, title: null, summary: null, tags: [], released: null, draft: false, dryRun: false };
   for (let i = 0; i < rest.length; i++) {
     const arg = rest[i];
@@ -43,12 +48,12 @@ function parseArgs(argv) {
     else if (arg === "--dry-run") options.dryRun = true;
     else throw new Error(`Unknown option: ${arg}`);
   }
-  if (command !== "add" || !file || !options.series) throw new Error(USAGE);
+  if (command !== "add" || !files.length || !options.series) throw new Error(USAGE);
   if (options.series === "episode") throw new Error("Episode works are registered through Content Factory.");
   if (options.released && !/^\d{4}-\d{2}-\d{2}$/.test(options.released)) {
     throw new Error("--released must be YYYY-MM-DD");
   }
-  return { file: path.resolve(file), options };
+  return { files: files.map((file) => path.resolve(file)), options };
 }
 
 const slugify = (label) =>
@@ -60,19 +65,24 @@ function requireEnv(names) {
 }
 
 async function main() {
-  const { file, options } = parseArgs(process.argv.slice(2));
+  const { files: sourceFiles, options } = parseArgs(process.argv.slice(2));
   requireEnv(["SUPABASE_URL", "SUPABASE_SERVICE_ROLE_KEY"]);
   if (new URL(process.env.SUPABASE_URL).host !== EXPECTED_SUPABASE_HOST) {
     throw new Error(`Refusing to run against ${process.env.SUPABASE_URL}`);
   }
 
-  const original = await readFile(file);
-  const sourceHash = createHash("sha256").update(original).digest("hex");
-  const meta = await sharp(original).metadata();
-  const ext = (meta.format === "jpeg" ? "jpg" : meta.format) ?? path.extname(file).slice(1);
-  const contentType = { jpg: "image/jpeg", png: "image/png", webp: "image/webp" }[ext];
-  if (!contentType) throw new Error(`Unsupported image format: ${meta.format}`);
-  const thumb = await sharp(original).resize({ width: 720, withoutEnlargement: true }).webp({ quality: 84 }).toBuffer();
+  const images = [];
+  for (const file of sourceFiles) {
+    const original = await readFile(file);
+    const hash = createHash("sha256").update(original).digest("hex");
+    if (images.some((image) => image.hash === hash)) throw new Error(`Same image given twice: ${file}`);
+    const meta = await sharp(original).metadata();
+    const ext = (meta.format === "jpeg" ? "jpg" : meta.format) ?? path.extname(file).slice(1);
+    const contentType = { jpg: "image/jpeg", png: "image/png", webp: "image/webp" }[ext];
+    if (!contentType) throw new Error(`Unsupported image format in ${file}: ${meta.format}`);
+    const thumb = await sharp(original).resize({ width: 720, withoutEnlargement: true }).webp({ quality: 84 }).toBuffer();
+    images.push({ file, original, hash, meta, ext, contentType, thumb });
+  }
 
   const supabase = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, {
     auth: { persistSession: false },
@@ -84,13 +94,16 @@ async function main() {
     .single();
   if (seriesError) throw new Error(`Series "${options.series}" not found: ${seriesError.message}`);
 
-  const { data: duplicate } = await supabase
-    .from("works")
-    .select("display_code")
-    .eq("series_id", series.id)
-    .ilike("source_notes", `%source_sha256:${sourceHash}%`)
-    .maybeSingle();
-  if (duplicate) throw new Error(`Already registered as ${options.series} ${duplicate.display_code}`);
+  for (const image of images) {
+    const { data: duplicate } = await supabase
+      .from("works")
+      .select("display_code")
+      .eq("series_id", series.id)
+      .ilike("source_notes", `%source_sha256:${image.hash}%`)
+      .limit(1)
+      .maybeSingle();
+    if (duplicate) throw new Error(`${image.file} is already registered as ${options.series} ${duplicate.display_code}`);
+  }
 
   const { data: last } = await supabase
     .from("works")
@@ -102,17 +115,23 @@ async function main() {
   const sequence = (last?.sequence_number ?? 0) + 1;
   const code = String(sequence).padStart(series.number_padding ?? 4, "0");
   const title = options.title ?? `${options.series.toUpperCase()} ${code}`;
-  const released = options.released ?? (await stat(file)).mtime.toISOString().slice(0, 10);
+  const released = options.released ?? (await stat(sourceFiles[0])).mtime.toISOString().slice(0, 10);
 
   const short = (buf) => createHash("sha256").update(buf).digest("hex").slice(0, 12);
-  const files = [
-    { body: original, key: `works/${options.series}/${code}/1/original-${short(original)}.${ext}`, type: contentType },
-    { body: thumb, key: `works/${options.series}/${code}/1/thumb-${short(thumb)}.webp`, type: "image/webp" },
-  ];
+  images.forEach((image, index) => {
+    const dir = `works/${options.series}/${code}/${index + 1}`;
+    image.uploads = {
+      original: { body: image.original, key: `${dir}/original-${short(image.original)}.${image.ext}`, type: image.contentType },
+      thumb: { body: image.thumb, key: `${dir}/thumb-${short(image.thumb)}.webp`, type: "image/webp" },
+    };
+  });
 
-  console.log(`${options.series} ${code}  "${title}"  ${meta.width}x${meta.height}  released ${released}  ${options.draft ? "draft" : "published"}`);
+  console.log(`${options.series} ${code}  "${title}"  ${images.length} image(s)  released ${released}  ${options.draft ? "draft" : "published"}`);
   if (options.tags.length) console.log(`  tags: ${options.tags.join(", ")}`);
-  for (const f of files) console.log(`  ${f.key}  ${(f.body.length / 1024).toFixed(0)} KB`);
+  images.forEach((image, index) => {
+    console.log(`  ${code}-${index + 1}  ${image.meta.width}x${image.meta.height}  ${path.basename(image.file)}`);
+    for (const f of Object.values(image.uploads)) console.log(`    ${f.key}  ${(f.body.length / 1024).toFixed(0)} KB`);
+  });
   if (options.dryRun) {
     console.log("Dry run: nothing uploaded or written.");
     return;
@@ -130,17 +149,18 @@ async function main() {
     },
   });
   const publicBase = process.env.R2_PUBLIC_BASE_URL.replace(/\/$/, "");
-  for (const f of files) {
-    await r2.send(new PutObjectCommand({
-      Bucket: bucket,
-      Key: f.key,
-      Body: f.body,
-      ContentType: f.type,
-      CacheControl: "public, max-age=31536000, immutable",
-    }));
-    f.url = `${publicBase}/${f.key}`;
+  for (const image of images) {
+    for (const f of Object.values(image.uploads)) {
+      await r2.send(new PutObjectCommand({
+        Bucket: bucket,
+        Key: f.key,
+        Body: f.body,
+        ContentType: f.type,
+        CacheControl: "public, max-age=31536000, immutable",
+      }));
+      f.url = `${publicBase}/${f.key}`;
+    }
   }
-  const [originalFile, thumbFile] = files;
 
   const { data: work, error: workError } = await supabase
     .from("works")
@@ -153,7 +173,7 @@ async function main() {
       released_on: released,
       status: options.draft ? "draft" : "published",
       published_at: options.draft ? null : new Date().toISOString(),
-      source_notes: `source: ${file}\nsource_sha256:${sourceHash}`,
+      source_notes: images.map((image) => `source: ${image.file}\nsource_sha256:${image.hash}`).join("\n"),
     })
     .select("id")
     .single();
@@ -164,19 +184,21 @@ async function main() {
     throw new Error(`${message} (work row rolled back)`);
   };
 
-  const { error: variantError } = await supabase.from("work_variants").insert({
-    work_id: work.id,
-    variant_number: 1,
-    display_code: `${code}-1`,
-    variant_type: "image",
-    original_storage_key: originalFile.url,
-    thumbnail_storage_key: thumbFile.url,
-    width: meta.width,
-    height: meta.height,
-    status: "ready",
-    sort_order: 1,
-    is_primary: true,
-  });
+  const { error: variantError } = await supabase.from("work_variants").insert(
+    images.map((image, index) => ({
+      work_id: work.id,
+      variant_number: index + 1,
+      display_code: `${code}-${index + 1}`,
+      variant_type: "image",
+      original_storage_key: image.uploads.original.url,
+      thumbnail_storage_key: image.uploads.thumb.url,
+      width: image.meta.width,
+      height: image.meta.height,
+      status: "ready",
+      sort_order: index + 1,
+      is_primary: index === 0,
+    }))
+  );
   if (variantError) await rollback(`work_variants insert failed: ${variantError.message}`);
 
   for (const label of options.tags) {
