@@ -52,6 +52,10 @@ For wallpaper asset preparation, Content Factory registration, or resuming this 
 
 YouTube で公開した MV をギャラリーの MV に追加するときは `docs/MV.md` を読む。
 
+## Hidden works
+
+公開済みの作品をサイトから外す（非表示、欠番とは区別）ときは `docs/HIDDEN_WORKS.md` を読む。
+
 ## Experiment (still image) workflow
 
 Episode 以外の静止画（Experiment シリーズ、旧 Remix を含む）を登録するときは `docs/EXPERIMENT.md` を読む。

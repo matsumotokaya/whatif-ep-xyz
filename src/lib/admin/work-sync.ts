@@ -202,7 +202,7 @@ export async function syncEpisodeWork(
 
   const { data: existingWork } = await supabase
     .from("works")
-    .select("id, summary")
+    .select("id, summary, status")
     .eq("legacy_episode_id", payload.id)
     .maybeSingle();
 
@@ -220,7 +220,13 @@ export async function syncEpisodeWork(
           ? normalizeOptionalText(payload.summary)
           : existingWork?.summary ?? null,
       released_on: payload.released_on,
-      status: payload.is_published ? "published" : "draft",
+      // A work hidden on purpose stays hidden when its episode is saved again.
+      status:
+        existingWork?.status === "hidden"
+          ? "hidden"
+          : payload.is_published
+            ? "published"
+            : "draft",
       published_at: publishedAt,
     },
     {

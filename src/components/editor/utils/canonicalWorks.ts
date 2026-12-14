@@ -13,7 +13,7 @@ type WorkRow = {
   theme_category: string;
   summary: string | null;
   released_on: string | null;
-  status: 'draft' | 'published' | 'archived';
+  status: 'draft' | 'published' | 'hidden' | 'archived';
   published_at: string | null;
   is_featured: boolean;
 };

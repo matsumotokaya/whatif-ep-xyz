@@ -40,7 +40,10 @@ export type GallerySeriesSlug =
   | "motion"
   | "experiment";
 
-export type WorkStatus = "draft" | "published" | "archived";
+// hidden: an existing, once-published work taken off the site on purpose. Unlike a
+// missing number it keeps its number, images and records, and publishing it
+// again from Content Factory or the episode editor does not bring it back.
+export type WorkStatus = "draft" | "published" | "hidden" | "archived";
 export type WorkVariantStatus = "ready" | "preparing" | "hidden";
 export type WorkVariantType = "image" | "scene" | "angle" | "edit" | "video";
 export type WorkOfferType =

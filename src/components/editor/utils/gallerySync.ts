@@ -34,6 +34,7 @@ type WorkRow = {
   released_on: string | null;
   legacy_episode_id: number | null;
   is_featured: boolean;
+  status: string;
 };
 
 type WorkVariantRow = {
@@ -164,7 +165,7 @@ export async function syncGalleryWorkFromProductionProject(
 
   const existingWorkQuery = supabase
     .from('works')
-    .select('id, title, theme_category, summary, released_on, legacy_episode_id, is_featured');
+    .select('id, title, theme_category, summary, released_on, legacy_episode_id, is_featured, status');
 
   const { data: existingWorkData, error: existingWorkError } = project.project.work_id
     ? await existingWorkQuery
@@ -191,7 +192,8 @@ export async function syncGalleryWorkFromProductionProject(
     theme_category: existingWork?.theme_category ?? '',
     summary: existingWork?.summary ?? null,
     released_on: existingWork?.released_on ?? null,
-    status: 'published',
+    // A work hidden on purpose stays hidden when a variant is (re)published.
+    status: existingWork?.status === 'hidden' ? 'hidden' : 'published',
     published_at: new Date().toISOString(),
     is_featured: existingWork?.is_featured ?? false,
   };
