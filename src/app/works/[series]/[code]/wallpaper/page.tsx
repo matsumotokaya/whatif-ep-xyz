@@ -11,6 +11,7 @@ import {
   verifyAndRecordCheckoutSession,
 } from "@/lib/wallpaper-purchases";
 import { getWorkBySeriesAndCode } from "@/lib/works";
+import { OG_CARD_HEIGHT, OG_CARD_WIDTH, workOgCardPath } from "@/lib/og-card";
 import WallpaperPageContent from "./WallpaperPageContent";
 import { seriesLabel, workHeadline } from "@/lib/seo/tag-titles";
 
@@ -35,10 +36,11 @@ export async function generateMetadata({
   searchParams,
 }: WallpaperPageProps): Promise<Metadata> {
   const emptySearchParams: Record<string, string | string[] | undefined> = {};
-  const [{ series, code }] = await Promise.all([
+  const [{ series, code }, resolvedSearchParams] = await Promise.all([
     params,
     searchParams ?? Promise.resolve(emptySearchParams),
   ]);
+  const variantNumber = resolveVariantNumber(resolvedSearchParams);
 
   const work = await getWorkBySeriesAndCode(series, code);
   if (!work) return { title: "Not Found" };
@@ -46,10 +48,26 @@ export async function generateMetadata({
   const ref = `${seriesLabel(work.seriesSlug, work.seriesName)} ${work.displayCode}`;
   const headline = workHeadline(work.tags, work.seriesSlug);
   const canonical = `/works/${work.seriesSlug}/${work.displayCode}/wallpaper`;
+  const title = `${ref} Wallpaper Pack — Phone & Desktop`;
+  const description = `${headline} wallpaper from WHATIF ${ref}, in Full HD and QHD for phone and desktop. Included with Premium or sold on its own.`;
+  // The package cover (public sales image) as a 1200×630 card; the route
+  // falls back to the work's display image when the pack has no cover.
+  const images = [{
+    url: workOgCardPath(work.seriesSlug, work.displayCode, {
+      kind: "wallpaper",
+      variant: variantNumber,
+      version: work.updatedAt,
+    }),
+    width: OG_CARD_WIDTH,
+    height: OG_CARD_HEIGHT,
+    alt: `${ref} wallpaper pack`,
+  }];
   return {
-    title: `${ref} Wallpaper Pack — Phone & Desktop`,
-    description: `${headline} wallpaper from WHATIF ${ref}, in Full HD and QHD for phone and desktop. Included with Premium or sold on its own.`,
+    title,
+    description,
     alternates: { canonical },
+    openGraph: { type: "website", title, description, url: canonical, images },
+    twitter: { card: "summary_large_image", title, description, images },
   };
 }
 

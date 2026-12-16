@@ -23,6 +23,7 @@ import { buildWorkSeo } from "@/lib/seo/work-copy";
 import { seriesLabel, workImageAlt } from "@/lib/seo/tag-titles";
 import { SITE_URL, absoluteUrl, breadcrumbJsonLd, defaultOgImages, jsonLdGraph } from "@/lib/seo/site";
 import type { Work } from "@/lib/types";
+import { OG_CARD_HEIGHT, OG_CARD_WIDTH, workOgCardPath } from "@/lib/og-card";
 import { GallerySeriesSelect } from "@/components/GallerySeriesSelect";
 import {
   getVariantDetailImageCandidates,
@@ -90,10 +91,19 @@ export async function generateMetadata({
   const note = work.summary?.trim();
   const description = note ? `${note} — ${seo.description}`.slice(0, 200) : seo.description;
 
-  const ogImage = work.primaryVariant
-    ? getVariantDisplayImageCandidates(work.primaryVariant)[0]
-    : undefined;
-  const images = ogImage ? [{ url: ogImage, alt: seo.alt }] : defaultOgImages;
+  // A 1200×630 card built from the display image (portrait art would be
+  // cropped by social previews); the site default when there is no image.
+  const hasImage = work.primaryVariant
+    ? getVariantDisplayImageCandidates(work.primaryVariant).length > 0
+    : false;
+  const images = hasImage
+    ? [{
+        url: workOgCardPath(work.seriesSlug, work.displayCode, { version: work.updatedAt }),
+        width: OG_CARD_WIDTH,
+        height: OG_CARD_HEIGHT,
+        alt: seo.alt,
+      }]
+    : defaultOgImages;
 
   return {
     title: seo.pageTitle,
