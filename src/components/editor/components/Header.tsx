@@ -9,6 +9,7 @@ import {
   sharedNavItems,
   sharedSocialLinks,
 } from '@/components/header/shared';
+import { ImagineGuideBanner } from "@/components/ImagineGuideBanner";
 import { cn } from '../utils/cn';
 import { AuthButton } from './AuthButton';
 import { LanguageSwitcher } from './LanguageSwitcher';
@@ -274,6 +275,11 @@ export const Header = ({ onBackToManager, onInternalNavigate, bannerName, banner
                   );
                 })}
               </nav>
+
+              {/* IMAGINE guide video: opens full screen */}
+              <div className="mt-6 px-4">
+                <ImagineGuideBanner lang={headerLang} className="max-w-md" />
+              </div>
 
               {/* Legacy services: small and grey, below the main items. */}
               <div className="mt-6 flex flex-col gap-1 px-4">

@@ -15,6 +15,7 @@ import {
   sharedSocialLinks,
 } from "@/components/header/shared";
 import { SocialIcon } from "@/components/SocialIcons";
+import { ImagineGuideBanner } from "@/components/ImagineGuideBanner";
 
 function UserMenu() {
   const { user, profile, signOut } = useAuth();
@@ -367,6 +368,11 @@ export function Header() {
                   );
                 })}
               </nav>
+
+              {/* IMAGINE guide video: opens full screen */}
+              <div className="mt-6 px-4">
+                <ImagineGuideBanner lang={lang} className="max-w-md" />
+              </div>
 
               {/* Legacy services: small and grey, below the main items. */}
               <div className="mt-6 flex flex-col gap-1 px-4">

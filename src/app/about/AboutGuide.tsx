@@ -5,16 +5,10 @@ import Link from "next/link";
 import { useState } from "react";
 import { useLanguage } from "@/context/LanguageContext";
 import { guide } from "./guideCopy";
-
-interface GuideVideo {
-  src: string;
-  poster: string;
-}
+import { imagineGuideVideo } from "@/lib/imagine-guide";
 
 interface Props {
   products: { code: string; cover: string }[];
-  /** Guide video per language; languages other than Japanese get English. */
-  videos?: { en: GuideVideo; ja: GuideVideo };
 }
 
 const row = "mx-auto w-full max-w-6xl px-5 sm:px-10";
@@ -25,11 +19,11 @@ const link =
 const heading = "text-balance text-2xl font-bold leading-snug tracking-tight sm:text-4xl";
 const label = "mb-4 font-mono text-xs font-semibold tracking-[0.17em]";
 
-export function AboutGuide({ products, videos }: Props) {
+export function AboutGuide({ products }: Props) {
   const { lang } = useLanguage();
   const t = guide[lang];
   const [failed, setFailed] = useState(false);
-  const video = videos ? (lang === "ja" ? videos.ja : videos.en) : undefined;
+  const video = imagineGuideVideo(lang);
   return (
     <article lang={lang}>
       <section className="overflow-hidden bg-[#f2f2f6]">
