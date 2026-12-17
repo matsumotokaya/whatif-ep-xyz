@@ -53,9 +53,6 @@ export function AboutGuide({ products, video, captions }: Props) {
               <Link className={link} href="/works/recommend">
                 {t.gallery} →
               </Link>
-              <Link className={link} href="/about/art">
-                {t.art} →
-              </Link>
             </div>
           </div>
         </div>

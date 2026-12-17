@@ -3,7 +3,6 @@ import type { Language } from "@/context/LanguageContext";
 type Guide = {
   intro: string;
   gallery: string;
-  art: string;
   shop: string;
   create: string;
   pack: string;
@@ -23,7 +22,6 @@ export const guide: Record<Language, Guide> = {
     intro:
       "WHATIFは、AIを使ったオリジナルイラストを一作ずつ、エピソード番号とともに発表するアートプロジェクトです。好きな作品を壁紙にしたり、文字を入れて自分だけのデザインを作ったりできます。",
     gallery: "ギャラリーを見る",
-    art: "オープニングを見る",
     shop: "壁紙を買う",
     create: "IMAGINEで作る",
     pack: "好きな絵を、毎日の壁紙に。",
@@ -49,7 +47,6 @@ export const guide: Record<Language, Guide> = {
     intro:
       "WHATIF is an AI art project that publishes original illustrations as numbered episodes. Pick a favorite for your screen or add your own words to make a personal design.",
     gallery: "Browse the gallery",
-    art: "Watch the opening",
     shop: "Shop wallpapers",
     create: "Create with IMAGINE",
     pack: "Take your favorite art to your phone or desktop.",
@@ -75,7 +72,6 @@ export const guide: Record<Language, Guide> = {
     intro:
       "WHATIF 是以编号系列发布原创插画的 AI 艺术项目。你可以把喜欢的作品设为壁纸，也可以加上自己的文字，创作专属设计。",
     gallery: "浏览画廊",
-    art: "观看开场",
     shop: "购买壁纸",
     create: "用 IMAGINE 创作",
     pack: "让喜欢的作品出现在手机和电脑上。",
@@ -97,7 +93,6 @@ export const guide: Record<Language, Guide> = {
     intro:
       "WHATIF 是以編號系列發表原創插畫的 AI 藝術計畫。你可以把喜愛的作品設為桌布，或加上自己的文字，創作專屬設計。",
     gallery: "瀏覽藝廊",
-    art: "觀看開場",
     shop: "購買桌布",
     create: "用 IMAGINE 創作",
     pack: "讓喜愛的作品出現在手機和電腦上。",
@@ -119,7 +114,6 @@ export const guide: Record<Language, Guide> = {
     intro:
       "WHATIF는 AI를 활용한 오리지널 일러스트를 에피소드 번호와 함께 공개하는 아트 프로젝트입니다. 좋아하는 작품을 배경화면으로 쓰거나 글자를 넣어 나만의 디자인을 만들어 보세요.",
     gallery: "갤러리 보기",
-    art: "오프닝 보기",
     shop: "배경화면 구매",
     create: "IMAGINE으로 만들기",
     pack: "좋아하는 작품을 휴대폰과 PC 화면에.",
