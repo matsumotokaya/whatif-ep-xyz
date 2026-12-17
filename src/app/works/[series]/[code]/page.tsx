@@ -36,6 +36,9 @@ import {
 import { SavedWorksProvider } from "@/context/SavedWorksContext";
 import { SaveButton } from "@/components/SaveButton";
 import { NearbyWallpapers } from "./NearbyWallpapers";
+import { RelatedWorks } from "./RelatedWorks";
+import { WorkShare } from "@/components/WorkShare";
+import { FollowWhatif } from "@/components/FollowWhatif";
 import {
   getAdjacentWorks,
   getGalleryNavSeries,
@@ -594,6 +597,13 @@ export default async function WorkDetailPage({
             />
             )}
 
+            <WorkShare
+              url={absoluteUrl(workPath)}
+              text={`${work.title.includes(work.displayCode) ? work.title : `${work.title} #${work.displayCode}`} — WHATIF`}
+              imageUrl={getVariantDisplayImageCandidates(currentVariant)[0] ?? null}
+              itemId={`${work.seriesSlug}/${work.displayCode}`}
+            />
+
             <Suspense fallback={null}>
               <NearbyWallpapers
                 seriesSlug={work.seriesSlug}
@@ -602,6 +612,17 @@ export default async function WorkDetailPage({
                 count={9}
               />
             </Suspense>
+
+            <Suspense fallback={null}>
+              <RelatedWorks
+                work={work}
+                exclude={[adjacent.prev?.id, adjacent.next?.id].filter(
+                  (id): id is string => Boolean(id)
+                )}
+              />
+            </Suspense>
+
+            <FollowWhatif />
 
             <SeoText
               headingEn={mv ? "About this music video" : "About this work"}

@@ -30,16 +30,27 @@ export const sharedNavItems: Array<{
   { key: "about", href: "/about" },
 ];
 
+// Official WHATIF accounts, in menu order (also the work page's follow block).
 export const sharedSocialLinks = [
   {
     href: "https://www.instagram.com/whatif.ep/",
     label: "Instagram",
+    icon: "instagram",
+    handle: "whatif.ep",
+  },
+  {
+    href: "https://www.youtube.com/@WHATIF-u3t",
+    label: "YouTube",
+    icon: "youtube",
+    handle: "WHATIF-u3t",
   },
   {
     href: "https://www.threads.com/@whatif.ep",
     label: "Threads",
+    icon: "threads",
+    handle: "whatif.ep",
   },
-];
+] as const;
 
 export const sharedChromeCopy: Record<
   SharedHeaderLanguage,

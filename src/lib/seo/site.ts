@@ -27,6 +27,8 @@ export const defaultOgImages = [
 
 export const SOCIAL_PROFILES = [
   "https://www.instagram.com/whatif.ep/",
+  "https://www.youtube.com/@WHATIF-u3t",
+  "https://www.threads.com/@whatif.ep",
   "https://whatif.stores.jp/",
 ];
 

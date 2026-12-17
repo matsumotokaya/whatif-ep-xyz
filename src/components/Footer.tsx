@@ -16,6 +16,7 @@
 import Link from "next/link";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { useLanguage, type Language } from "@/context/LanguageContext";
+import { SocialIcon } from "@/components/SocialIcons";
 
 const COPY: Record<Language, {
   tagline: string;
@@ -132,6 +133,15 @@ export function Footer() {
               >
                 <InstagramIcon />
                 whatif.ep
+              </a>
+              <a
+                href="https://www.youtube.com/@WHATIF-u3t"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-1 text-sm text-muted transition-colors hover:text-foreground"
+              >
+                <SocialIcon name="youtube" />
+                YouTube
               </a>
               <a
                 href="https://www.threads.com/@whatif.ep"

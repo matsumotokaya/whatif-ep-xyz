@@ -1294,3 +1294,92 @@ export async function getNearbyWallpapers(
 ): Promise<WallpaperCoverItem[]> {
   return _cachedNearbyWallpapers(seriesSlug, workId, sequenceNumber, count);
 }
+
+// ─── Related works ────────────────────────────────────────────────────────────
+
+export interface RelatedWorkItem {
+  id: string;
+  seriesSlug: string;
+  displayCode: string;
+  title: string;
+  /** Thumbnail URLs, best first; the card falls back down the list. */
+  imageCandidates: string[];
+  isVideo: boolean;
+  /** Chosen for shared tags (rather than as a nearby number). */
+  matchedByTags: boolean;
+}
+
+// How much a shared tag says about two works being alike. Scene and the
+// hand-made labels (general/special) say the most, palette the least.
+const RELATED_TAG_WEIGHT: Record<string, number> = {
+  scene: 3,
+  general: 3,
+  special: 3,
+  mood: 2,
+  palette: 1,
+};
+
+// Stable per-pair jitter: ties are broken differently on each page, so the
+// same few works are not shown everywhere, but a page always shows the same.
+function pairJitter(a: string, b: string): number {
+  let hash = 0;
+  for (const char of a + b) hash = (hash * 31 + char.charCodeAt(0)) | 0;
+  return (hash >>> 0) / 0xffffffff;
+}
+
+/**
+ * Works of the same series to show under "More like this": those sharing the
+ * most (weighted) tags first, then — for untagged works or to fill the row —
+ * the nearest by number. Prev/next are left out; the page links them already.
+ */
+export async function getRelatedWorks(
+  work: Pick<Work, "id" | "seriesSlug" | "sequenceNumber" | "tags">,
+  exclude: string[] = [],
+  count = 9
+): Promise<RelatedWorkItem[]> {
+  const all = await getVisibleWorksBySeries(work.seriesSlug);
+  const skip = new Set([work.id, ...exclude]);
+  const ownTags = new Map(work.tags.map((tag) => [tag.id, tag.tagType]));
+
+  const scored = all
+    .filter((candidate) => !skip.has(candidate.id))
+    .map((candidate) => {
+      let score = 0;
+      for (const tag of candidate.tags) {
+        const type = ownTags.get(tag.id);
+        if (type !== undefined) score += RELATED_TAG_WEIGHT[type] ?? 1;
+      }
+      const distance = Math.abs(candidate.sequenceNumber - work.sequenceNumber);
+      return { candidate, score, distance, jitter: pairJitter(work.id, candidate.id) };
+    });
+
+  const byTags = scored
+    .filter((entry) => entry.score > 0)
+    .sort((a, b) => b.score - a.score || a.jitter - b.jitter)
+    .slice(0, count);
+  const chosen = new Set(byTags.map((entry) => entry.candidate.id));
+  const nearby = scored
+    .filter((entry) => !chosen.has(entry.candidate.id))
+    .sort((a, b) => a.distance - b.distance)
+    .slice(0, count - byTags.length);
+
+  return [...byTags, ...nearby].map(({ candidate, score }) => {
+    const primary = candidate.primaryVariant;
+    const candidates = [
+      candidate.feedThumbUrl,
+      candidate.seriesSlug === "episode"
+        ? getGalleryListThumbnailUrl(candidate.seriesSlug, candidate.displayCode)
+        : null,
+      ...(primary ? getVariantThumbnailCandidates(primary) : []),
+    ].filter((value): value is string => Boolean(value));
+    return {
+      id: candidate.id,
+      seriesSlug: candidate.seriesSlug,
+      displayCode: candidate.displayCode,
+      title: candidate.title,
+      imageCandidates: [...new Set(candidates)],
+      isVideo: Boolean(primary?.videoUrl),
+      matchedByTags: score > 0,
+    };
+  });
+}
