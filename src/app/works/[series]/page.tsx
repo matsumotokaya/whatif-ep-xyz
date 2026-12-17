@@ -99,6 +99,7 @@ export default async function WorksSeriesPage({
     params,
     searchParams ?? Promise.resolve(emptySearchParams),
   ]);
+  const wallpaperOnly = series === "episode" && firstParam(resolvedSearchParams.wallpaperOnly) === "1";
   const initialSelectedTagId = firstParam(resolvedSearchParams.tag);
 
   if (series === MUSIC_VIDEO_SLUG) return <MusicVideoPage />;
@@ -106,7 +107,7 @@ export default async function WorksSeriesPage({
   // Catalog data (cached via unstable_cache) — fast, forms the static shell.
   const [seriesOptions, initialPage, filterMeta] = await Promise.all([
     getGalleryNavSeries(),
-    getWorkCardsPageBySeries(series, { tagSlug: initialSelectedTagId ?? null }),
+    getWorkCardsPageBySeries(series, { tagSlug: initialSelectedTagId ?? null, wallpaperOnly }),
     getWorkFilterMetaBySeries(series),
   ]);
 
@@ -145,6 +146,8 @@ export default async function WorksSeriesPage({
     <div className="w-full px-3 pb-6 sm:px-5 sm:pb-8">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
       <WorksPageClient
+        key={wallpaperOnly ? "wallpapers" : "all"}
+        initialWallpaperOnly={wallpaperOnly}
         series={seriesOptions}
         selectedSeriesSlug={series}
         seriesName={selectedSeries.name}

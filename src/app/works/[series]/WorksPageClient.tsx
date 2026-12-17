@@ -135,6 +135,7 @@ interface WorksPageClientProps {
   seriesName: string;
   initialPage: WorkListPage;
   filterMeta: WorkFilterMeta;
+  initialWallpaperOnly?: boolean;
   initialSelectedTagId?: string | null;
 }
 
@@ -160,6 +161,7 @@ function WorksPageInner({
   filterMeta,
   purchasedCodes,
   savedWorkIds,
+  initialWallpaperOnly = false,
   initialSelectedTagId,
 }: {
   series: GallerySeries[];
@@ -169,6 +171,7 @@ function WorksPageInner({
   filterMeta: WorkFilterMeta;
   purchasedCodes: string[];
   savedWorkIds: string[];
+  initialWallpaperOnly?: boolean;
   initialSelectedTagId?: string | null;
 }) {
   const { lang } = useLanguage();
@@ -190,7 +193,7 @@ function WorksPageInner({
       : null
   );
   const [savedOnly, setSavedOnly] = useState(restored?.savedOnly ?? false);
-  const [wallpaperOnly, setWallpaperOnly] = useState(restored?.wallpaperOnly ?? false);
+  const [wallpaperOnly, setWallpaperOnly] = useState(restored?.wallpaperOnly ?? initialWallpaperOnly);
   const [selectedTagId, setSelectedTagId] = useState<string | null>(
     restored ? restored.selectedTagId : initialSelectedTagId ?? null
   );
@@ -229,7 +232,7 @@ function WorksPageInner({
     selectedSeriesSlug,
     "newest",
     "all",
-    "all-wallpapers",
+    initialWallpaperOnly ? "wallpaper" : "all-wallpapers",
     initialSelectedTagId ?? "all-tags",
     "all-works",
   ].join("|");

@@ -163,8 +163,8 @@ function UserMenu() {
 export function Header() {
   const pathname = usePathname();
   // Transparent header over the full-screen hero. The root redirects to the
-  // gallery, but the hero page now lives at /about.
-  const isHome = pathname === "/" || pathname === "/about";
+  // gallery, but the hero page now lives at /about/art.
+  const isHome = pathname === "/" || pathname === "/about/art";
   const { user, loading } = useAuth();
   const { lang } = useLanguage();
   const [menuOpen, setMenuOpen] = useState(false);
