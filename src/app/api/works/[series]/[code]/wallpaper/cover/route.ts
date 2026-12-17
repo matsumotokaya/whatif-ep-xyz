@@ -24,7 +24,7 @@ export async function GET(
   let upstream: Response;
   try {
     upstream = await fetch(pack.cover.publicUrl, {
-      next: { revalidate: 3600 },
+      cache: "no-store",
     });
   } catch {
     return NextResponse.json(

@@ -1,11 +1,11 @@
 "use client";
 
+import { shopEvent } from "./shopEvents";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useAuth } from "@/context/AuthContext";
 import { useLanguage, type Language } from "@/context/LanguageContext";
 import { offers } from "./wallpaperOffer";
-import { DownloadButton } from "./DownloadButton";
 
 // Localized labels for the work detail aside CTA cluster.
 const COPY: Record<
@@ -14,7 +14,6 @@ const COPY: Record<
     edit: string;
     editIllustration: string;
     editIllustrationPending: string;
-    download: string;
     storeItem: string;
     purchased: string;
   }
@@ -23,7 +22,6 @@ const COPY: Record<
     edit: "Edit",
     editIllustration: "Edit illustration",
     editIllustrationPending: "Edit illustration: coming soon",
-    download: "Download",
     storeItem: "Store Item",
     purchased: "Purchased",
   },
@@ -31,7 +29,6 @@ const COPY: Record<
     edit: "編集",
     editIllustration: "イラストを編集",
     editIllustrationPending: "イラストを編集: 準備中",
-    download: "ダウンロード",
     storeItem: "ストアアイテム",
     purchased: "購入済み",
   },
@@ -39,7 +36,6 @@ const COPY: Record<
     edit: "编辑",
     editIllustration: "编辑插画",
     editIllustrationPending: "编辑插画：准备中",
-    download: "下载",
     storeItem: "商店商品",
     purchased: "已购买",
   },
@@ -47,7 +43,6 @@ const COPY: Record<
     edit: "編輯",
     editIllustration: "編輯插畫",
     editIllustrationPending: "編輯插畫：準備中",
-    download: "下載",
     storeItem: "商店商品",
     purchased: "已購買",
   },
@@ -55,7 +50,6 @@ const COPY: Record<
     edit: "편집",
     editIllustration: "일러스트 편집",
     editIllustrationPending: "일러스트 편집: 준비 중",
-    download: "다운로드",
     storeItem: "스토어 아이템",
     purchased: "구매 완료",
   },
@@ -72,33 +66,11 @@ function SparklesIcon({ className }: { className?: string }) {
   );
 }
 
-// Download icon (down arrow into a tray).
-function DownloadIcon({ className }: { className?: string }) {
-  return (
-    <svg
-      className={className}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      aria-hidden="true"
-    >
-      <path
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth={2}
-        d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"
-      />
-    </svg>
-  );
-}
-
 interface WorkDetailActionsProps {
   editHref: string | null;
   imagineUrl: string | null;
-  downloadUrl: string;
-  downloadFilename: string;
   storeUrl: string | null;
-  offer?: { href: string; stateUrl: string; count: number; devices: string };
+  offer?: { series: string; code: string; variant: number; href: string; stateUrl: string; count: number; devices: string };
   /** Motion (video) works have no IMAGINE template or still download. */
   isVideo?: boolean;
   /** Show the "Edit illustration (coming)" placeholder when no template exists. */
@@ -108,8 +80,6 @@ interface WorkDetailActionsProps {
 export function WorkDetailActions({
   editHref,
   imagineUrl,
-  downloadUrl,
-  downloadFilename,
   storeUrl,
   offer,
   isVideo = false,
@@ -119,7 +89,6 @@ export function WorkDetailActions({
   const { lang } = useLanguage();
   const t = COPY[lang];
   const isAdmin = profile?.role === "admin";
-  const labels = offers[lang];
 
   return (
     <>
@@ -156,17 +125,6 @@ export function WorkDetailActions({
           </span>
         )}
 
-        {!isVideo && (
-          <DownloadButton
-            url={downloadUrl}
-            filename={downloadFilename}
-            className={`${offer ? "order-first" : ""} inline-flex items-center justify-center gap-2 rounded-lg border border-border bg-surface px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-surface-hover`}
-          >
-            <DownloadIcon className="h-4 w-4" />
-            {offer ? labels.free : t.download}
-          </DownloadButton>
-        )}
-
         {storeUrl && (
           <a
             href={storeUrl}
@@ -183,6 +141,7 @@ export function WorkDetailActions({
 }
 
 function WallpaperOffer({
+  series, code, variant,
   href,
   stateUrl,
   count,
@@ -214,6 +173,7 @@ function WallpaperOffer({
   return (
     <Link
       href={href}
+      onClick={() => shopEvent("select_item", series, code, variant)}
       className="btn-press mt-3 block rounded-xl border border-border bg-surface p-3 text-center transition-colors hover:bg-surface-hover"
     >
       <div className="flex flex-wrap items-center justify-center gap-x-2">

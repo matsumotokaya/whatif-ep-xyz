@@ -87,7 +87,7 @@ export function AboutGuide({ products }: Props) {
             ))}
           </div>
         )}
-        <Link href="/works/episode?wallpaperOnly=1" className={link + " mt-5"}>
+        <Link href="/shop" className={link + " mt-5"}>
           {t.browse} →
         </Link>
       </section>

@@ -2,6 +2,7 @@ import type { Language } from "@/context/LanguageContext";
 
 export type SharedHeaderLanguage = Language;
 export type SharedNavItemKey =
+  | "shop"
   | "works"
   | "templates"
   | "club"
@@ -29,6 +30,7 @@ export const sharedNavItems: Array<{
   legacy?: boolean;
 }> = [
   { key: "works", href: "/works/recommend", activePrefix: "/works" },
+  { key: "shop", href: "/shop" },
   { key: "templates", href: "/imagine" },
   { key: "about", href: "/about" },
   { key: "club", href: "/the-club", legacy: true },
@@ -129,8 +131,9 @@ export const sharedNavCopy: Record<
     works: {
       label: "WORKS",
       description:
-        "A gallery of WHATIF artworks and short videos shared on Instagram and Threads. Selected images are available for download.",
+        "A gallery of WHATIF artworks and short videos shared on Instagram and Threads.",
     },
+    shop: { label: "Wallpaper Shop · $1 each", description: "WHATIF · Digital Wallpaper" },
     templates: {
       label: "DESIGN TEMPLATES",
       description:
@@ -151,8 +154,9 @@ export const sharedNavCopy: Record<
     works: {
       label: "WORKS",
       description:
-        "Instagram と Threads で公開している WHATIF のアートワークとショート動画のギャラリーです。一部画像はダウンロードできます。",
+        "Instagram と Threads で公開している WHATIF のアートワークとショート動画のギャラリーです。",
     },
+    shop: { label: "壁紙ショップ　各 $1", description: "WHATIF · Digital Wallpaper" },
     templates: {
       label: "DESIGN TEMPLATES",
       description:
@@ -173,8 +177,9 @@ export const sharedNavCopy: Record<
     works: {
       label: "WORKS",
       description:
-        "在 Instagram 与 Threads 上发布的 WHATIF 作品与短视频画廊。部分图片可供下载。",
+        "在 Instagram 与 Threads 上发布的 WHATIF 作品与短视频画廊。",
     },
+    shop: { label: "壁纸商店 · 每款 $1", description: "WHATIF · Digital Wallpaper" },
     templates: {
       label: "DESIGN TEMPLATES",
       description:
@@ -195,8 +200,9 @@ export const sharedNavCopy: Record<
     works: {
       label: "WORKS",
       description:
-        "在 Instagram 與 Threads 上發布的 WHATIF 作品與短影片藝廊。部分圖片可供下載。",
+        "在 Instagram 與 Threads 上發布的 WHATIF 作品與短影片藝廊。",
     },
+    shop: { label: "桌布商店 · 每款 $1", description: "WHATIF · Digital Wallpaper" },
     templates: {
       label: "DESIGN TEMPLATES",
       description:
@@ -217,8 +223,9 @@ export const sharedNavCopy: Record<
     works: {
       label: "WORKS",
       description:
-        "Instagram과 Threads에 공개한 WHATIF 아트워크와 숏폼 영상 갤러리입니다. 일부 이미지는 다운로드할 수 있습니다.",
+        "Instagram과 Threads에 공개한 WHATIF 아트워크와 숏폼 영상 갤러리입니다.",
     },
+    shop: { label: "배경화면 스토어 · 각 $1", description: "WHATIF · Digital Wallpaper" },
     templates: {
       label: "DESIGN TEMPLATES",
       description:

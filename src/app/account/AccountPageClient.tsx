@@ -363,14 +363,16 @@ function formatAmount(
 }
 
 function SectionCard({
+  id,
   title,
   children,
 }: {
+  id?: string;
   title: string;
   children: React.ReactNode;
 }) {
   return (
-    <section className="rounded-2xl border border-border bg-surface p-6 sm:p-8">
+    <section id={id} className="scroll-mt-20 rounded-2xl border border-border bg-surface p-6 sm:p-8">
       <h2 className="text-sm font-semibold uppercase tracking-[0.18em] text-muted">
         {title}
       </h2>
@@ -551,7 +553,7 @@ export default function AccountPageClient({ view }: { view: AccountView }) {
         </SectionCard>
 
         {/* Purchase history */}
-        <SectionCard title={t.purchases}>
+        <SectionCard id="purchases" title={t.purchases}>
           {view.purchases.length === 0 ? (
             <p className="text-sm text-muted">{t.purchasesEmpty}</p>
           ) : (

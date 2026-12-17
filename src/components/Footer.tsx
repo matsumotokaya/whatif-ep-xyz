@@ -159,7 +159,7 @@ export function Footer() {
                 className="flex items-center gap-1 text-sm text-muted transition-colors hover:text-foreground"
               >
                 <StoreIcon />
-                Store
+                STORES ↗
               </a>
             </div>
           </div>

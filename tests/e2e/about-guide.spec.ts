@@ -11,8 +11,8 @@ test("About connects the wallpaper catalog and IMAGINE", async ({ page }) => {
   await expect(guide.locator('a[href="/plans"]')).toBeVisible();
   await guide.locator('a[href="#wallpapers"]').click();
   await expect(guide.locator('a[href$="/wallpaper"]').first()).toContainText("$1");
-  await guide.locator('a[href*="wallpaperOnly"]').click();
-  await expect(page.getByRole("button", { name: "壁紙", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await guide.locator('a[href="/shop"]').click();
+  await expect(page.getByRole("heading", { name: /すべての壁紙/ })).toBeVisible();
 });
 
 test("the former opening leads to About and the guide supports all five languages", async ({ page }) => {

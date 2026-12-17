@@ -305,3 +305,44 @@ export async function getPublishedWallpaperPack(
 ): Promise<WallpaperPack | null> {
   return _cachedWallpaperPack(seriesSlug, displayCode, variantNumber);
 }
+
+// Fetch only roles, never storage paths. A cover alone isn't a sellable pack.
+export const listWallpaperPacks = unstable_cache(
+  async (series: string) => {
+    const db = createAdminClient();
+    if (!db) throw new Error("Wallpaper catalog unavailable");
+    const { data, error } = await db
+      .from("production_projects")
+      .select("work_display_code,variant_number,production_outputs!inner(role)")
+      .eq("work_series_slug", series)
+      .eq("status", "published")
+      .eq("production_outputs.is_current", true)
+      .eq("production_outputs.status", "ready")
+      .not("production_outputs.storage_path", "is", null)
+      .not("production_outputs.storage_bucket", "is", null)
+      .in("production_outputs.role", ["package_cover", ...WALLPAPER_ROLE_ORDER]);
+    if (error) throw new Error(error.message);
+    const projects = (data ?? []) as {
+      work_display_code: string;
+      variant_number: number;
+      production_outputs: { role: string }[];
+    }[];
+    return projects.flatMap((project) => {
+      const roles = new Set(
+        project.production_outputs.map((output: { role: string }) => output.role),
+      );
+      const files = WALLPAPER_ROLE_ORDER.filter((role) => roles.has(role));
+      return files.length && roles.has("package_cover")
+        ? [
+            {
+              code: project.work_display_code,
+              variant: project.variant_number,
+              count: files.length,
+            },
+          ]
+        : [];
+    });
+  },
+  ["shop-packs"],
+  { tags: ["production"], revalidate: 3600 },
+);

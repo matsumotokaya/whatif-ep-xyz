@@ -5,7 +5,7 @@ import Script from "next/script";
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
 
 export function GoogleAnalytics() {
-  if (!GA_ID) return null;
+  if (!GA_ID || process.env.NODE_ENV !== "production") return null;
 
   return (
     <>
@@ -16,9 +16,10 @@ export function GoogleAnalytics() {
       <Script id="google-analytics" strategy="afterInteractive">
         {`
           window.dataLayer = window.dataLayer || [];
-          function gtag(){dataLayer.push(arguments);}
+          window.gtag = window.gtag || function(){window.dataLayer.push(arguments);};
           gtag('js', new Date());
-          gtag('config', '${GA_ID}');
+          const privateLink = /[?&](token|session_id)=/.test(location.search);
+          gtag('config', '${GA_ID}', privateLink ? {page_location: location.origin + location.pathname} : {});
         `}
       </Script>
     </>

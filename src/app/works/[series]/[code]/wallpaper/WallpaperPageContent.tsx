@@ -1,5 +1,10 @@
 "use client";
 
+import { ShopBar, HowTo, ProductCard, Save, type Product } from "@/app/shop/Shop";
+import { shopCopy } from "@/components/shopCopy";
+import { shopEvent } from "@/components/shopEvents";
+import { useEffect, useRef } from "react";
+import { FiLock } from "react-icons/fi";
 import { offers } from "@/components/wallpaperOffer";
 import Link from "next/link";
 import { useLanguage } from "@/context/LanguageContext";
@@ -17,6 +22,7 @@ interface WallpaperPackProps {
 }
 
 interface WallpaperPageContentProps {
+  related: Product[];
   pack: WallpaperPackProps;
   workTitle: string;
   workDisplayCode: string;
@@ -69,26 +75,11 @@ function buildSizeGroups(wallpapers: WallpaperOutput[], copy: WallpaperCopy): Si
 
 // Repeating diagonal watermark drawn over preview images so the source art is
 // not redistributable straight from the sales page.
-function WatermarkOverlay({ sample }: { sample: string }) {
-  return (
-    <div className="pointer-events-none absolute inset-0 select-none overflow-hidden">
-      <div className="absolute inset-[-25%] flex rotate-[-24deg] flex-col items-center justify-center gap-7 opacity-[0.16]">
-        {Array.from({ length: 9 }).map((_, row) => (
-          <span
-            key={row}
-            className="whitespace-nowrap text-xs font-bold uppercase tracking-[0.5em] text-white"
-          >
-            {`${sample} · WHATIF · ${sample} · WHATIF · ${sample} · WHATIF`}
-          </span>
-        ))}
-      </div>
-    </div>
-  );
-}
-
 function SizePreview({ group, sample }: { group: SizeGroup; sample: string }) {
   return (
-    <div className={`relative overflow-hidden rounded-xl bg-surface ${group.frameClass}`}>
+    <div
+      className={`relative overflow-hidden rounded-xl border-[6px] border-slate-800 bg-slate-800 shadow-md ${group.frameClass}`}
+    >
       <div className="relative w-full" style={{ aspectRatio: group.aspect }}>
         {group.preview ? (
           <>
@@ -97,9 +88,9 @@ function SizePreview({ group, sample }: { group: SizeGroup; sample: string }) {
               src={group.preview.publicUrl}
               alt={`${group.label} preview`}
               className="h-full w-full object-cover"
+              loading="lazy"
               draggable={false}
             />
-            <WatermarkOverlay sample={sample} />
           </>
         ) : (
           <div className="flex h-full w-full items-center justify-center bg-surface text-[10px] uppercase tracking-[0.3em] text-muted">
@@ -145,6 +136,7 @@ function SizeCard({ group, sample }: { group: SizeGroup; sample: string }) {
 }
 
 export default function WallpaperPageContent({
+  related,
   pack,
   workTitle,
   workDisplayCode,
@@ -164,21 +156,36 @@ export default function WallpaperPageContent({
 }: WallpaperPageContentProps) {
   const { lang } = useLanguage();
   const copy = WALLPAPER_COPY[lang];
+  const t = shopCopy[lang];
+  const id = series + "-" + code + "-" + variantNumber;
+  const viewed = useRef("");
+  useEffect(() => {
+    if (!entitled && viewed.current !== id) {
+      viewed.current = id;
+      shopEvent("view_item", series, code, variantNumber);
+    }
+  }, [series, code, variantNumber, entitled, id]);
   const offer = offers[lang];
   const sizeGroups = buildSizeGroups(pack.wallpapers, copy);
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col overflow-y-auto bg-background text-foreground">
-      <div className="mx-auto w-full max-w-5xl px-4 pt-3 pb-28 sm:px-6 sm:pt-6">
-        <Link
-          href={`/works/${series}/${code}${variantQuery}`}
-          className="inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-foreground"
-        >
-          {copy.back}
-        </Link>
+    <div className="flex min-h-0 flex-1 flex-col bg-white text-slate-950">
+      <ShopBar />
+      <div className="mx-auto w-full max-w-6xl px-4 pt-2 pb-28 sm:px-6 sm:pt-5">
+        <div className="flex items-center justify-between text-sm text-sky-800">
+          <Link href="/shop" className="hover:underline">
+            ‹ {t.all}
+          </Link>
+          <Link
+            href={`/works/${series}/${code}${variantQuery}`}
+            className="inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-foreground"
+          >
+            {copy.back}
+          </Link>
+        </div>
 
         <section className="mt-3 grid gap-4 md:grid-cols-2 md:items-start md:gap-10">
-          <div className="mx-auto w-full max-w-[min(39svh,360px)] overflow-hidden rounded-xl border border-border bg-surface md:max-w-none">
+          <div className="mx-auto w-full max-w-[min(32svh,320px)] overflow-hidden rounded-xl border border-border bg-surface md:max-w-none">
             {pack.cover ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img
@@ -190,7 +197,10 @@ export default function WallpaperPageContent({
               <SizePreview group={sizeGroups[0]} sample={copy.sample} />
             )}
           </div>
-          <div className="min-w-0 md:rounded-2xl md:border md:border-border md:p-6">
+          <div className="min-w-0 md:rounded-xl md:border md:border-slate-300 md:p-7 md:shadow-sm">
+            <div className="float-right">
+              <Save id={id} />
+            </div>
             <p className="text-xs font-semibold tracking-widest text-muted">
               {copy.eyebrow} · #{workDisplayCode} / {variantNumber}
             </p>
@@ -242,24 +252,24 @@ export default function WallpaperPageContent({
                     </p>
                   )}
                 </div>
-                <p className="mt-3 text-center text-xs text-muted">
-                  {copy.alreadyMember}{" "}
-                  <Link href={loginUrl} className="underline">
-                    {copy.login}
-                  </Link>
+                <p className="mt-3 flex items-center justify-center gap-1 text-sm text-slate-700">
+                  <FiLock />
+                  {t.secure}
                 </p>
+                {!isLoggedIn && (
+                  <p className="mt-3 text-center text-xs text-muted">
+                    {copy.alreadyMember}{" "}
+                    <Link href={loginUrl} className="underline">
+                      {copy.login}
+                    </Link>
+                  </p>
+                )}
               </>
             )}
           </div>
         </section>
 
-        <section className="mt-7 border-y border-border py-5">
-          <h2 className="text-base font-semibold">{offer.compare}</h2>
-          <div className="mt-3 grid gap-3 text-sm sm:grid-cols-2">
-            <p className="rounded-lg border border-border p-4">{offer.original}</p>
-            <p className="rounded-lg border border-amber-400 bg-amber-400/10 p-4">{offer.paid}</p>
-          </div>
-        </section>
+        <HowTo />
 
         {/* Lineup ------------------------------------------------------------ */}
         <section className="mt-7">
@@ -278,6 +288,21 @@ export default function WallpaperPageContent({
           </div>
         </section>
 
+        {related.length > 0 && (
+          <section className="mt-8">
+            <div className="mb-4 flex items-center justify-between">
+              <h2 className="text-xl font-bold">{t.related}</h2>
+              <Link href="/shop" className="text-sm text-sky-800">
+                {t.all} ›
+              </Link>
+            </div>
+            <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+              {related.map((item) => (
+                <ProductCard key={item.code} item={item} />
+              ))}
+            </div>
+          </section>
+        )}
         {!entitled && (
           <section className="mt-8">
             <div className="flex flex-col rounded-2xl border border-border bg-surface/40 p-6">

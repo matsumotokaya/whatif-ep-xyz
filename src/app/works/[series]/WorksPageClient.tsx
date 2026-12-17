@@ -1,5 +1,8 @@
 "use client";
 
+import Link from "next/link";
+import { shopCopy } from "@/components/shopCopy";
+import { FiShoppingBag } from "react-icons/fi";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import type {
@@ -544,6 +547,9 @@ function WorksPageInner({
             selectedSlug={selectedSeriesSlug}
             variant="pill"
           />
+          <Link href="/shop" className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-border px-3 py-2 text-sm font-semibold hover:bg-surface">
+            <FiShoppingBag aria-hidden />{shopCopy[lang].shop} · $1
+          </Link>
           <SortToggle sort={sort} onSortChange={setSort} />
           <button
             type="button"

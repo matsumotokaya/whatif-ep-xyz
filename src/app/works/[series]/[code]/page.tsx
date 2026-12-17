@@ -60,13 +60,6 @@ function formatDate(value?: string | null) {
   }).format(date);
 }
 
-function resolveDownloadExtension(storageKey: string | null): "png" | "jpg" | "webp" {
-  const lower = (storageKey ?? "").toLowerCase();
-  if (lower.endsWith(".jpg") || lower.endsWith(".jpeg")) return "jpg";
-  if (lower.endsWith(".webp")) return "webp";
-  return "png";
-}
-
 function resolveOfferUrl(targetUrl: string | null | undefined) {
   return targetUrl && targetUrl.trim().length > 0 ? targetUrl : null;
 }
@@ -189,10 +182,6 @@ export default async function WorkDetailPage({
   const releasedOn = formatDate(work.releasedOn ?? work.createdAt);
   const updatedOn = formatDate(work.updatedAt);
   const publishedOn = formatDate(work.publishedAt);
-  const downloadFilename = `whatif-${work.displayCode}-${currentVariant.variantNumber}.${resolveDownloadExtension(
-    currentVariant.originalStorageKey
-  )}`;
-  const downloadUrl = `/api/works/${work.seriesSlug}/${work.displayCode}/download?variant=${currentVariant.variantNumber}&filename=${encodeURIComponent(downloadFilename)}`;
   const wallpaperHref = `/works/${work.seriesSlug}/${work.displayCode}/wallpaper${
     currentVariant.variantNumber > 1 ? `?variant=${currentVariant.variantNumber}` : ""
   }`;
@@ -255,10 +244,9 @@ export default async function WorkDetailPage({
           : null
       }
       imagineUrl={imagineUrl}
-      downloadUrl={downloadUrl}
-      downloadFilename={downloadFilename}
       storeUrl={resolveOfferUrl(storeOffer?.targetUrl)}
       offer={hasPack ? {
+        series: work.seriesSlug, code: work.displayCode, variant: currentVariant.variantNumber,
         href: wallpaperHref,
         stateUrl: `${userStateUrl}&purchaseOnly=1`,
         count: wallpaperPack.wallpapers.length,

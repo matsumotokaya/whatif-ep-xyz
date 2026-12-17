@@ -1,3 +1,4 @@
+import { getRelated } from "@/lib/shop";
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { canAccessClub, getClubAccess } from "@/lib/club/access";
@@ -90,7 +91,10 @@ export default async function WallpaperPage({
 
   if (!work || !pack?.wallpapers.length) notFound();
 
-  const access = await getClubAccess();
+  const [access, related] = await Promise.all([
+    getClubAccess(),
+    getRelated(series, code).catch(() => []),
+  ]);
   const isPremium = canAccessClub(access);
 
   const purchasedFlagRaw = resolvedSearchParams.purchased;
@@ -176,17 +180,15 @@ export default async function WallpaperPage({
 
   return (
     <WallpaperPageContent
-      // Preview images (mobile_hd/pc_hd/...) are shown to everyone, watermarked
-      // via CSS overlay only — not baked into the pixels, so the raw <img src>
-      // is technically fetchable without the watermark. Known, accepted
-      // trade-off for now: without a real per-device preview, visitors can't
-      // see what they'd be buying (docs/UX_BILLING_FIX_LIST.md P1 "壁紙商品ページ").
-      // Actual zip download still requires purchase (see downloadUrl below).
       pack={{
         cover: publicCover,
-        wallpapers: pack.wallpapers,
+        wallpapers: pack.wallpapers.map(file => ({
+          ...file,
+          publicUrl: `/api/works/${series}/${code}/wallpaper/preview?variant=${variantNumber}&role=${file.role}`,
+        })),
         wallpaperCount: pack.wallpapers.length,
       }}
+      related={related}
       workTitle={work.title}
       workDisplayCode={work.displayCode}
       series={series}

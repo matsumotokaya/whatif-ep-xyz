@@ -1,5 +1,6 @@
 "use client";
 
+import { shopEvent } from "@/components/shopEvents";
 import { useEffect, useRef, useState } from "react";
 import { useLanguage, type Language } from "@/context/LanguageContext";
 
@@ -60,6 +61,7 @@ export default function BuyWallpaperButton({ series, code, variant }: BuyWallpap
   }, []);
 
   async function handleClick() {
+    shopEvent("wallpaper_buy_click", series, code, variant);
     setPending(true);
     setError(false);
 
@@ -85,14 +87,17 @@ export default function BuyWallpaperButton({ series, code, variant }: BuyWallpap
         return;
       }
 
-      if (data.url) {
+      if (response.ok && data.url) {
+        shopEvent("begin_checkout", series, code, variant);
         window.location.href = data.url;
         return;
       }
 
+      shopEvent("wallpaper_checkout_error", series, code, variant, response.ok ? "invalid_response" : `http_${response.status}`);
       setError(true);
       setPending(false);
     } catch {
+      shopEvent("wallpaper_checkout_error", series, code, variant, "network");
       setError(true);
       setPending(false);
     }
