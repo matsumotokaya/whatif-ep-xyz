@@ -25,7 +25,7 @@ export async function GET(request: Request, context: RouteContext) {
   }
 
   return NextResponse.json(
-    { series, code, savedWorkIds, purchased },
+    { series, code, savedWorkIds, purchased, included: access?.status === "premium" },
     { headers: { "Cache-Control": "private, no-store" } }
   );
 }

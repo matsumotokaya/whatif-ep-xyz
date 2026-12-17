@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useAuth } from "@/context/AuthContext";
 import { useLanguage, type Language } from "@/context/LanguageContext";
+import { offers } from "./wallpaperOffer";
 import { DownloadButton } from "./DownloadButton";
 
 // Localized labels for the work detail aside CTA cluster.
@@ -15,13 +16,7 @@ const COPY: Record<
     editIllustrationPending: string;
     download: string;
     storeItem: string;
-    wallpaperPromoTitle: string;
-    wallpaperDownload: string;
     purchased: string;
-    mobile: string;
-    desktop: string;
-    mobileSpec: string;
-    desktopSpec: string;
   }
 > = {
   en: {
@@ -30,13 +25,7 @@ const COPY: Record<
     editIllustrationPending: "Edit illustration: coming soon",
     download: "Download",
     storeItem: "Store Item",
-    wallpaperPromoTitle: "Download the non-credit wallpaper here",
-    wallpaperDownload: "Wallpaper download",
     purchased: "Purchased",
-    mobile: "Mobile",
-    desktop: "Desktop",
-    mobileSpec: "FULL HD · QHD (1080–1440px wide)",
-    desktopSpec: "FULL HD · QHD (1920–2560px wide)",
   },
   ja: {
     edit: "編集",
@@ -44,13 +33,7 @@ const COPY: Record<
     editIllustrationPending: "イラストを編集: 準備中",
     download: "ダウンロード",
     storeItem: "ストアアイテム",
-    wallpaperPromoTitle: "ノンクレジット版壁紙ダウンロードはこちらから",
-    wallpaperDownload: "壁紙ダウンロード",
     purchased: "購入済み",
-    mobile: "Mobile",
-    desktop: "Desktop",
-    mobileSpec: "FULL HD · QHD（1080–1440px幅）",
-    desktopSpec: "FULL HD · QHD（1920–2560px幅）",
   },
   "zh-CN": {
     edit: "编辑",
@@ -58,13 +41,7 @@ const COPY: Record<
     editIllustrationPending: "编辑插画：准备中",
     download: "下载",
     storeItem: "商店商品",
-    wallpaperPromoTitle: "无署名版壁纸下载请点这里",
-    wallpaperDownload: "壁纸下载",
     purchased: "已购买",
-    mobile: "Mobile",
-    desktop: "Desktop",
-    mobileSpec: "FULL HD · QHD（1080–1440px 宽）",
-    desktopSpec: "FULL HD · QHD（1920–2560px 宽）",
   },
   "zh-TW": {
     edit: "編輯",
@@ -72,13 +49,7 @@ const COPY: Record<
     editIllustrationPending: "編輯插畫：準備中",
     download: "下載",
     storeItem: "商店商品",
-    wallpaperPromoTitle: "無署名版桌布下載請點這裡",
-    wallpaperDownload: "桌布下載",
     purchased: "已購買",
-    mobile: "Mobile",
-    desktop: "Desktop",
-    mobileSpec: "FULL HD · QHD（1080–1440px 寬）",
-    desktopSpec: "FULL HD · QHD（1920–2560px 寬）",
   },
   ko: {
     edit: "편집",
@@ -86,13 +57,7 @@ const COPY: Record<
     editIllustrationPending: "일러스트 편집: 준비 중",
     download: "다운로드",
     storeItem: "스토어 아이템",
-    wallpaperPromoTitle: "논크레딧 배경화면 다운로드는 여기서",
-    wallpaperDownload: "배경화면 다운로드",
     purchased: "구매 완료",
-    mobile: "Mobile",
-    desktop: "Desktop",
-    mobileSpec: "FULL HD · QHD (1080–1440px 너비)",
-    desktopSpec: "FULL HD · QHD (1920–2560px 너비)",
   },
 };
 
@@ -133,11 +98,7 @@ interface WorkDetailActionsProps {
   downloadUrl: string;
   downloadFilename: string;
   storeUrl: string | null;
-  wallpaperHref: string;
-  wallpaperCoverUrl: string | null;
-  /** Optional client-side endpoint for the non-critical purchase badge. */
-  wallpaperStateUrl?: string;
-  workTitle: string;
+  offer?: { href: string; stateUrl: string; count: number; devices: string };
   /** Motion (video) works have no IMAGINE template or still download. */
   isVideo?: boolean;
   /** Show the "Edit illustration (coming)" placeholder when no template exists. */
@@ -150,10 +111,7 @@ export function WorkDetailActions({
   downloadUrl,
   downloadFilename,
   storeUrl,
-  wallpaperHref,
-  wallpaperCoverUrl,
-  wallpaperStateUrl,
-  workTitle,
+  offer,
   isVideo = false,
   showImaginePending = true,
 }: WorkDetailActionsProps) {
@@ -161,29 +119,12 @@ export function WorkDetailActions({
   const { lang } = useLanguage();
   const t = COPY[lang];
   const isAdmin = profile?.role === "admin";
-  const [wallpaperPurchased, setWallpaperPurchased] = useState(false);
-
-  useEffect(() => {
-    if (!wallpaperStateUrl) return;
-    let active = true;
-    void fetch(wallpaperStateUrl, { credentials: "same-origin" })
-      .then((response) => (response.ok ? response.json() : null))
-      .then((payload: unknown) => {
-        if (!active || !payload || typeof payload !== "object") return;
-        const purchased = (payload as { purchased?: unknown }).purchased;
-        if (typeof purchased === "boolean") setWallpaperPurchased(purchased);
-      })
-      .catch(() => {
-        // The purchase badge is progressive enhancement.
-      });
-    return () => {
-      active = false;
-    };
-  }, [wallpaperStateUrl]);
+  const labels = offers[lang];
 
   return (
     <>
-      <div className="mt-5 flex flex-col gap-2">
+      {offer && <WallpaperOffer key={offer.stateUrl} {...offer} />}
+      <div className={offer ? "mt-3 flex flex-col gap-2" : "mt-5 flex flex-col gap-2"}>
         {isAdmin && editHref && (
           <Link
             href={editHref}
@@ -199,7 +140,11 @@ export function WorkDetailActions({
             target="_blank"
             rel="noopener noreferrer"
             aria-label={t.editIllustration}
-            className="btn-press inline-flex items-center justify-center gap-2 rounded-lg bg-violet-500 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-violet-600"
+            className={
+              offer
+                ? "btn-press inline-flex items-center justify-center gap-2 rounded-lg border border-border px-4 py-2 text-sm font-medium transition-colors hover:bg-surface-hover"
+                : "btn-press inline-flex items-center justify-center gap-2 rounded-lg bg-violet-500 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-violet-600"
+            }
           >
             <SparklesIcon className="h-4 w-4" />
             {t.editIllustration}
@@ -215,10 +160,10 @@ export function WorkDetailActions({
           <DownloadButton
             url={downloadUrl}
             filename={downloadFilename}
-            className="inline-flex items-center justify-center gap-2 rounded-lg border border-border bg-surface px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-surface-hover"
+            className={`${offer ? "order-first" : ""} inline-flex items-center justify-center gap-2 rounded-lg border border-border bg-surface px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-surface-hover`}
           >
             <DownloadIcon className="h-4 w-4" />
-            {t.download}
+            {offer ? labels.free : t.download}
           </DownloadButton>
         )}
 
@@ -233,59 +178,57 @@ export function WorkDetailActions({
           </a>
         )}
       </div>
-
-      {wallpaperCoverUrl && (
-        <div className="mt-5 border-t border-border pt-5">
-          {wallpaperPurchased && (
-            <span className="mb-3 inline-flex items-center gap-1 rounded-full border border-emerald-400/40 bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-500">
-              <svg
-                className="h-3 w-3"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                strokeWidth={3}
-              >
-                <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-              </svg>
-              {t.purchased}
-            </span>
-          )}
-          <p className="text-xs font-medium text-foreground">
-            {t.wallpaperPromoTitle}
-          </p>
-          <Link
-            href={wallpaperHref}
-            className="mt-3 flex items-center gap-3 transition-opacity hover:opacity-90"
-          >
-            <span className="block shrink-0 overflow-hidden rounded-lg border border-border">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={wallpaperCoverUrl}
-                alt={`${workTitle} wallpaper`}
-                className="h-20 w-20 object-cover"
-              />
-            </span>
-            <dl className="min-w-0 flex-1 space-y-1.5">
-              <div>
-                <dt className="text-[10px] uppercase tracking-[0.18em] text-muted">{t.mobile}</dt>
-                <dd className="text-[11px] text-muted">{t.mobileSpec}</dd>
-              </div>
-              <div>
-                <dt className="text-[10px] uppercase tracking-[0.18em] text-muted">{t.desktop}</dt>
-                <dd className="text-[11px] text-muted">{t.desktopSpec}</dd>
-              </div>
-            </dl>
-          </Link>
-          <Link
-            href={wallpaperHref}
-            aria-label={t.wallpaperDownload}
-            className="btn-press mt-3 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-foreground px-4 py-2.5 text-sm font-medium text-background transition-opacity hover:opacity-80"
-          >
-            <DownloadIcon className="h-4 w-4" />
-            {t.wallpaperDownload}
-          </Link>
-        </div>
-      )}
     </>
+  );
+}
+
+function WallpaperOffer({
+  href,
+  stateUrl,
+  count,
+  devices,
+}: NonNullable<WorkDetailActionsProps["offer"]>) {
+  const { lang } = useLanguage();
+  const { user, loading } = useAuth();
+  const labels = offers[lang];
+  const [access, setAccess] = useState<{ id: string; purchased: boolean; included: boolean }>();
+  const id = user?.id;
+  useEffect(() => {
+    if (!id) return;
+    const controller = new AbortController();
+    void fetch(stateUrl, { signal: controller.signal })
+      .then((response) => (response.ok ? response.json() : null))
+      .then((data) => {
+        if (!controller.signal.aborted) {
+          setAccess({ id, purchased: data?.purchased === true, included: data?.included === true });
+        }
+      })
+      .catch(() => {
+        // The product page rechecks access even if this request fails.
+        if (!controller.signal.aborted) setAccess({ id, purchased: false, included: false });
+      });
+    return () => controller.abort();
+  }, [id, stateUrl]);
+  const current = id && access?.id === id ? access : undefined;
+  const owned = current?.purchased || current?.included;
+  return (
+    <Link
+      href={href}
+      className="btn-press mt-3 block rounded-xl border border-border bg-surface p-3 text-center transition-colors hover:bg-surface-hover"
+    >
+      <div className="flex flex-wrap items-center justify-center gap-x-2">
+        <span className="text-sm font-semibold">{labels.summary(count)}</span>
+        <span className="text-xs text-muted">{devices}</span>
+      </div>
+      {owned && (
+        <p className="mt-1 text-xs text-muted">
+          {current.included ? labels.included : COPY[lang].purchased}
+        </p>
+      )}
+      <span className="mt-2 flex min-h-11 items-center justify-center gap-2 rounded-lg bg-foreground px-3 text-sm font-semibold text-background">
+        {owned ? labels.download : loading || (id && !current) ? "Wallpaper" : labels.buy}
+        <span aria-hidden="true">→</span>
+      </span>
+    </Link>
   );
 }

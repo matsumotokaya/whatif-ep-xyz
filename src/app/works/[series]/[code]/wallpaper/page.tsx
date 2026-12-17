@@ -88,7 +88,7 @@ export default async function WallpaperPage({
     getPublishedWallpaperPack(series, code, variantNumber),
   ]);
 
-  if (!work || !pack) notFound();
+  if (!work || !pack?.wallpapers.length) notFound();
 
   const access = await getClubAccess();
   const isPremium = canAccessClub(access);

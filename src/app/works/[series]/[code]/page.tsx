@@ -31,7 +31,6 @@ import {
 } from "@/lib/work-images";
 import {
   getPublishedWallpaperPack,
-  wallpaperCoverProxyUrl,
 } from "@/lib/wallpaper";
 import { SavedWorksProvider } from "@/context/SavedWorksContext";
 import { SaveButton } from "@/components/SaveButton";
@@ -246,6 +245,33 @@ export default async function WorkDetailPage({
 
   // An MV work is a YouTube video: its page is the player and the song.
   const mv = musicVideoByYoutubeId(currentVariant.youtubeVideoId);
+  const hasPack = wallpaperPack && wallpaperPack.wallpapers.length > 0 && !mv;
+  const seriesPicker = <GallerySeriesSelect series={seriesOptions} selectedSlug={work.seriesSlug} />;
+  const actions = (
+    <WorkDetailActions
+      editHref={
+        work.legacyEpisodeId
+          ? `/episodes/${work.displayCode}/edit`
+          : null
+      }
+      imagineUrl={imagineUrl}
+      downloadUrl={downloadUrl}
+      downloadFilename={downloadFilename}
+      storeUrl={resolveOfferUrl(storeOffer?.targetUrl)}
+      offer={hasPack ? {
+        href: wallpaperHref,
+        stateUrl: `${userStateUrl}&purchaseOnly=1`,
+        count: wallpaperPack.wallpapers.length,
+        devices: [
+          wallpaperPack.wallpapers.some(item => item.role.startsWith("mobile_")) && "Mobile",
+          wallpaperPack.wallpapers.some(item => item.role.startsWith("pc_")) && "PC",
+        ].filter(Boolean).join(" + "),
+      } : undefined}
+      isVideo={Boolean(currentVariant.videoUrl)}
+      // Only Content Factory (Episode) works get IMAGINE templates.
+      showImaginePending={work.seriesSlug === "episode"}
+    />
+  );
   const baseSeo = buildWorkSeo({
     ...workSeoInput(work),
     hasWallpaper: Boolean(wallpaperPack),
@@ -430,13 +456,15 @@ export default async function WorkDetailPage({
 
         <aside className="flex flex-col border-t border-border bg-background/95 backdrop-blur-sm lg:border-l lg:border-t-0">
           <div className="flex min-h-0 flex-1 flex-col px-6 py-5 lg:overflow-y-auto">
-            <div className="flex items-center justify-between gap-3">
-              <GallerySeriesSelect series={seriesOptions} selectedSlug={work.seriesSlug} />
-            </div>
+            {!hasPack && <div className="mb-5">{seriesPicker}</div>}
 
-            <div className="mt-5">
-              <p className="font-mono text-lg text-muted">#{work.displayCode}</p>
+            <div>
+              {(!hasPack || !work.title.includes(work.displayCode)) && (
+                <p className="font-mono text-lg text-muted">#{work.displayCode}</p>
+              )}
               <h1 className="mt-1 text-xl font-bold sm:text-2xl">{work.title}</h1>
+              {hasPack && actions}
+              {hasPack && <div className="my-5">{seriesPicker}</div>}
               <h2 className="mt-1 text-sm text-muted">{seo.headline}</h2>
               {work.tags.length > 0 && (
                 <div className="mt-4">
@@ -565,36 +593,7 @@ export default async function WorkDetailPage({
                 </div>
               </div>
             ) : (
-            <WorkDetailActions
-              editHref={
-                work.legacyEpisodeId
-                  ? `/episodes/${work.displayCode}/edit`
-                  : null
-              }
-              imagineUrl={imagineUrl}
-              downloadUrl={downloadUrl}
-              downloadFilename={downloadFilename}
-              storeUrl={resolveOfferUrl(storeOffer?.targetUrl)}
-              wallpaperHref={wallpaperHref}
-              wallpaperCoverUrl={
-                wallpaperPack?.cover
-                  ? wallpaperCoverProxyUrl(
-                      work.seriesSlug,
-                      work.displayCode,
-                      currentVariant.variantNumber
-                    )
-                  : null
-              }
-              wallpaperStateUrl={
-                wallpaperPack
-                  ? `${userStateUrl}&purchaseOnly=1`
-                  : undefined
-              }
-              workTitle={work.title}
-              isVideo={Boolean(currentVariant.videoUrl)}
-              // Only Content Factory (Episode) works get IMAGINE templates.
-              showImaginePending={work.seriesSlug === "episode"}
-            />
+              !hasPack && actions
             )}
 
             <WorkShare

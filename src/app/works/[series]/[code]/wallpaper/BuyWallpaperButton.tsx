@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLanguage, type Language } from "@/context/LanguageContext";
 
 interface BuyWallpaperButtonProps {
@@ -10,10 +10,7 @@ interface BuyWallpaperButtonProps {
 }
 
 // Localized UI copy. Brand token "$1" is kept intact across languages.
-const COPY: Record<
-  Language,
-  { label: string; pending: string; error: string }
-> = {
+const COPY: Record<Language, { label: string; pending: string; error: string }> = {
   en: {
     label: "Buy for $1",
     pending: "Processing…",
@@ -41,16 +38,26 @@ const COPY: Record<
   },
 };
 
-export default function BuyWallpaperButton({
-  series,
-  code,
-  variant,
-}: BuyWallpaperButtonProps) {
+export default function BuyWallpaperButton({ series, code, variant }: BuyWallpaperButtonProps) {
   const { lang } = useLanguage();
   const labels = COPY[lang];
   const [pending, setPending] = useState(false);
   const [error, setError] = useState(false);
   const attemptIdRef = useRef<string | null>(null);
+
+  const anchor = useRef<HTMLDivElement>(null);
+  const [pinned, setPinned] = useState(false);
+  useEffect(() => {
+    const element = anchor.current;
+    if (!element) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      setPinned(
+        !entry.isIntersecting && entry.boundingClientRect.bottom <= (entry.rootBounds?.top ?? 0),
+      );
+    });
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
 
   async function handleClick() {
     setPending(true);
@@ -58,14 +65,11 @@ export default function BuyWallpaperButton({
 
     try {
       attemptIdRef.current ??= crypto.randomUUID();
-      const response = await fetch(
-        `/api/works/${series}/${code}/wallpaper/checkout`,
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ variant, attemptId: attemptIdRef.current }),
-        }
-      );
+      const response = await fetch(`/api/works/${series}/${code}/wallpaper/checkout`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ variant, attemptId: attemptIdRef.current }),
+      });
 
       const data = (await response.json().catch(() => ({}))) as {
         url?: string;
@@ -95,16 +99,28 @@ export default function BuyWallpaperButton({
   }
 
   return (
-    <div className="flex w-full flex-col items-stretch gap-2">
-      <button
-        type="button"
-        onClick={handleClick}
-        disabled={pending}
-        className="btn-press inline-flex w-full items-center justify-center gap-2 rounded-lg bg-foreground px-6 py-3.5 text-sm font-semibold text-background transition-opacity hover:opacity-85 disabled:cursor-not-allowed disabled:opacity-60"
+    <div ref={anchor} className="min-h-12">
+      <div
+        className={
+          pinned
+            ? "max-md:fixed max-md:inset-x-0 max-md:bottom-0 max-md:z-40 max-md:border-t max-md:border-border max-md:bg-background max-md:p-3 max-md:pb-[max(12px,env(safe-area-inset-bottom))]"
+            : ""
+        }
       >
-        {pending ? labels.pending : labels.label}
-      </button>
-      {error ? <p className="text-xs text-red-600">{labels.error}</p> : null}
+        <button
+          type="button"
+          onClick={handleClick}
+          disabled={pending}
+          className="btn-press inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#ffcc38] px-6 py-3.5 text-sm font-bold text-[#191710] transition-opacity hover:opacity-85 disabled:cursor-not-allowed disabled:opacity-60"
+        >
+          {pending ? labels.pending : labels.label}
+        </button>
+        {error ? (
+          <p role="alert" className="mt-2 text-xs text-red-600">
+            {labels.error}
+          </p>
+        ) : null}
+      </div>
     </div>
   );
 }
