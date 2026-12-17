@@ -229,7 +229,7 @@ export const Header = ({ onBackToManager, onInternalNavigate, bannerName, banner
               </div>
 
               <nav className="mt-10 flex flex-col">
-                {sharedNavItems.map((item, i) => {
+                {sharedNavItems.filter((item) => !item.legacy).map((item, i) => {
                   const copy = sharedNavCopy[headerLang][item.key];
                   const delay = `${80 + i * 60}ms`;
 
@@ -274,6 +274,24 @@ export const Header = ({ onBackToManager, onInternalNavigate, bannerName, banner
                   );
                 })}
               </nav>
+
+              {/* Legacy services: small and grey, below the main items. */}
+              <div className="mt-6 flex flex-col gap-1 px-4">
+                {sharedNavItems.filter((item) => item.legacy).map((item) => {
+                  const copy = sharedNavCopy[headerLang][item.key];
+                  return (
+                    <button
+                      type="button"
+                      key={item.href}
+                      onClick={() => void handleInternalNavigation(item.href)}
+                      className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5 py-1 text-left text-white/40 transition-colors hover:text-white/60"
+                    >
+                      <span className="text-xs font-semibold tracking-[0.15em]">{copy.label}</span>
+                      <span className="text-xs">{copy.description}</span>
+                    </button>
+                  );
+                })}
+              </div>
 
               <div className="mt-auto border-t border-white/10 pt-6">
                 <div className="flex items-center justify-end">

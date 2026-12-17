@@ -294,7 +294,7 @@ export function Header() {
 
               {/* Nav items with staggered slide-in */}
               <nav className="mt-12 flex flex-col">
-                {sharedNavItems.map((item, i) => {
+                {sharedNavItems.filter((item) => !item.legacy).map((item, i) => {
                   const copy = sharedNavCopy[lang][item.key];
                   const isActive = !item.external && pathname?.startsWith(item.activePrefix ?? item.href);
                   const delay = `${80 + i * 60}ms`;
@@ -369,6 +369,24 @@ export function Header() {
                   );
                 })}
               </nav>
+
+              {/* Legacy services: small and grey, below the main items. */}
+              <div className="mt-6 flex flex-col gap-1 px-4">
+                {sharedNavItems.filter((item) => item.legacy).map((item) => {
+                  const copy = sharedNavCopy[lang][item.key];
+                  return (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      onClick={closeMenu}
+                      className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5 py-1 text-muted/70 transition-colors hover:text-muted"
+                    >
+                      <span className="text-xs font-semibold tracking-[0.15em]">{copy.label}</span>
+                      <span className="text-xs">{copy.description}</span>
+                    </Link>
+                  );
+                })}
+              </div>
 
               {/* Bottom: social links */}
               <div className="mt-auto pt-8">

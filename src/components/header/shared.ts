@@ -17,17 +17,21 @@ export type SharedAccountItemKey =
 
 // Menu (2026-11-14): Works = the gallery (all series), Design Templates = the
 // IMAGINE editor entry (/imagine). The external Store link lives in the footer.
+// The Club (2026-12-17) is a legacy service for Instagram subscribers only: it
+// sits below the main items, small and grey, so new visitors do not land there.
 export const sharedNavItems: Array<{
   key: SharedNavItemKey;
   href: string;
   /** Path prefix that marks the item active (defaults to href). */
   activePrefix?: string;
   external?: boolean;
+  /** Shown as a small grey note under the main items. */
+  legacy?: boolean;
 }> = [
   { key: "works", href: "/works/recommend", activePrefix: "/works" },
   { key: "templates", href: "/imagine" },
-  { key: "club", href: "/the-club" },
   { key: "about", href: "/about" },
+  { key: "club", href: "/the-club", legacy: true },
 ];
 
 // Official WHATIF accounts, in menu order (also the work page's follow block).
@@ -135,7 +139,7 @@ export const sharedNavCopy: Record<
     club: {
       label: "THE CLUB",
       description:
-        "A members-only wallpaper download service for Instagram subscription members. Accounts are now shared with Imagine, and paid Imagine users get unlimited wallpaper downloads.",
+        "Legacy service, only for members who subscribed on Instagram.",
     },
     about: {
       label: "ABOUT",
@@ -157,7 +161,7 @@ export const sharedNavCopy: Record<
     club: {
       label: "THE CLUB",
       description:
-        "会員制の壁紙ダウンロードサービスです。Instagramサブスク会員向けプランに加え、Imagineとのアカウント共有に対応しています。Imagine有料プランなら壁紙をダウンロードし放題です。",
+        "Instagramでサブスクに加入された方専用の旧サービスです。",
     },
     about: {
       label: "ABOUT",
@@ -179,7 +183,7 @@ export const sharedNavCopy: Record<
     club: {
       label: "THE CLUB",
       description:
-        "面向 Instagram 订阅会员的会员制壁纸下载服务。账号现已与 Imagine 互通，Imagine 付费用户可无限下载壁纸。",
+        "旧服务，仅限在 Instagram 订阅的会员使用。",
     },
     about: {
       label: "ABOUT",
@@ -201,7 +205,7 @@ export const sharedNavCopy: Record<
     club: {
       label: "THE CLUB",
       description:
-        "面向 Instagram 訂閱會員的會員制桌布下載服務。帳號現已與 Imagine 互通，Imagine 付費使用者可無限下載桌布。",
+        "舊服務，僅限在 Instagram 訂閱的會員使用。",
     },
     about: {
       label: "ABOUT",
@@ -223,7 +227,7 @@ export const sharedNavCopy: Record<
     club: {
       label: "THE CLUB",
       description:
-        "Instagram 구독 회원을 위한 회원제 배경화면 다운로드 서비스입니다. 이제 Imagine과 계정을 공유하며, Imagine 유료 회원은 배경화면을 무제한으로 다운로드할 수 있습니다.",
+        "Instagram에서 구독하신 회원 전용 이전 서비스입니다.",
     },
     about: {
       label: "ABOUT",
