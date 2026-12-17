@@ -21,6 +21,8 @@ WHATIFのサイトを初めて訪れた人向けに、約60秒の日本語の操
 
 - [IMAGINE](https://whatif-ep.xyz/imagine) と [スマホ壁紙テンプレート](https://whatif-ep.xyz/imagine/phone)
 - 掲載先は `/about#imagine`。動画がないときは編集画面の作例を表示します。
-- `IMAGINE_GUIDE_VIDEO_URL` に直接再生できるMP4のURLまたは同一サイト内のパスを設定して再ビルドします。動画共有サービスの閲覧ページURLは使用できません。
-- 日本語字幕がある場合は `IMAGINE_GUIDE_CAPTIONS_URL` に同一オリジンのWebVTTパスを設定します。外部配信の場合も字幕はサイト側に置きます。
+- 2026-12-17 に英語版（メイン）と日本語版（JP）を掲載。表示言語が日本語なら JP、それ以外は英語版を出す。URL は `src/app/about/page.tsx` の `IMAGINE_GUIDE_VIDEOS`（R2 `whatif-assets` の `guides/imagine/imagine-guide-<en|ja>-v2.mp4` と同名の `.jpg` ポスター）。環境変数 `IMAGINE_GUIDE_VIDEO_URL` / `IMAGINE_GUIDE_CAPTIONS_URL` は廃止した。
+- 字幕は映像に焼き込み（ナレーションなし）なので WebVTT は使わない。
+- 差し替えるときは **新しいファイル名**でアップロードしてキーを書き換える（配信は immutable キャッシュ）。英語版と日本語版は同時に差し替える。
+- 制作記録・収録スクリプト・再書き出し手順は gen-video の `projects/whatif/2026-12-17_imagine-about-video/README.md`。構成は上の表から変えた点がある（無料の流れの後に Premium ライブラリの場面を追加、締めは FREE と PREMIUM の完成例）。
 - 差し替え後、スマホとPCで再生・一時停止・字幕・全画面・終了後のテンプレートへの移動を確認します。自動再生はありません。

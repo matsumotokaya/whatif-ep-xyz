@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { resolveAssetUrl } from "@/lib/asset-url";
 import { AboutGuide } from "./AboutGuide";
 import { getWorkCardsPageBySeries } from "@/lib/works";
 import { getPublishedWallpaperPack, wallpaperCoverProxyUrl } from "@/lib/wallpaper";
@@ -20,6 +21,19 @@ export const metadata: Metadata = {
   },
 };
 
+// IMAGINE guide video (about 1 minute, captions burned in, no narration).
+// English is the main version; Japanese visitors get the JP version. To
+// replace one, upload under a new file name (the files are cached as
+// immutable) and change the key here. See docs/IMAGINE_ABOUT_VIDEO.md.
+const guideVideo = (name: string) => ({
+  src: resolveAssetUrl("r2-assets", `guides/imagine/${name}.mp4`),
+  poster: resolveAssetUrl("r2-assets", `guides/imagine/${name}.jpg`),
+});
+const IMAGINE_GUIDE_VIDEOS = {
+  en: guideVideo("imagine-guide-en-v2"),
+  ja: guideVideo("imagine-guide-ja-v2"),
+};
+
 export default async function AboutPage() {
   const page = await getWorkCardsPageBySeries("episode", { wallpaperOnly: true, limit: 3 });
   const products = await Promise.all(
@@ -32,8 +46,7 @@ export default async function AboutPage() {
   return (
     <AboutGuide
       products={products.filter((item) => item !== null)}
-      video={process.env.IMAGINE_GUIDE_VIDEO_URL}
-      captions={process.env.IMAGINE_GUIDE_CAPTIONS_URL}
+      videos={IMAGINE_GUIDE_VIDEOS}
     />
   );
 }
