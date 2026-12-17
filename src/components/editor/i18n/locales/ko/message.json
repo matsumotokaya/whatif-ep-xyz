@@ -20,7 +20,7 @@
     "upgradeComplete": "업그레이드 완료!",
     "upgradeConfirming": "Premium 활성화를 확인하고 있습니다...",
     "upgradeConfirmingDescription": "결제에서 정상적으로 돌아왔습니다. 구독을 확인하고 계정에 반영하고 있습니다.",
-    "welcomePremium": "IMAGINE Premium에 오신 것을 환영합니다! 모든 프리미엄 기능을 이용할 수 있습니다.",
+    "welcomePremium": "WHATIF Premium에 오신 것을 환영합니다! 모든 프리미엄 기능을 이용할 수 있습니다.",
     "premiumFeatures": "프리미엄 기능",
     "feature1": "모든 프리미엄 배너에 접근",
     "feature2": "고품질 템플릿 무제한 사용",
@@ -35,7 +35,7 @@
     "deleteBanner": "이 배너를 삭제하시겠습니까?"
   },
   "placeholder": {
-    "defaultBannerText": "IMAGINE로 배너를 만들어 보세요.",
+    "defaultBannerText": "WHATIF로 배너를 만들어 보세요.",
     "enterText": "텍스트 입력...",
     "untitledBanner": "제목 없는 배너"
   }

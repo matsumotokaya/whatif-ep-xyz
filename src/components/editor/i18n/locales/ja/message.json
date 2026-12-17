@@ -21,7 +21,7 @@
     "upgradeComplete": "アップグレード完了！",
     "upgradeConfirming": "Premiumの反映を確認しています…",
     "upgradeConfirmingDescription": "決済から正常に戻りました。サブスクリプションを確認し、アカウントへ反映しています。",
-    "welcomePremium": "IMAGINE Premiumへようこそ！すべてのプレミアム機能が利用可能になりました。",
+    "welcomePremium": "WHATIF Premiumへようこそ！すべてのプレミアム機能が利用可能になりました。",
     "premiumFeatures": "プレミアム機能",
     "feature1": "すべてのプレミアムバナーにアクセス",
     "feature2": "高品質テンプレートを無制限で利用",
@@ -36,7 +36,7 @@
     "deleteBanner": "このバナーを削除してもよろしいですか？"
   },
   "placeholder": {
-    "defaultBannerText": "IMAGINEでバナーを作成しよう。",
+    "defaultBannerText": "WHATIFでバナーを作成しよう。",
     "enterText": "テキストを入力...",
     "untitledBanner": "無題のバナー"
   }

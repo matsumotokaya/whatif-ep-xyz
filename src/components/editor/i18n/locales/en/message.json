@@ -21,7 +21,7 @@
     "upgradeComplete": "Upgrade Complete!",
     "upgradeConfirming": "Confirming your Premium access...",
     "upgradeConfirmingDescription": "Payment has returned successfully. We are verifying the subscription and activating your account.",
-    "welcomePremium": "Welcome to IMAGINE Premium! You now have access to all premium features.",
+    "welcomePremium": "Welcome to WHATIF Premium! You now have access to all premium features.",
     "premiumFeatures": "Premium Features",
     "feature1": "Access to all Premium banners",
     "feature2": "Unlimited use of high-quality templates",
@@ -36,7 +36,7 @@
     "deleteBanner": "Are you sure you want to delete this banner?"
   },
   "placeholder": {
-    "defaultBannerText": "Create banners with IMAGINE.",
+    "defaultBannerText": "Create banners with WHATIF.",
     "enterText": "Enter text...",
     "untitledBanner": "Untitled Banner"
   }

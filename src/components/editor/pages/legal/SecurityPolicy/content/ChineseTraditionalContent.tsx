@@ -14,7 +14,7 @@ export function ChineseTraditionalContent() {
     <>
       <Section title="1. 簡介">
         <p>
-          IMAGINE（以下簡稱「本服務」）將使用者的資訊安全作為首要任務，
+          WHATIF 的設計編輯功能（以下簡稱「本服務」）將使用者的資訊安全作為首要任務，
           採取適當的技術和組織措施。
         </p>
       </Section>

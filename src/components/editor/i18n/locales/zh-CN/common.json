@@ -58,6 +58,7 @@
     "brandSite": "品牌网站",
     "shop": "商店",
     "aboutUs": "关于我们",
+    "templates": "模板",
     "company": "运营公司",
     "legalInfo": "法律信息",
     "privacyPolicy": "隐私政策",
@@ -67,21 +68,21 @@
     "mcp": "关于 MCP"
   },
   "hero": {
-    "headline1": "Your design is",
-    "headline2": "99% done.",
-    "headline3": "You just finish it.",
-    "description": "手机壁纸、社交媒体横幅、专属头像和缩略图。简单设计工具IMAGINE让创作更自由、更简单。",
+    "headline1": "喜欢的插画，",
+    "headline2": "加上你的名字。",
+    "headline3": "在这里试试。",
+    "description": "拖动下方文字。选择模板即可更改文字和颜色。",
     "downloadButton": "下载为PNG"
   },
   "templatePromo": {
-    "eyebrow": "免费内容",
+    "eyebrow": "免费与 Premium",
     "title": "设计模板",
-    "description": "这些模板可直接下载并用于壁纸、头像、缩略图等用途。你也可以修改版式和文字，轻松制作属于自己的 WHATIF 风格原创设计。"
+    "description": "选择尺寸和图案。标有 FREE 的模板可免费编辑。"
   },
   "clubPromo": {
     "eyebrow": "高级会员专属内容",
     "title": "The Club 壁纸下载",
-    "description": "Imagine 高级会员可用同一账号访问 The Club。先查看专属壁纸缩略图，再进入会员入口。",
+    "description": "WHATIF Premium 会员可使用同一账号下载 The Club 壁纸。",
     "tag": "高级限定",
     "more": "查看更多（前往 The Club）"
   },

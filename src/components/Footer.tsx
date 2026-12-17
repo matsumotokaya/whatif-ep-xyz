@@ -32,7 +32,7 @@ const COPY: Record<Language, {
   en: {
     tagline: "An AI-driven art project.",
     aboutUs: "About Us",
-    imagine: "IMAGINE",
+    imagine: "Templates",
     mcp: "About MCP",
     contact: "Contact",
     privacyPolicy: "Privacy Policy",
@@ -43,7 +43,7 @@ const COPY: Record<Language, {
   ja: {
     tagline: "AIを活用したアートプロジェクト。",
     aboutUs: "About Us",
-    imagine: "IMAGINE",
+    imagine: "テンプレート",
     mcp: "MCPについて",
     contact: "お問い合わせ",
     privacyPolicy: "プライバシーポリシー",
@@ -54,7 +54,7 @@ const COPY: Record<Language, {
   "zh-CN": {
     tagline: "由 AI 驱动的艺术项目。",
     aboutUs: "关于我们",
-    imagine: "IMAGINE",
+    imagine: "模板",
     mcp: "关于 MCP",
     contact: "联系我们",
     privacyPolicy: "隐私政策",
@@ -65,7 +65,7 @@ const COPY: Record<Language, {
   "zh-TW": {
     tagline: "由 AI 驅動的藝術專案。",
     aboutUs: "關於我們",
-    imagine: "IMAGINE",
+    imagine: "範本",
     mcp: "關於 MCP",
     contact: "聯絡我們",
     privacyPolicy: "隱私政策",
@@ -76,7 +76,7 @@ const COPY: Record<Language, {
   ko: {
     tagline: "AI 기반 아트 프로젝트.",
     aboutUs: "회사 소개",
-    imagine: "IMAGINE",
+    imagine: "템플릿",
     mcp: "MCP 소개",
     contact: "문의하기",
     privacyPolicy: "개인정보 처리방침",

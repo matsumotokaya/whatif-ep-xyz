@@ -58,6 +58,7 @@
     "brandSite": "브랜드 사이트",
     "shop": "쇼핑",
     "aboutUs": "소개",
+    "templates": "템플릿",
     "company": "운영 회사",
     "legalInfo": "법적 고지",
     "privacyPolicy": "개인정보처리방침",
@@ -67,21 +68,21 @@
     "mcp": "MCP 소개"
   },
   "hero": {
-    "headline1": "Your design is",
-    "headline2": "99% done.",
-    "headline3": "You just finish it.",
-    "description": "스마트폰 배경화면, SNS 헤더, 나만의 아이콘과 썸네일. 간단한 디자인 도구 IMAGINE으로 '만들기'를 더 자유롭게, 더 쉽게.",
+    "headline1": "좋아하는 그림에",
+    "headline2": "내 이름을.",
+    "headline3": "여기서 해보세요.",
+    "description": "아래 글자를 움직여 보세요. 템플릿을 선택하면 글자와 색상을 바꿀 수 있습니다.",
     "downloadButton": "PNG로 다운로드"
   },
   "templatePromo": {
-    "eyebrow": "무료 콘텐츠",
+    "eyebrow": "무료 및 Premium",
     "title": "디자인 템플릿",
-    "description": "템플릿을 그대로 다운로드해 배경화면, 아바타, 썸네일 등에 사용할 수 있습니다. 또한 레이아웃과 문구를 바꾸면 누구나 쉽게 WHATIF 스타일의 오리지널 디자인을 만들 수 있습니다."
+    "description": "크기와 디자인을 선택하세요. FREE 표시가 있는 템플릿은 무료로 편집할 수 있습니다."
   },
   "clubPromo": {
     "eyebrow": "프리미엄 회원 전용 콘텐츠",
     "title": "The Club 배경화면 다운로드",
-    "description": "Imagine 프리미엄 회원은 같은 계정으로 The Club도 이용할 수 있습니다. 전용 배경화면 썸네일을 보고 회원 입구로 이동하세요.",
+    "description": "WHATIF Premium 회원은 같은 계정으로 The Club 배경화면을 다운로드할 수 있습니다.",
     "tag": "프리미엄 전용",
     "more": "더 보기 (The Club로 이동)"
   },

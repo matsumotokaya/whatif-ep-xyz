@@ -5,6 +5,7 @@ export type SharedNavItemKey =
   | "shop"
   | "works"
   | "templates"
+  | "premium"
   | "club"
   | "about";
 export type SharedAccountItemKey =
@@ -32,6 +33,7 @@ export const sharedNavItems: Array<{
   { key: "works", href: "/works/recommend", activePrefix: "/works" },
   { key: "shop", href: "/shop" },
   { key: "templates", href: "/imagine" },
+  { key: "premium", href: "/plans" },
   { key: "about", href: "/about" },
   { key: "club", href: "/the-club", legacy: true },
 ];
@@ -122,124 +124,68 @@ export const sharedChromeCopy: Record<
   },
 };
 
-// Menu labels are the same English names in every language (2026-11-14).
 export const sharedNavCopy: Record<
   SharedHeaderLanguage,
   Record<SharedNavItemKey, { label: string; description: string }>
 > = {
   en: {
-    works: {
-      label: "WORKS",
-      description:
-        "A gallery of WHATIF artworks and short videos shared on Instagram and Threads.",
-    },
-    shop: { label: "Wallpaper Shop · $1 each", description: "WHATIF · Digital Wallpaper" },
-    templates: {
-      label: "DESIGN TEMPLATES",
-      description:
-        "Free design templates built from WHATIF artwork. Start from a 99% complete design and make it your own.",
-    },
+    works: { label: "Gallery", description: "Explore illustrations and short videos." },
+    shop: { label: "Wallpaper Shop · $1 each", description: "Get a logo-free wallpaper pack for your phone and desktop." },
+    templates: { label: "Templates", description: "Add your name, change colors and save your design." },
+    premium: { label: "WHATIF Premium", description: "Unlimited wallpapers and premium design assets for $3 a month." },
+    about: { label: "About WHATIF", description: "Learn how to buy a wallpaper or create your own." },
     club: {
       label: "THE CLUB",
       description:
         "Legacy service, only for members who subscribed on Instagram.",
     },
-    about: {
-      label: "ABOUT",
-      description:
-        "The story behind WHATIF — an AI-driven art project. Learn who we are and what we make.",
-    },
   },
   ja: {
-    works: {
-      label: "WORKS",
-      description:
-        "Instagram と Threads で公開している WHATIF のアートワークとショート動画のギャラリーです。",
-    },
-    shop: { label: "壁紙ショップ　各 $1", description: "WHATIF · Digital Wallpaper" },
-    templates: {
-      label: "DESIGN TEMPLATES",
-      description:
-        "WHATIF のアートワークで作られた無料のデザインテンプレートです。99%完成済みのデザインから、自分だけのデザインに仕上げられます。",
-    },
+    works: { label: "ギャラリー", description: "イラストやショート動画を見る。" },
+    shop: { label: "壁紙ショップ　各 $1", description: "スマホ・PC用のロゴなし壁紙を買う。" },
+    templates: { label: "テンプレート", description: "名前を入れたり、色を変えたりして自分のデザインを作る。" },
+    premium: { label: "WHATIF Premium", description: "月額$3で壁紙がダウンロードし放題。限定のテンプレートや素材も使えます。" },
+    about: { label: "WHATIFについて", description: "壁紙の買い方とデザインの作り方。" },
     club: {
       label: "THE CLUB",
       description:
         "Instagramでサブスクに加入された方専用の旧サービスです。",
     },
-    about: {
-      label: "ABOUT",
-      description:
-        "WHATIF について。AIを活用したアートプロジェクトの背景や、私たちが作っているものを紹介します。",
-    },
   },
   "zh-CN": {
-    works: {
-      label: "WORKS",
-      description:
-        "在 Instagram 与 Threads 上发布的 WHATIF 作品与短视频画廊。",
-    },
-    shop: { label: "壁纸商店 · 每款 $1", description: "WHATIF · Digital Wallpaper" },
-    templates: {
-      label: "DESIGN TEMPLATES",
-      description:
-        "以 WHATIF 作品制作的免费设计模板。从 99% 完成的设计开始，打造属于你的设计。",
-    },
+    works: { label: "画廊", description: "浏览插画和短视频。" },
+    shop: { label: "壁纸商店 · 每款 $1", description: "购买手机和电脑用的无标志壁纸。" },
+    templates: { label: "模板", description: "添加名字、更改颜色并保存设计。" },
+    premium: { label: "WHATIF Premium", description: "每月 $3，无限下载壁纸并使用高级模板和素材。" },
+    about: { label: "关于 WHATIF", description: "了解如何购买壁纸或自己制作。" },
     club: {
       label: "THE CLUB",
       description:
         "旧服务，仅限在 Instagram 订阅的会员使用。",
     },
-    about: {
-      label: "ABOUT",
-      description:
-        "关于 WHATIF。介绍这个由 AI 驱动的艺术项目的背景，以及我们所创作的内容。",
-    },
   },
   "zh-TW": {
-    works: {
-      label: "WORKS",
-      description:
-        "在 Instagram 與 Threads 上發布的 WHATIF 作品與短影片藝廊。",
-    },
-    shop: { label: "桌布商店 · 每款 $1", description: "WHATIF · Digital Wallpaper" },
-    templates: {
-      label: "DESIGN TEMPLATES",
-      description:
-        "以 WHATIF 作品製作的免費設計範本。從 99% 完成的設計開始，打造屬於你的設計。",
-    },
+    works: { label: "藝廊", description: "瀏覽插畫與短片。" },
+    shop: { label: "桌布商店 · 每款 $1", description: "購買手機與電腦用的無標誌桌布。" },
+    templates: { label: "範本", description: "加上名字、更換顏色並儲存設計。" },
+    premium: { label: "WHATIF Premium", description: "每月 $3，無限下載桌布並使用進階範本與素材。" },
+    about: { label: "關於 WHATIF", description: "了解如何購買桌布或自行設計。" },
     club: {
       label: "THE CLUB",
       description:
         "舊服務，僅限在 Instagram 訂閱的會員使用。",
     },
-    about: {
-      label: "ABOUT",
-      description:
-        "關於 WHATIF。介紹這個由 AI 驅動的藝術專案的背景，以及我們所創作的內容。",
-    },
   },
   ko: {
-    works: {
-      label: "WORKS",
-      description:
-        "Instagram과 Threads에 공개한 WHATIF 아트워크와 숏폼 영상 갤러리입니다.",
-    },
-    shop: { label: "배경화면 스토어 · 각 $1", description: "WHATIF · Digital Wallpaper" },
-    templates: {
-      label: "DESIGN TEMPLATES",
-      description:
-        "WHATIF 아트워크로 만든 무료 디자인 템플릿입니다. 99% 완성된 디자인에서 시작해 나만의 디자인으로 완성하세요.",
-    },
+    works: { label: "갤러리", description: "일러스트와 짧은 영상을 감상하세요." },
+    shop: { label: "배경화면 스토어 · 각 $1", description: "로고 없는 스마트폰 및 PC 배경화면을 구매하세요." },
+    templates: { label: "템플릿", description: "이름을 넣고 색상을 바꿔 나만의 디자인을 만드세요." },
+    premium: { label: "WHATIF Premium", description: "월 $3로 배경화면을 무제한 다운로드하고 프리미엄 템플릿과 소재를 이용하세요." },
+    about: { label: "WHATIF 소개", description: "배경화면 구매 및 디자인 방법을 알아보세요." },
     club: {
       label: "THE CLUB",
       description:
         "Instagram에서 구독하신 회원 전용 이전 서비스입니다.",
-    },
-    about: {
-      label: "ABOUT",
-      description:
-        "WHATIF 소개. AI를 활용한 아트 프로젝트의 배경과 우리가 만드는 것을 소개합니다.",
     },
   },
 };

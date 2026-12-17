@@ -6,7 +6,7 @@ export function ChineseSimplifiedContent() {
     <>
       <Section title="第1条 (适用)">
         <p>
-          本条款规定了松本夏弥(以下简称&quot;运营者&quot;)提供的IMAGINE(以下简称&quot;本服务&quot;)的使用条件。
+          本条款规定了松本夏弥(以下简称&quot;运营者&quot;)提供的WHATIF 的设计编辑功能(以下简称&quot;本服务&quot;)的使用条件。
           用户通过使用本服务即表示同意本条款。
         </p>
       </Section>

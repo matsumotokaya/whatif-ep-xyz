@@ -5,7 +5,7 @@ import PlansPageClient from "./PlansPageClient";
 export const metadata: Metadata = {
   title: "Plans & Pricing — Free Account and Premium Membership",
   description:
-    "Compare WHATIF plans: a free account saves favourites and designs, and Premium adds unlimited wallpaper downloads and premium IMAGINE assets.",
+    "Compare WHATIF plans: a free account saves favourites and designs, and Premium adds unlimited wallpaper downloads and premium design assets.",
   alternates: { canonical: "/plans" },
 };
 

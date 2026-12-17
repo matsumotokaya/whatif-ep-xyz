@@ -115,7 +115,7 @@ export function buildWorkSeo(input: WorkSeoInput): WorkSeo {
     ? "A wallpaper pack for phone and desktop is available for it."
     : null;
   const imagineEn = input.hasImagine
-    ? "You can also open it in IMAGINE, WHATIF's browser design tool, and turn it into your own wallpaper, header or icon."
+    ? "You can also edit it in your browser and turn it into your own wallpaper, header or icon."
     : null;
 
   const bodyEn = [
@@ -157,7 +157,7 @@ export function buildWorkSeo(input: WorkSeoInput): WorkSeo {
     ? "スマートフォン・PC 用の壁紙パックも用意しています。"
     : null;
   const imagineJa = input.hasImagine
-    ? "ブラウザで使えるデザインツール IMAGINE で開けば、自分だけの壁紙やヘッダー、アイコンに仕立てられます。"
+    ? "ブラウザでテンプレートを編集して、自分だけの壁紙やヘッダー、アイコンに仕立てられます。"
     : null;
 
   const bodyJa = [
@@ -180,8 +180,8 @@ export function buildWorkSeo(input: WorkSeoInput): WorkSeo {
     : input.seriesSlug === "episode"
       ? [
           input.variantCount > 1
-            ? `See all ${input.variantCount} variants, find wallpapers and remix it in IMAGINE.`
-            : "View it in full, find wallpapers and remix it in IMAGINE.",
+            ? `See all ${input.variantCount} variants, find wallpapers and customize it in your browser.`
+            : "View it in full, find wallpapers and customize it in your browser.",
           "View it in full on WHATIF.",
         ]
       : ["View it in full in the WHATIF gallery of AI-driven art.", "View it on WHATIF."];

@@ -53,6 +53,7 @@ export function AboutGuide({ products }: Props) {
               <Link className={link} href="/works/recommend">
                 {t.gallery} →
               </Link>
+              <a className={link} href="#premium">WHATIF Premium ↓</a>
             </div>
           </div>
         </div>
@@ -94,7 +95,7 @@ export function AboutGuide({ products }: Props) {
       <section id="imagine" className="scroll-mt-14 bg-[#141318] text-white">
         <div className={row + " grid items-center gap-8 py-12 md:py-20 lg:grid-cols-2"}>
           <div>
-            <p className={label + " text-[#c5afff]"}>02　/　IMAGINE</p>
+            <p className={label + " text-[#c5afff]"}>02　/　TEMPLATES</p>
             <h2 className={heading}>{t.design}</h2>
             <p className="mt-4 text-[15px] leading-7 text-neutral-300">{t.example}</p>
           </div>
@@ -116,8 +117,8 @@ export function AboutGuide({ products }: Props) {
               </figure>
             ) : (
               <Image
-                src="/about-us_001.png"
-                alt="IMAGINE — EPISODE 200"
+                src="/about-us_002.png"
+                alt={t.phone}
                 width={900}
                 height={670}
                 sizes="(min-width: 1024px) 520px, 95vw"
@@ -143,7 +144,7 @@ export function AboutGuide({ products }: Props) {
               </Link>
             </div>
           </div>
-          <div className="border-t border-white/20 pt-7 lg:col-span-2">
+          <div id="premium" className="scroll-mt-14 border-t border-white/20 pt-7 lg:col-span-2">
             <h3 className="text-xl font-bold">WHATIF Premium</h3>
             <p className="mt-2 max-w-3xl text-sm leading-7 text-neutral-300">{t.premium}</p>
             <Link href="/plans" className={link}>

@@ -58,6 +58,7 @@
     "brandSite": "品牌網站",
     "shop": "商店",
     "aboutUs": "關於我們",
+    "templates": "範本",
     "company": "營運公司",
     "legalInfo": "法律資訊",
     "privacyPolicy": "隱私權政策",
@@ -67,21 +68,21 @@
     "mcp": "關於 MCP"
   },
   "hero": {
-    "headline1": "Your design is",
-    "headline2": "99% done.",
-    "headline3": "You just finish it.",
-    "description": "手機桌布、社群媒體橫幅、專屬頭像與縮圖。簡單設計工具IMAGINE讓創作更自由、更簡單。",
+    "headline1": "喜歡的插畫，",
+    "headline2": "加上你的名字。",
+    "headline3": "在這裡試試。",
+    "description": "拖曳下方文字。選擇範本即可變更文字與顏色。",
     "downloadButton": "下載為PNG"
   },
   "templatePromo": {
-    "eyebrow": "免費內容",
+    "eyebrow": "免費與 Premium",
     "title": "設計模板",
-    "description": "這些模板可直接下載並用於桌布、頭像、縮圖等用途。你也可以調整版面與文字，輕鬆製作屬於自己的 WHATIF 風格原創設計。"
+    "description": "選擇尺寸和圖案。標示 FREE 的範本可免費編輯。"
   },
   "clubPromo": {
     "eyebrow": "進階會員專屬內容",
     "title": "The Club 桌布下載",
-    "description": "Imagine 進階會員可用同一帳號存取 The Club。先查看專屬桌布縮圖，再進入會員入口。",
+    "description": "WHATIF Premium 會員可使用同一帳號下載 The Club 桌布。",
     "tag": "進階限定",
     "more": "查看更多（前往 The Club）"
   },

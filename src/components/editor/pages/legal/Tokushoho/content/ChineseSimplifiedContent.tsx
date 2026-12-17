@@ -13,7 +13,7 @@ export function ChineseSimplifiedContent() {
   return (
     <>
       <Section title="服务名称">
-        <p>IMAGINE(伊马真) - 设计制作辅助工具</p>
+        <p>WHATIF - 设计制作辅助工具</p>
       </Section>
 
       <Section title="联系方式">

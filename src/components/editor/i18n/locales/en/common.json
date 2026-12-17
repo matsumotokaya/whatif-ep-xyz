@@ -58,6 +58,7 @@
     "brandSite": "Brand site",
     "shop": "Shop",
     "aboutUs": "About Us",
+    "templates": "Templates",
     "company": "Company",
     "legalInfo": "Legal Information",
     "privacyPolicy": "Privacy Policy",
@@ -67,21 +68,21 @@
     "mcp": "About MCP"
   },
   "hero": {
-    "headline1": "Your design is",
-    "headline2": "99% done.",
-    "headline3": "You just finish it.",
-    "description": "Phone wallpapers, SNS headers, custom icons and thumbnails. Create freely and easily with IMAGINE, the simple design tool.",
+    "headline1": "Your art,",
+    "headline2": "your words.",
+    "headline3": "Try it here.",
+    "description": "Move the text below. Choose a template to change the words and colors.",
     "downloadButton": "Download as PNG"
   },
   "templatePromo": {
-    "eyebrow": "Free Content",
+    "eyebrow": "Free & Premium",
     "title": "Design Templates",
-    "description": "You can download and use these assets as wallpapers, avatars, and thumbnails as they are. You can also change layouts and rewrite text to easily create your own WHATIF-style original design."
+    "description": "Pick a size and open a design. Templates marked FREE are free to edit."
   },
   "clubPromo": {
     "eyebrow": "Premium Members-Only Content",
     "title": "Wallpaper Downloads In The Club",
-    "description": "Imagine Premium members can also access The Club with the same account. Preview exclusive wallpapers and jump to the member entrance.",
+    "description": "WHATIF Premium members can download The Club wallpapers with the same account.",
     "tag": "Premium only",
     "more": "View More In The Club"
   },

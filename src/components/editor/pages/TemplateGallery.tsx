@@ -113,20 +113,20 @@ export const TemplateGallery = () => {
       <Header />
 
       {isGuest && (
-        <section className="px-6 pb-24 pt-20">
+        <section className="px-5 pb-10 pt-10 md:py-16">
           <div className="mx-auto max-w-5xl text-center">
-            <h1 className="mb-6 text-5xl font-bold leading-[1.1] tracking-tight text-white md:text-6xl lg:text-7xl">
-              {t('common:hero.headline1')}{' '}
-              <span className="bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
+            <h1 className="mb-4 text-balance text-3xl font-bold leading-tight tracking-tight text-white md:text-6xl lg:text-7xl">
+              <span className="inline-block">{t('common:hero.headline1')}</span>{' '}
+              <span className="inline-block bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
                 {t('common:hero.headline2')}
               </span>
               <br />
-              <span className="text-4xl font-medium text-gray-400 md:text-5xl lg:text-6xl">
+              <span className="text-2xl font-medium text-gray-300 md:text-5xl lg:text-6xl">
                 {t('common:hero.headline3')}
               </span>
             </h1>
 
-            <p className="mx-auto mb-16 max-w-3xl text-lg leading-[1.3] text-gray-400 md:text-xl">
+            <p className="mx-auto mb-8 max-w-3xl text-base leading-relaxed text-gray-400 md:text-xl">
               {t('common:hero.description')}
             </p>
 
@@ -141,11 +141,14 @@ export const TemplateGallery = () => {
                 <DemoCanvas scale={0.45} />
               </div>
             </div>
+            <a href="#templates" className="mt-7 inline-block text-sm font-semibold text-white underline underline-offset-4">
+              {t('common:templatePromo.title')} ↓
+            </a>
           </div>
         </section>
       )}
 
-      <main className="mx-auto max-w-7xl px-6 py-8">
+      <main id="templates" className="mx-auto max-w-7xl scroll-mt-14 px-6 py-8">
         <section className="mb-10 border-t border-gray-800 pt-12">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-amber-400">
             {t('common:templatePromo.eyebrow')}

@@ -42,19 +42,10 @@ function resolveReturnTarget(rawTarget: string | null): string | null {
   }
 }
 
-function openTarget(router: ReturnType<typeof useRouter>, target: string) {
-  if (/^https?:\/\//i.test(target)) {
-    window.location.href = target;
-    return;
-  }
-  router.push(target);
-}
-
 const COPY: Record<Language, {
   eyebrow: string;
   title: string;
   description: string;
-  galleryBanner: string;
   freeTitle: string;
   freeDescription: string;
   freeFeatures: string[];
@@ -79,27 +70,26 @@ const COPY: Record<Language, {
 }> = {
   en: {
     eyebrow: 'PLANS',
-    title: 'Choose your plan',
-    description: 'Start for free, and upgrade to Premium any time you want unlimited wallpaper downloads.',
-    galleryBanner: 'Premium gives you unlimited wallpaper downloads. Prefer just one? You can also buy a single wallpaper pack from any artwork page.',
+    title: 'Choose how to use WHATIF',
+    description: 'Buy one design, edit a free template or get unlimited wallpaper downloads with Premium.',
     freeTitle: 'Free',
     freeDescription: 'Create an account to save favorites and manage your purchases.',
     freeFeatures: [
       'Browse the full WHATIF gallery and save favorite artworks',
       'Buy individual wallpaper packs any time',
-      'Use free templates in the IMAGINE design tool, save your designs, and upload your own assets',
+      'Use free templates in the template editor, save your designs, and upload your own assets',
     ],
     freeCurrentBadge: 'Your current plan',
     freeCtaLoggedOut: 'Create free account',
     freeCtaIncludedInPremium: 'Included in Premium',
     freeSecondaryPrompt: 'Already have an account?',
     freeSecondaryLink: 'Sign in',
-    premiumTitle: 'Premium',
-    premiumDescription: 'Unlimited downloads and full access to the design tool.',
+    premiumTitle: 'WHATIF Premium',
+    premiumDescription: 'Unlimited wallpapers, premium templates and design assets.',
     premiumFeatures: [
       'Unlimited downloads of all paid wallpapers in the WHATIF gallery',
-      'Access to premium assets in the IMAGINE design tool',
-      'Unlimited use of every design feature',
+      'Access to premium assets in the template editor',
+      'Use premium templates',
       'Access to the Library of saved WHATIF character illustrations',
     ],
     premiumPriceUnit: '/ month',
@@ -109,33 +99,32 @@ const COPY: Record<Language, {
     premiumCtaManage: 'Manage subscription',
     loading: 'Loading...',
     errorMessage: 'Something went wrong. Please try again.',
-    singlePurchaseTitle: 'Just want one wallpaper?',
-    singlePurchaseDescription: 'Every artwork page lets you buy its wallpaper pack individually — no subscription required.',
-    singlePurchaseCta: 'Browse the gallery',
+    singlePurchaseTitle: 'One wallpaper pack',
+    singlePurchaseDescription: 'One design in multiple sizes. No subscription or account required.',
+    singlePurchaseCta: 'Shop wallpapers',
   },
   ja: {
     eyebrow: 'PLANS',
-    title: 'プランを選ぶ',
-    description: '無料で始められます。壁紙をダウンロードし放題にしたくなったら、いつでもプレミアムにアップグレードできます。',
-    galleryBanner: 'プレミアムなら壁紙がダウンロードし放題になります。1点だけで良ければ、各作品ページから単品購入も可能です。',
+    title: 'WHATIFの料金と使い方',
+    description: 'お気に入りの壁紙を1点から購入できます。自分で作るなら無料テンプレート、壁紙を何枚も使うならPremiumがおすすめです。',
     freeTitle: '無料プラン',
     freeDescription: 'アカウントを作成すると、お気に入り保存や購入履歴の管理ができます。',
     freeFeatures: [
       'WHATIFギャラリーを閲覧してお気に入りを保存',
       '壁紙をいつでも単品購入',
-      'IMAGINEの無料テンプレートでデザインを作成・保存、自分の素材のアップロードも可能',
+      '無料テンプレートでデザインを作成・保存、自分の素材のアップロードも可能',
     ],
     freeCurrentBadge: '現在のプラン',
     freeCtaLoggedOut: '無料でアカウントを作成',
     freeCtaIncludedInPremium: 'プレミアムに含まれています',
     freeSecondaryPrompt: 'すでにアカウントをお持ちの方は',
     freeSecondaryLink: 'サインイン',
-    premiumTitle: 'プレミアムプラン',
-    premiumDescription: 'ダウンロードし放題に加え、デザインツールも全機能利用できます。',
+    premiumTitle: 'WHATIF Premium',
+    premiumDescription: 'すべての壁紙と、限定のテンプレート・デザイン素材が使えます。',
     premiumFeatures: [
       'WHATIFギャラリーの有料壁紙をダウンロードし放題',
-      'IMAGINE のプレミアムアセットへアクセス',
-      'デザインツールの全機能を制限なく利用',
+      '限定のデザイン素材を使って編集',
+      'Premium限定テンプレートを利用',
       '保存済みキャラクターイラストの「ライブラリ」を利用',
     ],
     premiumPriceUnit: '/ 月',
@@ -145,32 +134,31 @@ const COPY: Record<Language, {
     premiumCtaManage: 'サブスクリプションを管理',
     loading: '処理中...',
     errorMessage: 'エラーが発生しました。もう一度お試しください。',
-    singlePurchaseTitle: '壁紙を1点だけ購入したい方へ',
-    singlePurchaseDescription: '各作品ページから、壁紙パックをサブスクなしで単品購入できます。',
-    singlePurchaseCta: 'ギャラリーを見る',
+    singlePurchaseTitle: '壁紙1点の買い切り',
+    singlePurchaseDescription: '1つの絵柄を複数サイズでまとめてダウンロード。会員登録も月額料金も不要です。',
+    singlePurchaseCta: '壁紙ショップを見る',
   },
   'zh-CN': {
     eyebrow: 'PLANS',
-    title: '选择方案',
-    description: '免费即可开始使用。想要无限下载壁纸时，随时可以升级到高级方案。',
-    galleryBanner: '高级方案可无限下载壁纸。如果只需要一张，也可以在各作品页面单独购买。',
+    title: '选择 WHATIF 的使用方式',
+    description: '单独购买壁纸，使用免费模板创作，或加入 Premium 无限下载壁纸。',
     freeTitle: '免费方案',
     freeDescription: '创建账户即可收藏喜欢的作品并管理购买记录。',
     freeFeatures: [
       '浏览完整的 WHATIF 画廊并收藏喜欢的作品',
       '随时单独购买壁纸包',
-      '使用 IMAGINE 的免费模板制作并保存设计，还可上传自己的素材',
+      '使用 免费模板制作并保存设计，还可上传自己的素材',
     ],
     freeCurrentBadge: '您当前的方案',
     freeCtaLoggedOut: '免费创建账户',
     freeCtaIncludedInPremium: '已包含在高级方案中',
     freeSecondaryPrompt: '已有账户？',
     freeSecondaryLink: '登录',
-    premiumTitle: '高级方案',
-    premiumDescription: '无限下载，并可使用设计工具的全部功能。',
+    premiumTitle: 'WHATIF Premium',
+    premiumDescription: '无限下载壁纸，使用高级模板和设计素材。',
     premiumFeatures: [
       '无限下载 WHATIF 画廊中的所有付费壁纸',
-      '访问 IMAGINE 设计工具的高级素材',
+      '访问 WHATIF 设计工具的高级素材',
       '无限制使用所有设计功能',
       '使用收录 WHATIF 角色插画的「素材库」',
     ],
@@ -181,32 +169,31 @@ const COPY: Record<Language, {
     premiumCtaManage: '管理订阅',
     loading: '处理中...',
     errorMessage: '发生错误，请重试。',
-    singlePurchaseTitle: '只想购买一张壁纸？',
-    singlePurchaseDescription: '每个作品页面都可以单独购买壁纸包，无需订阅。',
-    singlePurchaseCta: '浏览画廊',
+    singlePurchaseTitle: '单款壁纸包',
+    singlePurchaseDescription: '一个图案，多种尺寸。无需注册或订阅。',
+    singlePurchaseCta: '浏览壁纸商店',
   },
   'zh-TW': {
     eyebrow: 'PLANS',
-    title: '選擇方案',
-    description: '免費即可開始使用。想要無限下載桌布時，隨時可以升級為進階方案。',
-    galleryBanner: '進階方案可無限下載桌布。如果只需要一張，也可以在各作品頁面單獨購買。',
+    title: '選擇 WHATIF 的使用方式',
+    description: '單獨購買桌布、使用免費範本創作，或加入 Premium 無限下載桌布。',
     freeTitle: '免費方案',
     freeDescription: '建立帳戶即可收藏喜歡的作品並管理購買紀錄。',
     freeFeatures: [
       '瀏覽完整的 WHATIF 藝廊並收藏喜歡的作品',
       '隨時單獨購買桌布包',
-      '使用 IMAGINE 的免費範本製作並儲存設計，還可上傳自己的素材',
+      '使用 免費範本製作並儲存設計，還可上傳自己的素材',
     ],
     freeCurrentBadge: '您目前的方案',
     freeCtaLoggedOut: '免費建立帳戶',
     freeCtaIncludedInPremium: '已包含在進階方案中',
     freeSecondaryPrompt: '已有帳戶？',
     freeSecondaryLink: '登入',
-    premiumTitle: '進階方案',
-    premiumDescription: '無限下載，並可使用設計工具的完整功能。',
+    premiumTitle: 'WHATIF Premium',
+    premiumDescription: '無限下載桌布，使用進階範本與設計素材。',
     premiumFeatures: [
       '無限下載 WHATIF 藝廊中的所有付費桌布',
-      '存取 IMAGINE 設計工具的進階素材',
+      '存取 WHATIF 設計工具的進階素材',
       '無限制使用所有設計功能',
       '使用收錄 WHATIF 角色插圖的「素材庫」',
     ],
@@ -217,32 +204,31 @@ const COPY: Record<Language, {
     premiumCtaManage: '管理訂閱',
     loading: '處理中...',
     errorMessage: '發生錯誤，請重試。',
-    singlePurchaseTitle: '只想購買一張桌布？',
-    singlePurchaseDescription: '每個作品頁面都可以單獨購買桌布包，無需訂閱。',
-    singlePurchaseCta: '瀏覽藝廊',
+    singlePurchaseTitle: '單款桌布包',
+    singlePurchaseDescription: '一款圖案，多種尺寸。無需註冊或訂閱。',
+    singlePurchaseCta: '瀏覽桌布商店',
   },
   ko: {
     eyebrow: 'PLANS',
-    title: '플랜 선택',
-    description: '무료로 바로 시작할 수 있습니다. 배경화면을 무제한으로 다운로드하고 싶을 때 언제든 프리미엄으로 업그레이드하세요.',
-    galleryBanner: '프리미엄이면 배경화면을 무제한 다운로드할 수 있습니다. 한 장만 필요하다면 각 작품 페이지에서 단품으로도 구매할 수 있습니다.',
+    title: 'WHATIF 요금 안내',
+    description: '배경화면을 한 장씩 구매하거나 무료 템플릿으로 만들어 보세요. Premium은 배경화면 다운로드가 무제한입니다.',
     freeTitle: '무료 플랜',
     freeDescription: '계정을 만들면 즐겨찾기 저장과 구매 내역 관리를 할 수 있습니다.',
     freeFeatures: [
       'WHATIF 갤러리 전체를 둘러보고 마음에 드는 작품 저장',
       '언제든 배경화면 단품 구매',
-      'IMAGINE의 무료 템플릿으로 디자인 제작・저장, 직접 소재 업로드도 가능',
+      '무료 템플릿으로 디자인 제작・저장, 직접 소재 업로드도 가능',
     ],
     freeCurrentBadge: '현재 플랜',
     freeCtaLoggedOut: '무료 계정 만들기',
     freeCtaIncludedInPremium: '프리미엄에 포함되어 있습니다',
     freeSecondaryPrompt: '이미 계정이 있으신가요?',
     freeSecondaryLink: '로그인',
-    premiumTitle: '프리미엄 플랜',
-    premiumDescription: '무제한 다운로드와 디자인 툴의 모든 기능을 이용할 수 있습니다.',
+    premiumTitle: 'WHATIF Premium',
+    premiumDescription: '배경화면 무제한 다운로드와 프리미엄 템플릿 및 디자인 소재 이용.',
     premiumFeatures: [
       'WHATIF 갤러리의 모든 유료 배경화면 무제한 다운로드',
-      'IMAGINE 디자인 툴의 프리미엄 에셋 이용',
+      '에디터의 프리미엄 에셋 이용',
       '모든 디자인 기능 무제한 이용',
       '저장된 WHATIF 캐릭터 일러스트 「라이브러리」 이용',
     ],
@@ -253,9 +239,9 @@ const COPY: Record<Language, {
     premiumCtaManage: '구독 관리',
     loading: '처리 중...',
     errorMessage: '오류가 발생했습니다. 다시 시도해 주세요.',
-    singlePurchaseTitle: '배경화면 한 장만 필요하신가요?',
-    singlePurchaseDescription: '각 작품 페이지에서 구독 없이 배경화면 팩을 단품으로 구매할 수 있습니다.',
-    singlePurchaseCta: '갤러리 둘러보기',
+    singlePurchaseTitle: '배경화면 팩 개별 구매',
+    singlePurchaseDescription: '디자인 하나를 여러 크기로 받으세요. 회원가입이나 구독이 필요 없습니다.',
+    singlePurchaseCta: '배경화면 스토어 보기',
   },
 };
 
@@ -296,7 +282,8 @@ function PlanCard({
 }: PlanCardProps) {
   return (
     <section
-      className={`flex h-full flex-col rounded-2xl border p-6 sm:p-7 ${
+      id={highlighted ? "premium" : "free"}
+      className={`flex h-full scroll-mt-20 flex-col rounded-2xl border p-6 sm:p-7 ${
         highlighted ? 'border-foreground bg-surface' : 'border-border bg-surface'
       }`}
     >
@@ -347,7 +334,6 @@ export default function PlansPageClient() {
     () => resolveReturnTarget(searchParams.get('return_to')),
     [searchParams]
   );
-  const fromGallery = searchParams.get('source') === 'gallery';
   const search = searchParams.toString();
   const currentPath = `${pathname}${search ? `?${search}` : ''}`;
   const isPremium = profile?.subscription_tier === 'premium';
@@ -399,14 +385,14 @@ export default function PlansPageClient() {
 
   if (authLoading) {
     return (
-      <div className="w-full px-4 py-10 pt-24 sm:px-6 lg:px-8">
+      <div className="w-full px-4 py-10 sm:px-6 lg:px-8">
         <div className="mx-auto h-64 max-w-5xl animate-pulse rounded-2xl border border-border bg-surface" />
       </div>
     );
   }
 
   return (
-    <div className="w-full px-4 py-10 pt-24 sm:px-6 lg:px-8">
+    <div className="w-full px-4 py-10 sm:px-6 lg:px-8">
       <div className="mx-auto flex max-w-5xl flex-col gap-8">
         <div>
           <p className="mb-3 text-[11px] uppercase tracking-[0.35em] text-muted">{t.eyebrow}</p>
@@ -416,13 +402,24 @@ export default function PlansPageClient() {
           <p className="mt-3 max-w-2xl text-pretty text-base leading-7 text-muted">
             {t.description}
           </p>
+          <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold underline underline-offset-4">
+            <a href="#free">{t.freeTitle} · $0</a>
+            <a href="#premium">{t.premiumTitle} · $3 {t.premiumPriceUnit}</a>
+          </div>
         </div>
 
-        {fromGallery && (
-          <div className="rounded-xl border border-border bg-surface px-5 py-4 text-sm leading-6 text-pretty text-foreground">
-            {t.galleryBanner}
+        <section className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-border bg-surface p-5 sm:p-6">
+          <div>
+            <h2 className="text-xl font-semibold">{t.singlePurchaseTitle} · US$1</h2>
+            <p className="mt-1 text-sm leading-6 text-muted">{t.singlePurchaseDescription}</p>
           </div>
-        )}
+          <Link
+            href="/shop"
+            className="inline-flex w-full items-center justify-center rounded-full bg-[#ffda32] px-6 py-3 text-sm font-semibold text-black hover:bg-[#ffca18] sm:w-auto"
+          >
+            {t.singlePurchaseCta} →
+          </Link>
+        </section>
 
         {error && (
           <div role="alert" className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600">
@@ -494,18 +491,6 @@ export default function PlansPageClient() {
           />
         </div>
 
-        <section className="rounded-2xl border border-border bg-surface p-6 sm:p-7">
-          <h2 className="text-base font-semibold text-foreground">{t.singlePurchaseTitle}</h2>
-          <p className="mt-2 text-pretty text-sm leading-6 text-muted">
-            {t.singlePurchaseDescription}
-          </p>
-          <Link
-            href="/works/episode"
-            className="mt-4 inline-flex items-center justify-center rounded-lg border border-border px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-surface-hover"
-          >
-            {t.singlePurchaseCta}
-          </Link>
-        </section>
       </div>
     </div>
   );

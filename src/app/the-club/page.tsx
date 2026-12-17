@@ -8,7 +8,7 @@ import { getClubStats } from "@/lib/club/catalog";
 export const metadata: Metadata = {
   title: "The Club — Members-Only Artwork Downloads",
   description:
-    "The Club is WHATIF's members-only download service, open to Instagram subscribers and IMAGINE Premium members with unlimited downloads.",
+    "The Club is WHATIF's members-only download service, open to Instagram subscribers and WHATIF Premium members with unlimited downloads.",
   alternates: { canonical: "/the-club" },
 };
 

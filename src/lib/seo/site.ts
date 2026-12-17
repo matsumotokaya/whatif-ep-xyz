@@ -9,10 +9,10 @@ export const SITE_ALTERNATE_NAMES = ["WHATIF EP", "WHATIF Gallery", "whatif.ep"]
 export const SITE_TITLE = "WHATIF — AI Art Gallery of Anime-Style Illustrations & Wallpapers";
 
 export const SITE_DESCRIPTION =
-  "WHATIF is an AI-driven art project: hundreds of original anime-style illustrations, with phone and desktop wallpapers and the IMAGINE design tool.";
+  "WHATIF is an AI-driven art project: hundreds of original anime-style illustrations, with phone and desktop wallpapers and the template editor.";
 
 export const SITE_DESCRIPTION_JA =
-  "WHATIF は AI を用いたアートプロジェクトです。番号付きのエピソードとして発表してきた数百点のオリジナル・アニメ調イラストを、スマートフォン・PC 用の壁紙や、作品を自分仕様に編集できるブラウザデザインツール IMAGINE とともに公開しています。";
+  "WHATIF は AI を用いたアートプロジェクトです。番号付きのエピソードとして発表してきた数百点のオリジナル・アニメ調イラストを、スマートフォン・PC 用の壁紙や、作品を自分仕様に編集できるブラウザの編集機能とともに公開しています。";
 
 // 1200×630: five Episode artworks under the WHATIF wordmark.
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/og/whatif-og.jpg`;

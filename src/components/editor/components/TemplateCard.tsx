@@ -55,6 +55,8 @@ export const TemplateCard = ({
     }
   };
 
+  // Legacy catalog titles are displayed under WHATIF without renaming saved designs.
+  const title = template.name.replace(/^IMAGINE (?=#\d+$)/, 'WHATIF ');
   const aspectClass = getAspectClass(template.width, template.height);
 
   return (
@@ -75,7 +77,7 @@ export const TemplateCard = ({
             )}
             <img
               src={template.thumbnailUrl}
-              alt={template.name}
+              alt={title}
               className="h-full w-full object-cover"
               onLoadStart={() => setImageLoading(true)}
               onLoad={() => setImageLoading(false)}
@@ -161,7 +163,7 @@ export const TemplateCard = ({
 
         <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 via-black/40 to-transparent p-3 pt-8">
           <div className="flex items-center gap-2">
-            <h3 className="truncate text-sm font-medium text-white">{template.name}</h3>
+            <h3 className="truncate text-sm font-medium text-white">{title}</h3>
             {(template.openCount ?? 0) > 0 && (
               <span className="flex items-center gap-0.5 whitespace-nowrap text-[11px] text-white/50">
                 <span className="material-symbols-outlined text-[13px]">person</span>

@@ -13,7 +13,7 @@ export function ChineseTraditionalContent() {
   return (
     <>
       <Section title="服務名稱">
-        <p>IMAGINE(伊馬真) - 設計製作輔助工具</p>
+        <p>WHATIF - 設計製作輔助工具</p>
       </Section>
 
       <Section title="聯絡方式">

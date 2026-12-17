@@ -20,7 +20,7 @@
     "upgradeComplete": "升级完成！",
     "upgradeConfirming": "正在确认 Premium 权限…",
     "upgradeConfirmingDescription": "您已从付款页面正常返回。我们正在验证订阅并更新您的账户。",
-    "welcomePremium": "欢迎使用 IMAGINE Premium！所有高级功能现已可用。",
+    "welcomePremium": "欢迎使用 WHATIF Premium！所有高级功能现已可用。",
     "premiumFeatures": "高级功能",
     "feature1": "访问所有高级版横幅",
     "feature2": "无限使用高品质模板",
@@ -35,7 +35,7 @@
     "deleteBanner": "确定要删除此横幅吗？"
   },
   "placeholder": {
-    "defaultBannerText": "使用 IMAGINE 创建横幅。",
+    "defaultBannerText": "使用 WHATIF 创建横幅。",
     "enterText": "输入文字...",
     "untitledBanner": "未命名横幅"
   }

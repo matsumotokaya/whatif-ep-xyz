@@ -80,9 +80,9 @@ export function ClubAccessNotice({
       : {
           title: "Premium access required",
           description:
-            "Your account is active, but The Club is reserved for premium members. Upgrade from the /IMAGINE page to enable access.",
+            "Your account is active, but The Club is reserved for premium members. Upgrade on the plans page to enable access.",
           actionHref: IMAGINE_UPGRADE_URL,
-          actionLabel: "Upgrade in /IMAGINE",
+          actionLabel: "Get WHATIF Premium",
           secondaryHref: "/",
           secondaryLabel: "Back to gallery",
           external: true,

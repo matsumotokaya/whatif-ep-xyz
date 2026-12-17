@@ -25,14 +25,14 @@ export async function generateMetadata({
   const preset = SIZE_NAMES[sizeKey];
   if (!preset) {
     return {
-      title: "IMAGINE Templates",
-      description: "Illustration templates for the IMAGINE design tool, by size.",
+      title: "Design Templates",
+      description: "Illustration templates for the template editor, by size.",
       robots: { index: false },
     };
   }
   return {
-    title: `${preset.name} Templates (${preset.size}) — IMAGINE Design Tool`,
-    description: `Anime-style illustration templates for ${preset.name.toLowerCase()} (${preset.size}). Pick one, add your own text in IMAGINE, WHATIF's browser design tool, and export it.`,
+    title: `${preset.name} Templates (${preset.size})`,
+    description: `Anime-style illustration templates for ${preset.name.toLowerCase()} (${preset.size}). Pick one, add your own text in your browser, and export it.`,
     alternates: { canonical: `/imagine/${sizeKey}` },
   };
 }

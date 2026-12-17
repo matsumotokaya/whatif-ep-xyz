@@ -46,7 +46,7 @@ export const metadata: Metadata = {
     "anime wallpaper",
     "phone wallpaper",
     "desktop wallpaper",
-    "IMAGINE design tool",
+    "WHATIF design tool",
     "AIイラスト",
     "壁紙",
   ],

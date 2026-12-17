@@ -82,7 +82,7 @@ const COPY: Record<Language, {
     eyebrow: 'Ref Library',
     title: 'Use your designs as image URLs',
     description:
-      'Every design you save in IMAGINE has a stable URL that points to its rendered image. Hand that URL to a video-generation AI, a CLI, a Remotion project or an MCP-capable assistant instead of downloading a file and uploading it again.',
+      'Every design you save in WHATIF has a stable URL that points to its rendered image. Hand that URL to a video-generation AI, a CLI, a Remotion project or an MCP-capable assistant instead of downloading a file and uploading it again.',
     quickStartTitle: 'Quick start',
     step1Title: 'Open My Designs',
     step1Body: 'Your saved designs are listed on My Designs. Each card is one design.',
@@ -161,7 +161,7 @@ const COPY: Record<Language, {
     eyebrow: 'Ref Library',
     title: 'デザインを画像URLとして使う',
     description:
-      'IMAGINE で保存したデザインには、レンダリング済み画像を指す固定URLが用意されています。ファイルをダウンロードして再アップロードする代わりに、このURLを動画生成AI・CLI・Remotion プロジェクト・MCP対応のアシスタントにそのまま渡せます。',
+      'WHATIF で保存したデザインには、レンダリング済み画像を指す固定URLが用意されています。ファイルをダウンロードして再アップロードする代わりに、このURLを動画生成AI・CLI・Remotion プロジェクト・MCP対応のアシスタントにそのまま渡せます。',
     quickStartTitle: 'クイックスタート',
     step1Title: '「あなたのデザイン」を開く',
     step1Body:
@@ -241,7 +241,7 @@ const COPY: Record<Language, {
     eyebrow: 'Ref Library',
     title: '把你的设计当作图片 URL 使用',
     description:
-      '你在 IMAGINE 中保存的每个设计都有一个固定 URL，指向它渲染后的图片。不必先下载文件再重新上传，直接把这个 URL 交给视频生成 AI、CLI、Remotion 项目或支持 MCP 的助手即可。',
+      '你在 WHATIF 中保存的每个设计都有一个固定 URL，指向它渲染后的图片。不必先下载文件再重新上传，直接把这个 URL 交给视频生成 AI、CLI、Remotion 项目或支持 MCP 的助手即可。',
     quickStartTitle: '快速开始',
     step1Title: '打开「我的设计」',
     step1Body: '保存的设计都列在「我的设计」中，每张卡片对应一个设计。',
@@ -316,7 +316,7 @@ const COPY: Record<Language, {
     eyebrow: 'Ref Library',
     title: '把你的設計當作圖片 URL 使用',
     description:
-      '你在 IMAGINE 中儲存的每個設計，都有一個固定 URL 指向它算圖後的圖片。不必先下載檔案再重新上傳，直接把這個 URL 交給影片生成 AI、CLI、Remotion 專案或支援 MCP 的助手即可。',
+      '你在 WHATIF 中儲存的每個設計，都有一個固定 URL 指向它算圖後的圖片。不必先下載檔案再重新上傳，直接把這個 URL 交給影片生成 AI、CLI、Remotion 專案或支援 MCP 的助手即可。',
     quickStartTitle: '快速開始',
     step1Title: '開啟「我的設計」',
     step1Body: '儲存的設計都列在「我的設計」中，每張卡片對應一個設計。',
@@ -392,7 +392,7 @@ const COPY: Record<Language, {
     eyebrow: 'Ref Library',
     title: '내 디자인을 이미지 URL로 사용하기',
     description:
-      'IMAGINE에서 저장한 모든 디자인에는 렌더링된 이미지를 가리키는 고정 URL이 있습니다. 파일을 내려받아 다시 올리는 대신, 이 URL을 영상 생성 AI, CLI, Remotion 프로젝트, MCP를 지원하는 어시스턴트에 그대로 전달하세요.',
+      'WHATIF에서 저장한 모든 디자인에는 렌더링된 이미지를 가리키는 고정 URL이 있습니다. 파일을 내려받아 다시 올리는 대신, 이 URL을 영상 생성 AI, CLI, Remotion 프로젝트, MCP를 지원하는 어시스턴트에 그대로 전달하세요.',
     quickStartTitle: '빠른 시작',
     step1Title: '내 디자인 열기',
     step1Body: '저장한 디자인은 내 디자인 목록에 표시됩니다. 카드 하나가 디자인 하나입니다.',

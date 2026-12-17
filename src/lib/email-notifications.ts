@@ -137,10 +137,10 @@ export async function sendWallpaperPurchaseNotifications(
   // a one-line upsell to unlimited downloads, same bilingual pattern as the
   // download link above.
   const premiumUpsellSection =
-    `Want every wallpaper in the gallery? WHATIF Premium ($3/month) gives you unlimited wallpaper downloads, plus IMAGINE premium assets:\n` +
+    `Want every wallpaper in the gallery? WHATIF Premium ($3/month) gives you unlimited wallpaper downloads, plus premium design assets:\n` +
     `${plansUrl}\n\n` +
     `--\n` +
-    `すべての壁紙をダウンロードし放題にしたい方へ：WHATIF プレミアム（月額$3）なら、ギャラリーの全壁紙が無制限、IMAGINEのプレミアムアセットもご利用いただけます:\n` +
+    `すべての壁紙をダウンロードし放題にしたい方へ：WHATIF プレミアム（月額$3）なら、ギャラリーの全壁紙が無制限、限定のデザイン素材もご利用いただけます:\n` +
     `${plansUrl}\n\n`;
 
   await Promise.all([

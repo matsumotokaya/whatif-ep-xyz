@@ -42,10 +42,10 @@ const CORS_HEADERS = {
 };
 
 const NO_FULLRES_MESSAGE =
-  "This design has no full-resolution render yet. Open it in the IMAGINE editor and save it to produce one. Add ?size=thumb to this URL to get the small preview instead (roughly 400px wide; exact size not guaranteed).";
+  "This design has no full-resolution render yet. Open it in the WHATIF editor and save it to produce one. Add ?size=thumb to this URL to get the small preview instead (roughly 400px wide; exact size not guaranteed).";
 
 const NO_THUMBNAIL_MESSAGE =
-  "This design has no thumbnail yet. Open it in the IMAGINE editor and save it to produce one.";
+  "This design has no thumbnail yet. Open it in the WHATIF editor and save it to produce one.";
 
 export async function GET(
   request: NextRequest,

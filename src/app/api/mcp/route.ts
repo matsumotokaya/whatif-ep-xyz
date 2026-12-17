@@ -126,7 +126,7 @@ function createServer(): McpServer {
     {
       title: "List WHATIF designs",
       description:
-        "List only the site owner's showcase IMAGINE designs, newest first, as public image references. " +
+        "List only the site owner's showcase WHATIF designs, newest first, as public image references. " +
         "Designs are one of two referenceable kinds here; the other is the site's official, curated asset library — call list_assets for that. " +
         "This listing is deliberately limited to the owner's accounts and is not a directory of every user's designs; " +
         "to reach a design saved by anyone else, call get_design with its id. " +
@@ -208,7 +208,7 @@ function createServer(): McpServer {
     {
       title: "Get one WHATIF design",
       description:
-        "Fetch the full record for one saved IMAGINE design, by an id the user has explicitly provided (or one returned by list_designs), as a public image reference. " +
+        "Fetch the full record for one saved WHATIF design, by an id the user has explicitly provided (or one returned by list_designs), as a public image reference. " +
         "For an id that came from the official asset library instead, use get_asset. " +
         "Such an id is not limited to what list_designs returns — it resolves whichever account saved that design — so ids must not be guessed, enumerated, incremented or tried at random; " +
         "resolve only an id you were actually given. " +
@@ -262,7 +262,7 @@ function createServer(): McpServer {
     {
       title: "Get one WHATIF design's layers",
       description:
-        "Fetch the LAYER STRUCTURE of one saved IMAGINE design — its elements in draw order, each with geometry and, for image layers, the public URL of its original source file. " +
+        "Fetch the LAYER STRUCTURE of one saved WHATIF design — its elements in draw order, each with geometry and, for image layers, the public URL of its original source file. " +
         "THIS IS WHAT MAKES A DESIGN ANIMATABLE PER PART rather than as one flat image: with it a background, a character cutout and a caption can move independently, which get_design's single flattened render cannot express. " +
         "For a still image, or when the whole composed picture is what you want, get_design's `url` remains the right choice — do not rebuild a still out of layers. " +
         "IMAGE LAYERS REPRODUCE EXACTLY: their `url` is the original file the editor itself loads (a transparent-PNG cutout, or the user's background), so placing it at the given x/y/width/height/rotation/opacity recreates that part of the flattened render pixel for pixel (`exact: true`). " +
@@ -401,7 +401,7 @@ function createServer(): McpServer {
       title: "Get one WHATIF library asset",
       description:
         "Fetch the full record for one asset from the site's official, curated asset library, by an id returned by list_assets or given by the user. " +
-        "For a saved IMAGINE design id, use get_design instead — the two kinds have separate ids and separate tools. " +
+        "For a saved WHATIF design id, use get_design instead — the two kinds have separate ids and separate tools. " +
         "The asset carries a full-size image with exact recorded dimensions, so it is directly usable as an image reference. " +
         ASSET_URL_DOC,
       inputSchema: {
@@ -452,7 +452,7 @@ function createServer(): McpServer {
     {
       title: "List WHATIF design templates",
       description:
-        "List the site's DESIGN TEMPLATES — the curated starting points the IMAGINE gallery offers, which a user opens to begin a design of their own. " +
+        "List the site's DESIGN TEMPLATES — the curated starting points the WHATIF gallery offers, which a user opens to begin a design of their own. " +
         "This is the third referenceable kind, alongside saved designs (list_designs) and the official asset library (list_assets). " +
         "TEMPLATES ARE THE ONE KIND WITH NO USABLE IMAGE: a template has never been rendered at full size, so records carry NO `url` field at all and there is no image permalink for one. " +
         "`thumbnailUrl` is a small preview, and its exact pixel size is not recorded and is not reported — never pass it to anything that needs a real image, and never treat it as a full-size source. " +
@@ -538,7 +538,7 @@ function createServer(): McpServer {
       title: "Get one WHATIF design template",
       description:
         "Fetch the full record for one design template, by an id returned by list_templates or given by the user — the gallery card's id button copies exactly this id. " +
-        "For a saved IMAGINE design id use get_design, and for a library asset id use get_asset; the three kinds have separate ids and separate tools. " +
+        "For a saved WHATIF design id use get_design, and for a library asset id use get_asset; the three kinds have separate ids and separate tools. " +
         "THIS RECORD CARRIES NO IMAGE URL. A template has no full-size render, so there is no `url` field and no image permalink; `thumbnailUrl` is a small preview whose pixel size is not recorded and must never be used as a full-size source. " +
         "To actually USE the template, call get_template_layers — its elements are what an external renderer can place and animate. " +
         "`width`/`height` are the canvas size of the document and `backgroundColor` the canvas colour.",

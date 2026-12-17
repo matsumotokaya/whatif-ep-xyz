@@ -84,6 +84,8 @@ export async function POST(
     const session = await getStripe().checkout.sessions.create(
       {
         mode: "payment",
+        // Only override this Checkout header. Premium shares the Stripe account.
+        branding_settings: { display_name: "WHATIF" },
         // Keep fulfillment synchronous until async-payment event delivery is
         // explicitly enabled and tested in production.
         payment_method_types: ["card"],

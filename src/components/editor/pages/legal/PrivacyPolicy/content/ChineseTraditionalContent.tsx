@@ -5,7 +5,7 @@ export function ChineseTraditionalContent() {
     <>
       <Section title="1. 簡介">
         <p>
-          IMAGINE（以下簡稱「本服務」）是由Kaya Matsumoto（以下簡稱「營運方」）提供的橫幅設計輔助工具。
+          WHATIF 的設計編輯功能（以下簡稱「本服務」）是由Kaya Matsumoto（以下簡稱「營運方」）提供的橫幅設計輔助工具。
           本隱私權政策說明本服務如何處理個人資訊。
         </p>
       </Section>

@@ -41,7 +41,7 @@ const INITIAL_ELEMENTS: CanvasElement[] = [
     y: 829.8737969486174,
     id: 'default-text',
     fill: '#000000',
-    text: 'WAHTIF EXPERIMENT',
+    text: 'WHATIF',
     type: 'text',
     locked: false,
     stroke: '#000000',

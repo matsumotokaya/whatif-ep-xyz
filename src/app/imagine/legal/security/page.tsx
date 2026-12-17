@@ -3,8 +3,8 @@ import { Suspense } from "react";
 import { ImaginePublicPagesApp } from "@/components/editor/ImaginePublicPagesApp";
 
 export const metadata: Metadata = {
-  title: "IMAGINE Security Policy",
-  description: "IMAGINE security policy.",
+  title: "WHATIF Security Policy",
+  description: "WHATIF security policy.",
   alternates: { canonical: "/imagine/legal/security" },
 };
 

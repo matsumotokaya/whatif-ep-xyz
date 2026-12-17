@@ -13,7 +13,7 @@ export function KoreanContent() {
   return (
     <>
       <Section title="서비스명">
-        <p>IMAGINE(이매진) - 디자인 제작 어시스턴트 도구</p>
+        <p>WHATIF - 디자인 제작 어시스턴트 도구</p>
       </Section>
 
       <Section title="연락처">

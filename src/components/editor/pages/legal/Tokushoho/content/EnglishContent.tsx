@@ -13,7 +13,7 @@ export function EnglishContent() {
   return (
     <>
       <Section title="Service Name">
-        <p>IMAGINE - Design Creation Assistant Tool</p>
+        <p>WHATIF - Design Creation Assistant Tool</p>
       </Section>
 
       <Section title="Contact">

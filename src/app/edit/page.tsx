@@ -4,7 +4,7 @@ import { EditClientOnly } from "@/components/editor/EditClientOnly";
 
 export const metadata: Metadata = {
   title: "Editor",
-  description: "Edit templates and create your own designs with IMAGINE.",
+  description: "Edit templates and create your own designs with WHATIF.",
   robots: { index: false },
 };
 

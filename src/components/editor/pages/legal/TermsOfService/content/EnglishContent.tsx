@@ -6,7 +6,7 @@ export function EnglishContent() {
     <>
       <Section title="Article 1 (Application)">
         <p>
-          These Terms of Service (&quot;Terms&quot;) govern the use of IMAGINE (&quot;Service&quot;) provided by Kaya Matsumoto (&quot;Operator&quot;).
+          These Terms of Service (&quot;Terms&quot;) govern the use of the WHATIF design editor (&quot;Service&quot;) provided by Kaya Matsumoto (&quot;Operator&quot;).
           By using the Service, users agree to be bound by these Terms.
         </p>
       </Section>

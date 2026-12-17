@@ -6,7 +6,7 @@ export function KoreanContent() {
     <>
       <Section title="제1조 (적용)">
         <p>
-          본 약관은 마츠모토 카야(이하 &quot;운영자&quot;)가 제공하는 IMAGINE(이하 &quot;본 서비스&quot;)의 이용 조건을 정합니다.
+          본 약관은 마츠모토 카야(이하 &quot;운영자&quot;)가 제공하는 WHATIF 디자인 편집 기능(이하 &quot;본 서비스&quot;)의 이용 조건을 정합니다.
           사용자는 본 서비스를 이용함으로써 본 약관에 동의한 것으로 간주됩니다.
         </p>
       </Section>

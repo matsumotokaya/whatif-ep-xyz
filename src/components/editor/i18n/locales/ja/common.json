@@ -58,6 +58,7 @@
     "brandSite": "ブランドサイト",
     "shop": "ショップ",
     "aboutUs": "サービスについて",
+    "templates": "テンプレート",
     "company": "運営会社",
     "legalInfo": "特定商取引法に基づく表記",
     "privacyPolicy": "プライバシーポリシー",
@@ -67,21 +68,21 @@
     "mcp": "MCPについて"
   },
   "hero": {
-    "headline1": "Your design is",
-    "headline2": "99% done.",
-    "headline3": "You just finish it.",
-    "description": "スマホの壁紙、SNSのヘッダー、自分専用のアイコンやサムネイル。簡単デザインツールIMAGINEで「作る」を、もっと自由に、もっと簡単に。",
+    "headline1": "好きな絵に、",
+    "headline2": "自分の名前を。",
+    "headline3": "まずはここで試せます。",
+    "description": "下の文字を動かしてみてください。テンプレートを選ぶと、文字や色も変更できます。",
     "downloadButton": "PNGでダウンロードする"
   },
   "templatePromo": {
-    "eyebrow": "無料コンテンツ",
+    "eyebrow": "無料・Premium",
     "title": "デザインテンプレート",
-    "description": "そのままダウンロードして、壁紙やアバター、サムネイルなどにお使いいただくことができますが、レイアウトを変更したり、文字を書き換えたりすることで、誰でも簡単にWHATIF風オリジナルデザインを制作していただくことができます。"
+    "description": "作りたいサイズを選んで、好きな絵柄を開きます。FREEのテンプレートは無料で編集できます。"
   },
   "clubPromo": {
     "eyebrow": "プレミアム会員向け特別コンテンツ",
     "title": "壁紙ダウンロード",
-    "description": "プレミアム会員になると、The CLUB限定特典の壁紙ダウンロードページへアクセス頂けます。InstagramでのWHATIFサブスクユーザー限定コンテンツThe CLUBの会員ページは、/IMAGINEのプレミアムユーザーもご利用いただけるようにアカウント統合されました。",
+    "description": "WHATIF Premium会員は同じアカウントでThe Clubの壁紙もダウンロードできます。",
     "tag": "プレミアム限定",
     "more": "もっと見る（The Clubへ）"
   },

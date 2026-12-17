@@ -84,7 +84,7 @@ export const WALLPAPER_COPY: Record<Language, WallpaperCopy> = {
     subPrice: "$3",
     subPriceUnit: "/ month",
     subDesc:
-      "With IMAGINE Premium, download every WHATIF wallpaper without limits. You also unlock the templates in the IMAGINE design tool.",
+      "WHATIF Premium includes unlimited wallpaper downloads, premium templates and design assets.",
     premiumCta: "Subscribe to Premium →",
     alreadyMember: "Already a Premium member?",
     login: "Log in",
@@ -143,7 +143,7 @@ export const WALLPAPER_COPY: Record<Language, WallpaperCopy> = {
     subPrice: "$3",
     subPriceUnit: "/ 月",
     subDesc:
-      "IMAGINE プレミアムなら、WHATIF の壁紙がすべてダウンロードし放題。デザインツール IMAGINE のテンプレートも解放されます。",
+      "WHATIF Premiumならすべての壁紙がダウンロードし放題。限定のテンプレートやデザイン素材も使えます。",
     premiumCta: "プレミアムに登録する →",
     alreadyMember: "すでにプレミアム会員ですか？",
     login: "ログイン",
@@ -202,7 +202,7 @@ export const WALLPAPER_COPY: Record<Language, WallpaperCopy> = {
     subPrice: "$3",
     subPriceUnit: "/ 月",
     subDesc:
-      "成为 IMAGINE Premium 会员，即可无限下载 WHATIF 的全部壁纸，并解锁设计工具 IMAGINE 的模板。",
+      "加入 WHATIF Premium，即可无限下载所有壁纸，使用高级模板和设计素材。",
     premiumCta: "订阅 Premium →",
     alreadyMember: "已经是 Premium 会员？",
     login: "登录",
@@ -261,7 +261,7 @@ export const WALLPAPER_COPY: Record<Language, WallpaperCopy> = {
     subPrice: "$3",
     subPriceUnit: "/ 月",
     subDesc:
-      "成為 IMAGINE Premium 會員，即可無限下載 WHATIF 的全部桌布，並解鎖設計工具 IMAGINE 的範本。",
+      "加入 WHATIF Premium，即可無限下載所有桌布，使用進階範本與設計素材。",
     premiumCta: "訂閱 Premium →",
     alreadyMember: "已經是 Premium 會員？",
     login: "登入",
@@ -320,7 +320,7 @@ export const WALLPAPER_COPY: Record<Language, WallpaperCopy> = {
     subPrice: "$3",
     subPriceUnit: "/ 월",
     subDesc:
-      "IMAGINE Premium이라면 WHATIF의 배경화면을 무제한으로 다운로드. 디자인 툴 IMAGINE의 템플릿도 함께 해제됩니다.",
+      "WHATIF Premium으로 모든 배경화면을 무제한 다운로드하고 프리미엄 템플릿과 디자인 소재를 이용하세요.",
     premiumCta: "Premium 가입하기 →",
     alreadyMember: "이미 Premium 회원이신가요?",
     login: "로그인",

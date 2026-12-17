@@ -6,7 +6,7 @@ import { isSizeKeyShape } from "@/components/editor/utils/sizeCategories";
 
 export const metadata: Metadata = {
   title: "My Designs",
-  description: "Your saved IMAGINE designs by size.",
+  description: "Your saved WHATIF designs by size.",
   robots: { index: false },
 };
 

@@ -5,7 +5,7 @@ import { getPublishedWallpaperPack, wallpaperCoverProxyUrl } from "@/lib/wallpap
 import { defaultOgImages } from "@/lib/seo/site";
 
 const description =
-  "WHATIF is an AI-driven art project publishing original anime-style illustrations as numbered episodes, with wallpapers and the IMAGINE design tool.";
+  "WHATIF is an AI-driven art project publishing original anime-style illustrations as numbered episodes, with wallpapers and the template editor.";
 
 export const metadata: Metadata = {
   title: "About WHATIF — An AI-Driven Art Project",

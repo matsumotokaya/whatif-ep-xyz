@@ -138,7 +138,7 @@ export const Header = ({ onBackToManager, onInternalNavigate, bannerName, banner
                 )
               ) : (
                 <button type="button" onClick={() => void handleInternalNavigation('/')} className="flex-shrink-0">
-                  <img src="/logo_imagine_white.svg" alt="IMAGINE" className="h-6 md:h-7" />
+                  <span className="text-base font-extrabold tracking-[0.2em] text-white md:text-lg">WHATIF</span>
                 </button>
               )}
             </div>
@@ -179,7 +179,7 @@ export const Header = ({ onBackToManager, onInternalNavigate, bannerName, banner
             </div>
             <div className="flex items-center justify-center">
               <button type="button" onClick={() => void handleInternalNavigation('/')} className="flex-shrink-0">
-                <img src="/logo_imagine_white.svg" alt="IMAGINE" className="h-6 md:h-7 flex-shrink-0" />
+                <span className="text-base font-extrabold tracking-[0.2em] text-white md:text-lg">WHATIF</span>
               </button>
             </div>
             <div className="flex items-center justify-end gap-2 md:gap-3 min-w-0">

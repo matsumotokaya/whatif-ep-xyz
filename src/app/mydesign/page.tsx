@@ -4,7 +4,7 @@ import { MyDesignsClientOnly } from "@/components/editor/MyDesignsClientOnly";
 
 export const metadata: Metadata = {
   title: "My Designs",
-  description: "Your saved IMAGINE designs.",
+  description: "Your saved WHATIF designs.",
   robots: { index: false },
 };
 

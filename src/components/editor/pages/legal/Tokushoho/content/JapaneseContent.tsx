@@ -13,7 +13,7 @@ export function JapaneseContent() {
   return (
     <>
       <Section title="サービス名">
-        <p>IMAGINE(イマジン) - デザイン制作アシスタントツール</p>
+        <p>WHATIF - デザイン制作アシスタントツール</p>
       </Section>
 
       <Section title="連絡先">

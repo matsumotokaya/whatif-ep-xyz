@@ -16,7 +16,7 @@ export const shopCopy = {
     how: "購入とダウンロード",
     steps: [
       "お好きな絵柄と対応サイズを確認します。",
-      "Stripeでカード決済します。決済画面には IMAGINE と表示されます。",
+      "Stripeでカード決済します。決済画面の上部に WHATIF と表示されます。",
       "完了画面からZIPを保存し、解凍してお使いください。ゲストの方にはメールでもリンクが届きます。",
     ],
     related: "ほかの壁紙",
@@ -43,7 +43,7 @@ export const shopCopy = {
     how: "How to buy and download",
     steps: [
       "Check the design and sizes.",
-      "Pay by card via Stripe. The checkout shows IMAGINE.",
+      "Pay by card via Stripe. Look for WHATIF at the top of the checkout page.",
       "Save and unzip the files after payment. Guests also receive a link by email.",
     ],
     related: "More wallpapers",
@@ -70,7 +70,7 @@ export const shopCopy = {
     how: "购买与下载",
     steps: [
       "确认图案与尺寸。",
-      "通过 Stripe 刷卡付款，结账页面显示 IMAGINE。",
+      "通过 Stripe 刷卡付款，结账页面顶部显示 WHATIF。",
       "付款后下载并解压 ZIP。访客也会收到含下载链接的邮件。",
     ],
     related: "其他壁纸",
@@ -97,7 +97,7 @@ export const shopCopy = {
     how: "購買與下載",
     steps: [
       "確認圖案與尺寸。",
-      "透過 Stripe 刷卡付款，結帳頁面顯示 IMAGINE。",
+      "透過 Stripe 刷卡付款，結帳頁面頂部顯示 WHATIF。",
       "付款後下載並解壓縮 ZIP。訪客也會收到含下載連結的電子郵件。",
     ],
     related: "其他桌布",
@@ -124,7 +124,7 @@ export const shopCopy = {
     how: "구매 및 다운로드",
     steps: [
       "디자인과 크기를 확인하세요.",
-      "Stripe에서 카드로 결제하세요. 결제 화면에는 IMAGINE이 표시됩니다.",
+      "Stripe에서 카드로 결제하세요. 결제 화면 상단에 WHATIF이 표시됩니다.",
       "결제 후 ZIP 파일을 받아 압축을 푸세요. 비회원에게는 이메일로도 링크가 전송됩니다.",
     ],
     related: "다른 배경화면",

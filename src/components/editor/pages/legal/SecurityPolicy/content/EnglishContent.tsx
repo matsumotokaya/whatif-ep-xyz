@@ -14,7 +14,7 @@ export function EnglishContent() {
     <>
       <Section title="1. Introduction">
         <p>
-          IMAGINE (hereinafter &quot;the Service&quot;) prioritizes the information security of our users and implements appropriate technical and organizational measures.
+          The WHATIF design editor (hereinafter &quot;the Service&quot;) prioritizes the information security of our users and implements appropriate technical and organizational measures.
         </p>
       </Section>
 

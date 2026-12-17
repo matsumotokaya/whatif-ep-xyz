@@ -87,6 +87,7 @@ export async function POST(request: NextRequest) {
   const session = await stripe.checkout.sessions.create(
     {
       mode: "subscription",
+      branding_settings: { display_name: "WHATIF" },
       payment_method_types: ["card"],
       line_items: [{ price: priceId, quantity: 1 }],
       success_url: stripeCheckoutSuccessUrl(successUrl),

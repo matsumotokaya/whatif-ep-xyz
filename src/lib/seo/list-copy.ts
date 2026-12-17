@@ -25,16 +25,16 @@ const SERIES_COPY: Record<string, ListCopy> = {
   recommend: {
     title: "Recommended Works — Anime-Style AI Art Gallery",
     description:
-      "A hand-picked selection of anime-style illustrations from WHATIF, an AI-driven art project. Open any work for its variants, wallpapers and the IMAGINE design tool.",
+      "A hand-picked selection of anime-style illustrations from WHATIF, an AI-driven art project. Open any work for its variants, wallpapers and the template editor.",
     headingEn: "About the WHATIF gallery",
     headingJa: "WHATIF ギャラリーについて",
     bodyEn: [
       "WHATIF is an AI-driven art project that publishes original anime-style illustrations as numbered episodes. This page is the front door: a hand-picked selection from across the series, where recent episodes sit next to older favourites.",
-      "Each work opens to its full set of variants. Many come with wallpaper packs sized for phones and desktops, and most can be opened in IMAGINE, our browser design tool, to add your own text and layout and export a wallpaper, header or icon. To see everything in order, switch to the Episode series; to wander, stay here.",
+      "Each work opens to its full set of variants. Many come with wallpaper packs sized for phones and desktops, and most can be edited in your browser to add your own text and layout and export a wallpaper, header or icon. To see everything in order, switch to the Episode series; to wander, stay here.",
     ],
     bodyJa: [
       "WHATIF は、オリジナルのアニメ調イラストを番号付きのエピソードとして発表している、AI を用いたアートプロジェクトです。このページはその入口で、最近のエピソードから過去の人気作まで、シリーズを横断して選んだ作品を並べています。",
-      "作品を開くと、すべてのバリエーションを見られます。多くの作品にはスマートフォン・PC 用の壁紙パックがあり、ブラウザデザインツール IMAGINE で開けば、文字やレイアウトを加えて自分だけの壁紙やヘッダー、アイコンとして書き出せます。順番にすべて見たいときは Episode シリーズへ、気ままに眺めたいときはこのページをどうぞ。",
+      "作品を開くと、すべてのバリエーションを見られます。多くの作品にはスマートフォン・PC 用の壁紙パックがあり、ブラウザの編集機能で開けば、文字やレイアウトを加えて自分だけの壁紙やヘッダー、アイコンとして書き出せます。順番にすべて見たいときは Episode シリーズへ、気ままに眺めたいときはこのページをどうぞ。",
     ],
   },
   episode: {
@@ -74,11 +74,11 @@ const SERIES_COPY: Record<string, ListCopy> = {
     headingEn: "About the music videos",
     headingJa: "ミュージックビデオについて",
     bodyEn: [
-      "WHATIF makes music too. Each music video takes an illustration from the Episode series as its stage and sets an original song to it, with lyrics by WHATIF and the artwork prepared in IMAGINE. The songs are generated with Suno, and the lyrics run in Japanese with English alongside.",
+      "WHATIF makes music too. Each music video takes an illustration from the Episode series as its stage and sets an original song to it, with lyrics by WHATIF and the artwork prepared in our editor. The songs are generated with Suno, and the lyrics run in Japanese with English alongside.",
       "Every card plays the full video in place. Follow the artwork link to see the illustration each video is built on, with its variants and wallpapers, or subscribe on YouTube for new releases and Shorts.",
     ],
     bodyJa: [
-      "WHATIF は音楽もつくっています。ミュージックビデオはどれも、Episode シリーズのイラストを舞台に、オリジナル曲を合わせたものです。作詞は WHATIF、アートワークは IMAGINE で仕上げ、曲は Suno で生成しています。歌詞は日本語で、英訳も添えています。",
+      "WHATIF は音楽もつくっています。ミュージックビデオはどれも、Episode シリーズのイラストを舞台に、オリジナル曲を合わせたものです。作詞は WHATIF、アートワークはサイト内のエディターで仕上げ、曲は Suno で生成しています。歌詞は日本語で、英訳も添えています。",
       "カードを押すと、その場でフルサイズの動画を再生できます。アートワークのリンクからは、それぞれの動画のもとになったイラストを、バリエーションや壁紙とあわせて見られます。新作やショート動画は YouTube チャンネルでも公開しています。",
     ],
   },
@@ -104,14 +104,14 @@ export function seriesListCopy(seriesSlug: string, seriesName: string): ListCopy
   if (known) return known;
   return {
     title: `${seriesName} Gallery — WHATIF AI Art`,
-    description: `Browse the ${seriesName} series from WHATIF, an AI-driven art project of original anime-style illustrations, wallpapers and the IMAGINE design tool.`,
+    description: `Browse the ${seriesName} series from WHATIF, an AI-driven art project of original anime-style illustrations, wallpapers and the template editor.`,
     headingEn: `About the ${seriesName} series`,
     headingJa: `${seriesName} シリーズについて`,
     bodyEn: [
-      `${seriesName} is one of the series published by WHATIF, an AI-driven art project. Open any work to see its variants, wallpapers and the IMAGINE design tool.`,
+      `${seriesName} is one of the series published by WHATIF, an AI-driven art project. Open any work to see its variants, wallpapers and the template editor.`,
     ],
     bodyJa: [
-      `${seriesName} は、AI を用いたアートプロジェクト WHATIF が公開しているシリーズのひとつです。作品を開くと、バリエーションや壁紙、デザインツール IMAGINE を利用できます。`,
+      `${seriesName} は、AI を用いたアートプロジェクト WHATIF が公開しているシリーズのひとつです。作品を開くと、バリエーションや壁紙、テンプレート編集機能を利用できます。`,
     ],
   };
 }

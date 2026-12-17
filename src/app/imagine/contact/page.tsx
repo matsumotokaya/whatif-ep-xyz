@@ -4,7 +4,7 @@ import ContactPageClient from "./ContactPageClient";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Get in touch with WHATIF about the gallery, wallpapers, the IMAGINE design tool or memberships.",
+    "Get in touch with WHATIF about the gallery, wallpapers, the template editor or memberships.",
   alternates: { canonical: "/imagine/contact" },
 };
 
