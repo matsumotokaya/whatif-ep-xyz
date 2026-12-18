@@ -1,71 +1,23 @@
-# WHATIF Docs Map
+# WHATIF ドキュメント
 
-最終更新: 2026-09-04
+2026年12月18日更新。販売方針は [PRODUCT_ROADMAP](PRODUCT_ROADMAP.md) を起点にする。最初の目標は自社サイトの1ドル壁紙の実売と受け取り。実装と公開後の検証を区別する。
 
-このディレクトリは **Current / Archive** の2層だけで運用する。
-移行プロジェクトは完了済みなので、再開時に cutover 文書を読む前提はもう置かない。
+## 販売とプロダクト
 
-## Current
+- [販売状況の早見表](wallpaper-sales.html) — ローカルで開くHTML。現行画面と次の検証項目。
+- [壁紙ショップ](wallpaper-shop.md) — S01〜S05、購入イベント、STORESとの比較。
+- [ブランド、編集、計測](whatif-brand.md) — W01〜W06、言語、流入の除外、追加素材の候補。
+- [画面・決済の確認表](UX_BILLING_FIX_LIST.md) — 未確認項目と受け入れ条件。
+- [テンプレート紹介動画](IMAGINE_ABOUT_VIDEO.md) — Aboutとメニューの掲載先、旧名称の差し替え。
 
-毎回まず読むのはこの6つだけ:
+## 実装と運用
 
-0. 🔴 [BILLING_REBUILD_PLAN.md](./BILLING_REBUILD_PLAN.md)
-   - **進行中の最優先プロジェクト**。決済・会員権限の再構築計画とフェーズ進捗。
-     他案件と並行して進めるが外せない。セッション開始時に進捗サマリを必ず確認する
-1. [PRODUCT_ROADMAP.md](./PRODUCT_ROADMAP.md)
-   - プロダクト方針、価値、価格の正本
-2. [ARCHITECTURE_OVERVIEW.md](./ARCHITECTURE_OVERVIEW.md)
-   - 現行アーキテクチャの横断地図。構成を忘れたときだけ読む。
-     Premium判定の三層（機能アクセス / 課金表示 / Stripe整合）と踏みやすい罠もここが正本
-3. [WALLPAPER_PIPELINE_PLAN.md](./WALLPAPER_PIPELINE_PLAN.md)
-   - 壁紙運用・量産・収益動線まわりの残タスク
-4. [UX_BILLING_FIX_LIST.md](./UX_BILLING_FIX_LIST.md)
-   - 本番確認で見つかったUX・決済の修正一覧と受け入れ条件
-5. [REF_LIBRARY.md](./REF_LIBRARY.md)
-   - **Ref Library**（IMAGINE の画像を外部のMCP/CLI/Remotion/動画生成AIからURLで参照する仕組み）の正本。
-     HTTP API・`/ref/{id}`・`/api/mcp`・スコープ設計（designs は一覧のみオーナー範囲）
+- [開発手順](../README.md)・[アーキテクチャと権限](ARCHITECTURE_OVERVIEW.md)・[外部サービスの接続先と公開手順](AGENT_TOOLING.md)
+- 決済変更前に [再構築計画の進捗](BILLING_REBUILD_PLAN.md#6-進捗サマリ) と [運用手順](BILLING_RUNBOOK.md) を確認する。販売UIの進捗とは別に管理する。
+- [壁紙素材の準備と登録](WALLPAPER_CLI.md)・[制作管理の引き継ぎ](FACTORY_ORDER_HANDOFF.md)・[プレビュー設計](adr/0001-revisioned-banner-previews.md)
+- [おすすめ](RECOMMEND.md)・[非表示作品](HIDDEN_WORKS.md)・[Experiment](EXPERIMENT.md)・[Motion](MOTION.md)・[MV](MV.md)
+- [Ref Library](REF_LIBRARY.md)・[デザインCLI](DESIGN_CLI.md)・[MCP利用側の記録](MCP_CONSUMER_FEEDBACK.md)・[LAB](LAB.md)
 
-補足:
+## 整理のルール
 
-- ルートの [README.md](../README.md) は本番構成と運用メモ
-- 実行物は `scripts/` と `supabase/` を正本とし、docs は説明だけに留める
-- バナープレビューのrevision化と後続のdurable job / server renderer計画は
-  [ADR 0001](./adr/0001-revisioned-banner-previews.md) を正本とする
-
-## Archive
-
-以下は **完了したプロジェクトの履歴**。通常の再開では読まない。
-
-- [archive/CUTOVER_MILESTONES.md](./archive/CUTOVER_MILESTONES.md)
-  - Gallery + IMAGINE 統合 cutover の完了記録
-- [archive/NEXT_SESSION_HANDOFF.md](./archive/NEXT_SESSION_HANDOFF.md)
-  - 統合プロジェクト終盤の再開メモ
-- [archive/CONSOLIDATION_PLAN.md](./archive/CONSOLIDATION_PLAN.md)
-  - 統合設計と M1〜M4 の実施履歴
-- [archive/EDITOR_INTEGRATION_POC.md](./archive/EDITOR_INTEGRATION_POC.md)
-  - `/edit` client island PoC の記録
-- [archive/M3_ASSET_KEY_PLAN.md](./archive/M3_ASSET_KEY_PLAN.md)
-  - asset key 化の詳細計画と実装履歴
-
-## Lifecycle Rules
-
-新規 docs は原則作らない。まず既存の Current を更新する。
-
-新規ファイルを作ってよいのは次だけ:
-
-- 一回限りの実行物: SQL, runbook, migration checklist
-- 現在の正本に入れると読みにくくなる独立テーマ
-
-完了した計画書や PoC は、そのセッション内で `archive/` に移す。
-
-アーカイブ時のルール:
-
-- 冒頭に `ARCHIVED` を付ける
-- 現在どの文書を見るべきかを1行で明記する
-- Current 側の参照を張り替える
-
-削除してよい条件:
-
-1. 内容の結論が Current に要約済み
-2. コード・docs から参照されていない
-3. rollback / 監査 / 設計判断の根拠として不要
+現在の仕様は既存文書を更新する。SQL・スクリプトは実行ファイルを正本とする。独立した手順や設計判断を除き、同じ内容の進捗表を増やさない。完了済みの設計と移行資料は [archive](archive/README.md) に移し、冒頭に ARCHIVED と現行資料へのリンクを置く。参照のない重複説明は、結論を現行資料に反映し、復旧・監査に必要な情報を残して削除する。

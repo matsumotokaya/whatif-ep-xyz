@@ -6,7 +6,8 @@
 
 ## Source of truth
 
-- Stripe is the source of truth for Premium subscription state.
+- Stripe is authoritative for Stripe subscriptions. Preserve manual legacy Instagram entitlements and admin feature access.
+- WHATIF Premium is $3/month. Wallpaper packs are $1 per design. Guest checkout uses a scoped download token. Never include tokens or checkout URLs in analytics or logs. See [verification checklist](UX_BILLING_FIX_LIST.md).
 - `public.profiles` is a projection used by the app for access checks.
 - `public.wallpaper_purchases` is the one-time-payment ledger and entitlement
   source. One Stripe Checkout Session must retain one row.

@@ -10,3 +10,8 @@
 - [アセット参照の再設計](ASSET_REFERENCE_REDESIGN.md)
 - [壁紙制作の初期設計](WALLPAPER_FACTORY_PLAN.md)
 - [過去の販促案](MARKETING.md)
+
+2026年12月18日に旧計画を移動。未実装の記載や件数は当時のもの。
+
+- [エディター再設計](EDITOR_REDESIGN.md)
+- [壁紙の制作工程設計](WALLPAPER_PIPELINE_PLAN.md)

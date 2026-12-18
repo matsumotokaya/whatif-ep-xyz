@@ -1,10 +1,12 @@
+> ARCHIVED — 当時の検討資料。現行の作業は [運用資料](../whatif-brand.md) と [販売方針](../PRODUCT_ROADMAP.md) を参照。
+
 # EDITOR_REDESIGN.md — エディタ再設計（安定化 + モバイル「ストーリーズモード」）
 
 作成: 2026-07-04 / 最終更新: 2026-07-05
 Status: **E0・E1a・E1b 完了（実装中）。次の起点は §6。**
 対象: `src/components/editor/`（統合済みエディタ、119ファイル）
 ブランチ: `editor/e0-stability`（origin へ push 済み。未マージ = 本番未反映）
-関連: [CONSOLIDATION_PLAN.md](CONSOLIDATION_PLAN.md)（M5/M6は本計画とは独立）/ [PRODUCT_ROADMAP.md](PRODUCT_ROADMAP.md)
+関連: [CONSOLIDATION_PLAN.md](CONSOLIDATION_PLAN.md)（M5/M6は本計画とは独立）/ [PRODUCT_ROADMAP.md](../PRODUCT_ROADMAP.md)
 
 ---
 

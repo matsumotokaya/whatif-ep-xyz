@@ -6,32 +6,19 @@ WHATIF EP - Digital Art Gallery
 
 ---
 
-## Current Status
+## 現在の方針
 
-このリポジトリは、WHATIF の**現行本番アプリ**です。Gallery と IMAGINE の統合は完了しており、`whatif-ep.xyz` の単一アプリ・単一ドメイン運用が正本です。`app.whatif-ep.xyz` は履歴互換の 301 のみを返します。
+WHATIF はギャラリー、壁紙ショップ、テンプレート編集を一つのサイトで提供する。最初の目標は実際のお客様による1ドルの壁紙購入と受け取り。集客拡大の前に、閲覧から購入・編集・保存までの離脱を減らす。
 
-> 🔴 **進行中の最優先プロジェクト: 決済・会員権限アーキテクチャ再構築**
-> → [docs/BILLING_REBUILD_PLAN.md](docs/BILLING_REBUILD_PLAN.md)
-> 他案件と並行して進めるが外せない。決済まわりに触れる前に必ず進捗サマリを確認すること。
+- [販売方針と優先順位](docs/PRODUCT_ROADMAP.md)・[進捗の早見表](docs/wallpaper-sales.html)・[資料一覧](docs/README.md)
+- [ショップと購入計測](docs/wallpaper-shop.md)・[編集とログイン計測](docs/whatif-brand.md)
+- 決済・会員権限に触れる前に [再構築計画の進捗](docs/BILLING_REBUILD_PLAN.md#6-進捗サマリ) と [権限モデル](docs/ARCHITECTURE_OVERVIEW.md) を確認する。
 
-正本ドキュメント（この順で読む）:
+## UIとデータ
 
-0. [docs/BILLING_REBUILD_PLAN.md](docs/BILLING_REBUILD_PLAN.md) — 決済再構築の計画とフェーズ進捗（進行中）
-1. [docs/README.md](docs/README.md) — docs の入口。Current / Archive の区分
-2. [docs/PRODUCT_ROADMAP.md](docs/PRODUCT_ROADMAP.md) — プロダクト全体の正本（4層ラダー / 価格 / The Club 格下げ）
-3. [docs/ARCHITECTURE_OVERVIEW.md](docs/ARCHITECTURE_OVERVIEW.md) — 現行アーキテクチャの横断地図
-4. [docs/WALLPAPER_PIPELINE_PLAN.md](docs/WALLPAPER_PIPELINE_PLAN.md) — 壁紙運用・量産・収益動線の残タスク
-5. [docs/UX_BILLING_FIX_LIST.md](docs/UX_BILLING_FIX_LIST.md) — 本番確認で見つかったUX・決済の修正一覧
-6. [docs/REF_LIBRARY.md](docs/REF_LIBRARY.md) — Ref Library（IMAGINE の画像を外部ツールからURLで参照する仕組み・HTTP API / MCP）
+作品鑑賞を中心にしたギャラリーと、金額・内容・受け取り方が明確なショップを共通のWHATIFメニューから開ける。作品詳細の購入ボタンからは選択した絵柄の商品へ、文字入れボタンからは同じタブで編集画面へ進む。スマホはStories、PCはStudioを使う。
 
-データモデルは `episode` から `work` / `work_variant` 中心へ移行済み（canonical works は IMAGINE Content Factory から同期）。
-
-## UI Shell Policy
-
-- Gallery と IMAGINE は同一コードベース内で運用するが、ヘッダー・フッター・配色・導線を含むサイトクロームは別々の UI シェルとして扱う
-- Gallery 側シェルは `src/components/Header.tsx` と `src/components/Footer.tsx`、IMAGINE 側シェルは `src/components/editor/components/Header.tsx` と `src/components/editor/components/Footer.tsx` を正本とする
-- IMAGINE は通常ページ用ヘッダーとデザイン編集画面用ヘッダーの 2 モードを持つ。通常ページはサイトナビゲーション優先、編集画面は編集操作優先とする
-- 共通化するのはルーティング、認証、データ取得などのアプリ基盤であり、見た目と操作導線は無理に統一しない
+旧IMAGINEは本アプリに統合済み。既存の /imagine と内部識別子は維持する。公開名称は「テンプレート」「編集」。旧 app.whatif-ep.xyz は互換用の301のみ。作品の正本はContent Factoryと同期する works / work_variants。
 
 ## Tech Stack
 
@@ -65,26 +52,28 @@ Resend は **アプリコードから直接呼ぶ経路** と **Supabase Auth �
 ```
 src/
 ├── app/
-│   ├── page.tsx                      # Domain root → redirects to /works/episode
-│   ├── about/page.tsx                # Hero / About Us (the former top page)
-│   ├── edit/                         # IMAGINE editor routes (single-origin)
+│   ├── page.tsx                      # Domain root → /works/recommend
+│   ├── about/page.tsx                # About, shop and template guide
+│   ├── shop/                         # $1 wallpaper catalog
+│   ├── account/                      # Account, membership and analytics exclusion
+│   ├── edit/                         # WHATIF editor routes (single-origin)
 │   ├── mydesign/                     # User banner/design library
 │   ├── mypage/                       # Account page
 │   ├── plans/                        # Pricing / upgrade page (legacy /upgrade)
 │   ├── success/                      # Stripe success return page
 │   ├── works/
-│   │   ├── page.tsx                  # → redirects to /works/episode
+│   │   ├── page.tsx                  # → primary series
 │   │   └── [series]/
 │   │       ├── page.tsx              # Series gallery (server) + WorksPageClient
 │   │       ├── WorksPageClient.tsx
 │   │       └── [code]/
-│   │           ├── page.tsx          # Work detail (artwork is a clickable IMAGINE shortcut)
+│   │           ├── page.tsx          # Work detail, wallpaper offer and editor link
 │   │           └── wallpaper/        # Wallpaper sales page + zip download UI
 │   ├── episodes/                     # Admin only: new/ and [number]/edit/
 │   ├── auth/                         # login / legacy-login / callback
 │   ├── admin/                        # content-factory / cover-lab / storage-cleanup
 │   ├── the-club/                     # The Club area (intro / library / [slug])
-│   ├── api/                          # works & episode downloads, wallpaper zip/checkout, stripe webhook, Ref Library, MCP
+│   ├── api/                          # wallpaper zip/checkout, stripe webhook, Ref Library, MCP
 │   │   ├── ref/                      # Ref Library HTTP API: designs/ + assets/ + templates/ (read-only, CORS *; only the designs listing is owner-scoped)
 │   │   └── mcp/                      # MCP endpoint (Streamable HTTP, no auth): 8 tools over designs, assets & templates
 │   ├── ref/                          # Ref Library permalinks → 302 to R2: [id]/ (design full-res) + asset/[id]/
@@ -92,12 +81,11 @@ src/
 │   ├── sitemap.ts                    # Dynamic sitemap (all published works)
 │   └── robots.ts
 ├── components/
-│   ├── Header.tsx                    # Hamburger menu: EPISODES/IMAGINE/CLUB/STORE/ABOUT
+│   ├── Header.tsx                    # Gallery, shop, templates, Premium, About
 │   ├── LanguageSwitcher.tsx
 │   ├── WorkCard.tsx / WorkGallery.tsx
 │   ├── WorkDetailActions.tsx / WorkMobileInfo.tsx
-│   ├── EpisodeDetailImage.tsx        # Detail artwork: hover→edit overlay, tap→confirm modal
-│   ├── DownloadButton.tsx            # Shared single-image download (share/blob, multi-UA)
+│   ├── WorkDetailCarousel.tsx / WorkDetailActions.tsx
 │   ├── SaveButton.tsx / GallerySeriesSelect.tsx / SortToggle.tsx
 │   ├── HomeHeroWithBanner.tsx / ParallaxHero.tsx / ImagineBanner.tsx
 │   └── Footer.tsx / ConditionalFooter.tsx / GoogleAnalytics.tsx
@@ -165,7 +153,7 @@ R2_ENDPOINT=https://<account-id>.r2.cloudflarestorage.com
 - Customer Portalでの期間終了時解約予約（期間内はPremiumを維持）
 - 壁紙の単品購入とダウンロード
 
-今回の認証・会員更新における唯一の残タスクは、期間終了時の自動失効確認である。解約予約済みのSandboxテストアカウントで、`customer.subscription.deleted` のWebhookが2xxで完了し、Supabaseが `free / canceled`、画面とPremium権限が失効状態になることを後日確認する。残項目と受け入れ条件は [UX・決済 修正一覧](docs/UX_BILLING_FIX_LIST.md) を参照。
+この結果は当時の確認記録。期間終了時の自動失効、全額返金後の権限、現行のゲスト決済経路は [確認表](docs/UX_BILLING_FIX_LIST.md) で管理する。
 
 ## Development
 
@@ -251,7 +239,7 @@ npm run backfill:gallery-thumbs -- --apply
 
 ## Internationalization (i18n)
 
-姉妹サイト IMAGINE と同じ **5言語**に対応しています。
+サイトと編集画面は共通の **5言語**に対応しています。
 
 | code | 表示 | 短縮（スイッチャー） |
 |------|------|------------------|
@@ -277,7 +265,7 @@ npm run backfill:gallery-thumbs -- --apply
 
 ### 対応状況
 
-- **5言語化済み**: 言語スイッチャー / Header メニュー（ABOUT 含む）/ The Club（説明・Access）/ 壁紙販売ページ / 壁紙ダウンロードのフィードバック文言 / 作品詳細のアクションボタン・画像クリック編集導線 / シリーズ切替（`GallerySeriesSelect`）・並び順（`SortToggle`）/ 主要 CTA・アクションボタン。
+- **5言語化済み**: 言語スイッチャー / Header メニュー（ABOUT 含む）/ The Club（説明・Access）/ 壁紙販売ページ / 壁紙ダウンロードのフィードバック文言 / 作品詳細のアクションボタン・文字入れ導線 / シリーズ切替（`GallerySeriesSelect`）・並び順（`SortToggle`）/ 主要 CTA・アクションボタン。
 - **未対応（英/日のまま・今後の段階対応）**: auth ページ（login / legacy-login）、Admin のエピソード作成・編集、`the-club/library` 本文、作品詳細の nav 文言（Gallery / Prev / Next / Status 等）、各種メタデータ系ラベル。
 
 ### 壁紙ダウンロードzip内の多言語README（暫定仕様）
@@ -403,8 +391,9 @@ full-res のカバレッジ、`fields` によるレスポンス縮小、`count` 
 - [x] SEO 強化（`sitemap.ts` / `robots.ts` / `/episodes`→`/works/episode` の 301 リダイレクト / metadataBase・keywords・OpenGraph・Twitter Card / canonical / JSON-LD）
 - [x] 多言語フォント対応（CJKシステムフォントのフォールバック明示で韓国語・中国語の文字化けを解消）
 - [x] 壁紙ダウンロードのフィードバックUI（押下→準備中→進捗→完了/失敗、連打防止、5言語対応）
-- [x] 作品詳細のアートワーク自体を IMAGINE 編集導線化（PC: ホバーで編集オーバーレイ→新タブ / モバイル: タップで確認モーダル）
-- [x] トップ導線の変更（ドメインルート `/` を `/works/episode` へリダイレクトしギャラリーを主導線化。旧ヒーローは `/about` に退避し、ハンバーガーメニューの「ABOUT」からリンク。今後ヒーロー下に About Us の本文を追記予定）
+- [x] 作品詳細から同じタブで文字入れ、PNG書き出し、元の絵柄の壁紙ページへ移動
+- [x] トップはおすすめ作品へ転送。About はショップとテンプレートを紹介し、旧オープニングは廃止
+
 - [x] 画像URL生成の一元化（`images.ts` / `work-images.ts` / `wallpaper.ts` / `club/catalog.ts` を単一 provider 対応リゾルバ `src/lib/asset-url.ts` `resolveAssetUrl` に集約）
 - [x] 壁紙の単品購入（Stripe `mode:"payment"` + `STRIPE_WALLPAPER_PRICE_ID` + `public.wallpaper_purchases`。premium 会員/既購入者は checkout スキップ）
 
@@ -412,13 +401,12 @@ full-res のカバレッジ、`fields` によるレスポンス縮小、`count` 
 
 The Club は通常の WHATIF アカウントと同じ Supabase Auth を使いますが、旧サイト由来の少数の会員だけは別のログイン導線を持ちます。
 
-2026年4月以降、`/IMAGINE` のプレミアム会員も同じアカウント基盤で The Club を利用できるようにしています。  
-The Club と `/IMAGINE` は同一アカウントでログインでき、対象会員は The Club のダウンロード機能を利用できます。
+WHATIF Premium と The Club は同じアカウント基盤を利用し、対象会員は The Club のダウンロード機能を利用できます。
 
 - 通常会員
   - メールアドレス + パスワード
   - Google OAuth
-  - `/IMAGINE` プレミアム会員（同一アカウント連携）
+  - WHATIF Premium 会員（同一アカウント連携）
 - legacy 会員
   - **Instagram のサブスクリプション加入者**。特典として The Club の壁紙DLを提供している
   - 旧 The Club の `ID` + パスワード
@@ -450,7 +438,7 @@ The Club と `/IMAGINE` は同一アカウントでログインでき、対象�
   （`/api/account/delete` の解約ガードが legacy をブロックしないのはこのため）
 
 この運用は **Instagram 特典が整理されるまで、今後数か月〜数年は続く前提**である
-（[docs/PRODUCT_ROADMAP.md](docs/PRODUCT_ROADMAP.md) §4 参照）。
+（[docs/PRODUCT_ROADMAP.md](docs/PRODUCT_ROADMAP.md) 参照）。
 `entitlements` へ移行する際も `source='legacy'` として Stripe 同期から独立させること
 （[docs/BILLING_REBUILD_PLAN.md](docs/BILLING_REBUILD_PLAN.md) Phase B2）。
 
@@ -494,15 +482,7 @@ The Club の機能移行はここで完了です。以降はサイト全体の�
 - [ ] **Deferred security** — admin 直 Supabase 操作の RLS 確認
 - [ ] **R2カスタムドメイン** — 既存ギャラリー画像は現在もR2のデフォルトURL（`pub-xxx.r2.dev`）。カスタムドメインへの切り替え予定（IMAGINE production アセットは既に `assets.whatif-ep.xyz`）
 
-### Later-Session Backlog
 
-この下は **移行完了後の後追いタスク**。統合プロジェクトの blocker ではない。
-
-1. Stage D の asset cleanup を整理する
-2. editor 移植時に残した互換 shim / stale comment を減らす
-3. 旧Supabase決済Edge Functionsを新フローの本番確認後に停止する
-4. admin 直 Supabase 操作の RLS / 権限境界を確認する
-5. 必要なら既存ギャラリー画像の R2 カスタムドメイン化を進める
 
 ### 旧サイト（ロリポップ）
 - URL: `workflowdesign.chicappa.jp/whatif-ep/`
@@ -513,12 +493,12 @@ The Club の機能移行はここで完了です。以降はサイト全体の�
 - 現行アーキテクチャ: [docs/ARCHITECTURE_OVERVIEW.md](docs/ARCHITECTURE_OVERVIEW.md)
 - 決済の構成・Webhook・障害対応: [docs/BILLING_RUNBOOK.md](docs/BILLING_RUNBOOK.md)
 - プロダクト方針: [docs/PRODUCT_ROADMAP.md](docs/PRODUCT_ROADMAP.md)
-- 壁紙量産・収益動線・残タスク: [docs/WALLPAPER_PIPELINE_PLAN.md](docs/WALLPAPER_PIPELINE_PLAN.md)「現在地と残タスク」
+- 壁紙制作は [登録手順](docs/WALLPAPER_CLI.md) を参照
 - 統合移行の履歴: [docs/archive/CUTOVER_MILESTONES.md](docs/archive/CUTOVER_MILESTONES.md), [docs/archive/NEXT_SESSION_HANDOFF.md](docs/archive/NEXT_SESSION_HANDOFF.md), [docs/archive/CONSOLIDATION_PLAN.md](docs/archive/CONSOLIDATION_PLAN.md)
 - **WHATIF LAB（UI実験・モーション制作）**: [docs/LAB.md](docs/LAB.md) — 本番 `/lab` で閲覧できる実験ハブ。動画スクラブ型イントロ／ゲームUI風キャラクターアーカイブ／3D回廊型ギャラリー詳細（Detail Flow）などのスタンドアロンプロトタイプと、R2配信のプロモ動画置き場
 
 #### 壁紙の単品販売（実装済み）
-The Club サブスクに加え、壁紙パックの単品購入に対応済み。
+WHATIF Premium は月額3ドル。単品は登録不要で絵柄ごとに1ドル。
 - **決済**: Stripe Checkout の `mode: "payment"`（一回払い）。単一 Product＋`STRIPE_WALLPAPER_PRICE_ID` を使い、`metadata`（wallpaper_id / user_id / series_slug / display_code / variant_number）で識別。作品ごとに Stripe 商品を作る必要はない。
 - **実装**: 開始は `src/app/api/works/[series]/[code]/wallpaper/checkout/route.ts`。成功時は Stripe webhook が `public.wallpaper_purchases` に `status='paid'` を記録（`stripe_checkout_session_id` で冪等）。
-- **ダウンロード解放**: premium 会員（The Club）または当該壁紙の購入者（`hasPurchasedWallpaper`）を OR で判定。premium・既購入者は checkout をスキップして即ダウンロード。
+- **ダウンロード解放**: Premium権限、当該絵柄の購入履歴、または有効なゲスト購入トークンを確認する。premium・既購入者は checkout をスキップして即ダウンロード。

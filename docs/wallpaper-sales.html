@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WHATIF ｜ 壁紙の販売と検証</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#151e30;background:#f5f6fa;font:16px/1.8 system-ui,sans-serif}main{width:min(960px,92%);margin:4vh auto}header{background:#172239;color:white;padding:clamp(20px,5vw,52px);border-radius:18px}small{letter-spacing:.08em}h1{line-height:1.4;font-size:clamp(24px,5vw,44px)}a{color:#194bab;text-underline-offset:4px}nav{display:flex;gap:12px;flex-wrap:wrap}nav a{color:#111d32;background:#ffda70;padding:8px 16px;border-radius:8px;text-decoration:none;font-weight:700}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:14px}article,details{background:white;border:1px solid #dde2ec;border-radius:12px;padding:20px}h3{margin:0}details{margin:10px 0}summary{font-weight:700;cursor:pointer}footer{margin:2em 0}p{margin:.6em 0 1em}
+</style>
+<main>
+<header><small>WHATIF　／　2026.12.18　販売計画</small>
+<h1>最初の1件。壁紙を1ドルで。</h1>
+<p>好きな作品を見つけて、登録せずに購入し、端末で使えるところまで。集客を増やす前にこの流れを確認する。</p>
+<nav><a href="https://whatif-ep.xyz/works/episode/0474">作品から試す</a><a href="https://whatif-ep.xyz/shop">ショップを見る</a><a href="https://whatif-ep.xyz/plans">プランを確認</a></nav></header>
+<h2>実装したこと</h2>
+<section>
+<article><small>S01〜S05</small><h3>壁紙を買う</h3><p>ロゴなしの絵柄1点を買い切り。購入前に収録サイズと見本を確認し、決済後にZIPで受け取る。</p><a href="wallpaper-shop.md">商品と購入経路</a></article>
+<article><small>W01〜W03</small><h3>WHATIFに統一</h3><p>テンプレートと編集をサイト内の機能として案内。月額3ドルのPremiumは全壁紙と限定テンプレート・素材を含む。</p><a href="whatif-brand.md">名称と特典</a></article>
+<article><small>W04〜W06</small><h3>作品を編集する</h3><p>文字を入れ、動かしてPNGに。元の壁紙も案内する。追加した文字は購入する壁紙には入らない。</p><a href="https://whatif-ep.xyz/imagine">テンプレート一覧</a></article>
+</section>
+<h2>次の検証</h2>
+<details open><summary>1　決済と受け取り</summary><p>スマホから絵柄を選び、価格、決済画面の名称、キャンセル、再試行、メール、ZIPの中身を確認する。テスト注文は売上から除く。</p></details>
+<details><summary>2　離脱した場所</summary><p>商品閲覧 → 購入操作 → 決済開始 → 支払い成功 → ZIP取得。週ごとに端末と絵柄を分ける。支払いはStripeで確認。編集経由は文字入れ・PNG出力・商品への移動も追う。</p></details>
+<details><summary>3　集客と追加商品</summary><p>受け取りまで確認後、STORESで実績のある作品を候補に告知を検討。素材販売、クレジット制、無料回数や価格の変更は未決定。</p></details>
+<footer><a href="PRODUCT_ROADMAP.md">方針と優先順位</a>　<a href="UX_BILLING_FIX_LIST.md">確認表</a>　<a href="README.md">資料一覧</a></footer>
+</main></html>

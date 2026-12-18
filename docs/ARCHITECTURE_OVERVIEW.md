@@ -1,13 +1,13 @@
 # WHATIF Architecture Overview
 
-最終更新: 2026-12-13
+最終更新: 2026-12-18
 想定読者: 新規参画エンジニア / 現行構成を思い出したい人
 
 ## TL;DR
 
 - WHATIF の本番正本は **`https://whatif-ep.xyz` の単一 Next.js アプリ**
 - 旧 `app.whatif-ep.xyz` は **履歴互換の 301** のみを返す
-- Gallery / IMAGINE / account / admin / The Club はこのリポジトリに統合済み
+- Gallery / Shop / テンプレート編集（旧IMAGINE） / account / admin / The Club はこのリポジトリに統合済み
 - 統合プロジェクト自体は完了しており、履歴は `docs/archive/` を参照する
 
 ## Repository Map
@@ -28,12 +28,13 @@
 
 現在のアプリには次が同居している。
 
-- Gallery: `/works`, `/about`
-- Editor: `/edit`, `/mydesign`, `/mypage`, `/plans`, `/success`
+- Gallery: `/works/recommend`, `/works/[series]/[code]`, `/about`
+- 壁紙ショップは `/shop`、商品は `/works/[series]/[code]/wallpaper`。編集への受け渡しは [gallery-entry.ts](../src/lib/gallery-entry.ts) で作品・絵柄を検証する。fromWork は戻り先と表示用で購入権限には使わない。
+- Editor: `/imagine`, `/edit`, `/mydesign`, `/mypage`, `/plans`, `/success`
 - Admin: `/admin/content-factory`, `/admin/cover-lab`, `/admin/storage-cleanup`
 - Account / Auth: `/account`, `/auth/*`
 - The Club: `/the-club`, `/auth/legacy-login`
-- API routes: Stripe webhook, wallpaper checkout/download, work download, account actions,
+- API routes: Stripe webhook, wallpaper checkout/download, retired original download (410), account actions,
   Ref Library (`/api/ref/designs`, `/api/ref/assets`, `/ref/{id}`, `/ref/asset/{id}`, `/api/mcp`)
 - Ref Library docs page: `/imagine/about-mcp`（5言語。旧URLからは308でここへ）
 

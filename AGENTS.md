@@ -11,6 +11,10 @@
 This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` before writing any code. Heed deprecation notices.
 <!-- END:nextjs-agent-rules -->
 
+## 販売と公開名称
+
+[販売方針](docs/PRODUCT_ROADMAP.md) と [資料一覧](docs/README.md) を参照。公開名称は WHATIF。旧IMAGINEはテンプレートと編集の内部名として残る。作品詳細では1ドルの登録不要の壁紙購入と、無料テンプレートのPNG出力を区別する。
+
 ## Dev Server
 
 - Start: `npm run dev`

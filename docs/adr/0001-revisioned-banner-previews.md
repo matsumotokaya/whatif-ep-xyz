@@ -61,7 +61,7 @@ environments so every save receives the revision guarantee.
 
 The phase numbers below belong to the **banner preview reliability project**.
 They are unrelated to the product phases in `PRODUCT_ROADMAP.md` and the
-wallpaper pipeline phases in `WALLPAPER_PIPELINE_PLAN.md`.
+wallpaper pipeline phases in `archive/WALLPAPER_PIPELINE_PLAN.md`.
 
 ### Phase 0 — Observability and failure visibility: complete
 

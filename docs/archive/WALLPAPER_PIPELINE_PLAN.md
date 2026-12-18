@@ -1,3 +1,5 @@
+> ARCHIVED — 当時の検討資料。現行の作業は [運用資料](../WALLPAPER_CLI.md) と [販売方針](../PRODUCT_ROADMAP.md) を参照。
+
 # Wallpaper Pipeline Plan
 
 最終更新: 2026-06-17
