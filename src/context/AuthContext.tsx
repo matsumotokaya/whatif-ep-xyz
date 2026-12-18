@@ -1,5 +1,6 @@
 'use client';
 
+import { suppressOneTap } from "@/lib/google-one-tap";
 import { loginAttempt, finishLogin } from "@/lib/interaction-events";
 import { createContext, useContext, useEffect, useRef, useState } from 'react';
 import type { User, Session } from '@supabase/supabase-js';
@@ -229,6 +230,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   };
 
   const signOut = async () => {
+    suppressOneTap();
     await supabase.auth.signOut({ scope: 'local' });
     setProfile(null);
   };

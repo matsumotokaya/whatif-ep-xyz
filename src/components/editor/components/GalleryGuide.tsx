@@ -1,3 +1,4 @@
+import { loginBenefits } from "@/components/loginBenefits";
 import { useState } from "react";
 import { useLanguage } from "@/context/LanguageContext";
 
@@ -6,7 +7,6 @@ export const guideCopy = {
     name: "名前や短い言葉",
     add: "文字を追加",
     hint: "文字をドラッグで移動。PNGで画像を保存できます。",
-    guest: "下書きはこのブラウザに1件だけ保存されます。",
     pack: "元の絵柄の壁紙を見る（文字入れなし） · $1",
     back: "作品に戻る",
     close: "閉じる",
@@ -15,7 +15,6 @@ export const guideCopy = {
     name: "Name or short message",
     add: "Add text",
     hint: "Drag the text to move it. Use PNG to save an image.",
-    guest: "One draft is stored in this browser.",
     pack: "Original wallpaper without your text · $1",
     back: "Back to artwork",
     close: "Close",
@@ -24,7 +23,6 @@ export const guideCopy = {
     name: "名字或短句",
     add: "添加文字",
     hint: "拖动文字调整位置，点击 PNG 保存图片。",
-    guest: "此浏览器仅保存一份草稿。",
     pack: "查看原版壁纸（不含添加的文字） · $1",
     back: "返回作品",
     close: "关闭",
@@ -33,7 +31,6 @@ export const guideCopy = {
     name: "名字或短句",
     add: "加入文字",
     hint: "拖曳文字調整位置，點選 PNG 儲存圖片。",
-    guest: "此瀏覽器僅儲存一份草稿。",
     pack: "查看原版桌布（不含加入的文字） · $1",
     back: "返回作品",
     close: "關閉",
@@ -42,7 +39,6 @@ export const guideCopy = {
     name: "이름이나 짧은 문구",
     add: "텍스트 추가",
     hint: "글자를 드래그하고 PNG로 이미지를 저장하세요.",
-    guest: "이 브라우저에 초안 한 개만 저장됩니다.",
     pack: "원본 배경화면 보기 (추가한 글자 제외) · $1",
     back: "작품으로",
     close: "닫기",
@@ -107,7 +103,7 @@ export function GalleryGuide({
               </button>
             </form>
           )}
-          {guest && !onPack && <p className="mt-1 text-xs text-zinc-300">{t.guest}</p>}
+          {guest && !onPack && <p className="mt-1 text-xs text-zinc-300">{loginBenefits[lang].draft}</p>}
         </div>
         <button
           type="button"

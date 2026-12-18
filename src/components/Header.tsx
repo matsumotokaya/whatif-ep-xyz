@@ -15,6 +15,8 @@ import {
   sharedSocialLinks,
 } from "@/components/header/shared";
 import { SocialIcon } from "@/components/SocialIcons";
+import { GoogleOneTap } from "./GoogleOneTap";
+import { loginBenefits } from "./loginBenefits";
 import { ImagineGuideBanner } from "@/components/ImagineGuideBanner";
 
 function UserMenu() {
@@ -196,6 +198,9 @@ export function Header() {
   return (
     <header className={`fixed top-0 z-50 w-full transition-colors ${isHome ? "" : "border-b border-border bg-background"}`}>
       <div className="grid h-14 grid-cols-[1fr_auto_1fr] items-center px-4">
+        {!loading && !user && !menuOpen && (
+          <GoogleOneTap key={pathname} path={pathname} loginHref={loginHref} />
+        )}
         {/* Left: user menu or login */}
         <div className="flex items-center">
           {!loading &&
@@ -207,6 +212,9 @@ export function Header() {
                 className="btn-press rounded-lg border border-border px-3 py-1.5 text-sm font-medium text-foreground transition-colors hover:bg-surface-hover"
               >
                 {sharedChromeCopy[lang].login}
+                {pathname.startsWith("/works/") && !pathname.endsWith("/wallpaper") && (
+                  <span className="hidden lg:inline text-muted"> · {loginBenefits[lang].short}</span>
+                )}
               </Link>
             ))}
         </div>
@@ -291,6 +299,14 @@ export function Header() {
                 </div>
               </div>
 
+              {!user && !loading && (
+                <div className="mt-6 flex flex-wrap items-center gap-3 rounded-xl border border-border px-4 py-3">
+                  <p className="min-w-48 flex-1 text-sm leading-relaxed">{loginBenefits[lang].member}</p>
+                  <Link href={loginHref} onClick={closeMenu} className="rounded-lg bg-foreground px-4 py-2 text-sm font-semibold text-background">
+                    {sharedChromeCopy[lang].login}
+                  </Link>
+                </div>
+              )}
               {/* Nav items with staggered slide-in */}
               <nav className="mt-12 flex flex-col">
                 {sharedNavItems.filter((item) => !item.legacy).map((item, i) => {

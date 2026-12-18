@@ -75,6 +75,6 @@
   "unlike": "좋아요 취소",
   "guestNoticeTitle": "게스트 모드 안내",
   "guestListNotice": "로그인하면 여러 개의 디자인을 저장할 수 있습니다.",
-  "guestNoticeMessage": "편집한 일러스트는 다운로드하여 사용하실 수 있습니다. 편집 데이터를 저장하려면 로그인해 주세요.",
+  "guestNoticeMessage": "로그인 없이 무료 템플릿을 편집하고 PNG로 저장할 수 있어요. 게스트는 이 브라우저에 초안 한 개만, 로그인하면 여러 디자인을 저장할 수 있어요.",
   "guestNoticeConfirm": "편집 시작"
 }

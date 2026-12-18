@@ -1,5 +1,6 @@
 'use client';
 
+import { loginBenefits } from "@/components/loginBenefits";
 import { useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
@@ -210,10 +211,12 @@ export default function LoginPageClient() {
         ) : (
           <>
             {/* Heading */}
-            <div className="mb-10 text-center">
+            <div className="mb-6 text-center">
               <h1 className="text-2xl font-bold tracking-[0.1em] text-foreground">
                 {mode === 'login' ? t.submitLogin : t.submitSignup}
               </h1>
+              <p className="mt-4 text-sm leading-relaxed text-foreground">{loginBenefits[lang].member}</p>
+              <p className="mt-2 text-xs leading-relaxed text-muted">{loginBenefits[lang].guest}</p>
             </div>
 
             {/* Google */}

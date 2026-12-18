@@ -40,7 +40,7 @@ export function sendEvent(name: string, fields: Record<string, unknown> = {}) {
   }
 }
 const pendingKey = "whatif.pendingLogin";
-export function loginAttempt(method: "google" | "email" | "legacy") {
+export function loginAttempt(method: "google" | "google_one_tap" | "email" | "legacy") {
   sendEvent("login_start", { method });
   try {
     sessionStorage.setItem(pendingKey, JSON.stringify({ method, at: Date.now() }));
@@ -52,7 +52,7 @@ export function finishLogin(success: boolean) {
     if (!value) return;
     sessionStorage.removeItem(pendingKey);
     const { method, at } = JSON.parse(value);
-    if (["google", "email", "legacy"].includes(method) && Date.now() - at < 1800000)
+    if (["google", "google_one_tap", "email", "legacy"].includes(method) && Date.now() - at < 1800000)
       sendEvent(success ? "login" : "login_error", { method });
   } catch {}
 }

@@ -110,3 +110,9 @@ Stripe CLIの存在と、Codex／ClaudeのStripe MCPインストールは別物�
 2. Vercel: Vercelツールが存在し、TeamとProject IDが一致する。
 3. Stripe: Stripeツールが存在し、対象アカウントとtest/liveモードが一致する。
 4. 使えない接続がある場合の扱いは `~/AGENTS.md` / `~/playbooks/mcp-servers.md` に従う（CLIへ黙って切り替えない）。
+
+## Google One Tap（2026年12月18日）
+
+Google Auth Platform のプロジェクト banalist、BANALIST Web Client は従来のGoogleログインと共通。One Tap用の承認済みJavaScript生成元は https://whatif-ep.xyz のみを追加した。Supabaseの既存コールバックは維持する。公開クライアントIDは [google-one-tap.ts](../src/lib/google-one-tap.ts) を参照。クライアントシークレットをブラウザへ渡さない。
+
+[GoogleOneTap.tsx](../src/components/GoogleOneTap.tsx) からGoogleへ毎回異なるnonceのSHA-256、Supabaseへ元のnonceとIDトークンを送る。認証データはログや解析に残さない。問題時はHeaderのOne Tap呼び出しだけを外して従来のOAuth経路を残せる。ローカルでは表示しない。テストは tests/e2e/one-tap.spec.ts で外部認証を置き換える。
