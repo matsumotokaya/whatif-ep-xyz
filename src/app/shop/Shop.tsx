@@ -7,6 +7,7 @@ import { FiHeart, FiShoppingBag, FiSearch, FiPackage, FiLock } from "react-icons
 import { useLanguage } from "@/context/LanguageContext";
 import { shopCopy } from "@/components/shopCopy";
 import { shopEvent } from "@/components/shopEvents";
+import { apparel, ApparelCard, categories, matchesApparel } from "./Apparel";
 import { offers } from "@/components/wallpaperOffer";
 
 function useCopy() {
@@ -191,87 +192,179 @@ export default function Shop({
   const t = useCopy(),
     router = useRouter(),
     saved = useSaved() ?? [];
+  const { lang } = useLanguage();
+  const c = categories[lang];
   const { q = "", tag = "", order = "", saved: only, page } = filters;
+  const category =
+    only === "1" || tag || filters.category === "wallpapers"
+      ? "wallpapers"
+      : filters.category === "apparel"
+        ? "apparel"
+        : "";
+  const clothingOnly = category === "apparel";
   const terms = q.toLowerCase().replace(/^#/, "").split(/\s+/);
   const tags = Array.from(new Set(items.flatMap((item) => item.tags))).sort();
-  const results = items.filter((item) => {
-    const text = [item.title, item.code, ...item.tags].join(" ").toLowerCase();
-    return (
-      terms.every((term) => text.includes(term)) &&
-      (!tag || item.tags.includes(tag)) &&
-      (only !== "1" || saved.includes(item.series + "-" + item.code + "-" + item.variant))
-    );
-  });
-  if (order === "old") results.reverse();
+  const wallpapers = clothingOnly
+    ? []
+    : items.filter((item) => {
+        const text = [item.title, item.code, c.wallpaper, "wallpaper", ...item.tags]
+          .join(" ")
+          .toLowerCase();
+        return (
+          terms.every((term) => text.includes(term)) &&
+          (!tag || item.tags.includes(tag)) &&
+          (only !== "1" || saved.includes(item.series + "-" + item.code + "-" + item.variant))
+        );
+      });
+  const clothing =
+    category === "wallpapers" ? [] : apparel.filter((item) => matchesApparel(item, terms));
+  // On the featured shelf, lead with available products before the sold-out collection.
+  if (order === "old") wallpapers.reverse();
+  const featured = new Map<string, Product>();
+  if (!order && !category && !q) {
+    for (const item of wallpapers) {
+      if (!featured.has(item.code)) featured.set(item.code, item);
+      if (featured.size === 4) break;
+    }
+  }
+  const remaining = wallpapers.filter((item) => featured.get(item.code) !== item);
+  const results =
+    order === "old"
+      ? [...clothing, ...wallpapers]
+      : featured.size
+        ? [...featured.values(), ...clothing, ...remaining]
+        : [...wallpapers, ...clothing];
   const pages = Math.max(1, Math.ceil(results.length / 24)),
     current = Math.min(pages, Math.max(1, parseInt(page) || 1));
   function url(change: Record<string, string>) {
     const params = new URLSearchParams();
-    for (const [k, v] of Object.entries({ q, tag, order, saved: only, ...change }))
+    for (const [k, v] of Object.entries({
+      category: filters.category,
+      q,
+      tag,
+      order,
+      saved: only,
+      ...change,
+    }))
       if (v) params.set(k, v);
     return "/shop" + (params.size ? "?" + params : "");
   }
-  const choices = [{ label: t.all, value: "" }, ...tags.map((value) => ({ label: value, value }))];
+  const choices = [
+    { label: filters.category === "wallpapers" ? t.all : c.all, value: "" },
+    ...tags.map((value) => ({ label: value, value })),
+  ];
   const select = "min-w-0 rounded-lg border border-slate-300 bg-slate-50 px-2 py-2 text-sm";
   return (
     <div className="min-h-screen bg-white text-slate-950">
       <ShopBar query={q} />
-      <div className="border-b border-slate-200 bg-slate-50 shadow-sm">
-        <div className="mx-auto flex max-w-[1440px] flex-wrap items-center gap-x-5 gap-y-1 px-4 py-2 text-xs sm:text-sm md:px-7">
-          <b>US$1 · {t.once}</b>
-          <span>{t.guest}</span>
-          <span className="inline-flex items-center gap-1">
-            <FiLock />
-            {t.secure}
-          </span>
-          <a className="ml-auto text-sky-800 hover:underline" href="#how">
-            {t.how}
-          </a>
+      <nav aria-label={c.all} className="border-b border-slate-200">
+        <div className="mx-auto flex max-w-[1440px] items-stretch gap-3 overflow-x-auto px-3 text-xs font-semibold sm:gap-8 sm:text-sm md:px-7">
+          {(
+            [
+              ["", c.all],
+              ["wallpapers", c.wallpaper],
+              ["apparel", c.apparel],
+            ] as const
+          ).map(([key, label]) => (
+            <Link
+              key={key}
+              prefetch={false}
+              href={key ? "/shop?category=" + key : "/shop"}
+              aria-current={category === key && only !== "1" ? "page" : undefined}
+              className="flex items-center gap-1 whitespace-nowrap border-b-[3px] border-transparent py-3 text-slate-600 hover:text-black aria-[current]:border-amber-400 aria-[current]:text-slate-950"
+            >
+              {key === "apparel" && (
+                <Image
+                  alt=""
+                  width={30}
+                  height={30}
+                  className="size-7"
+                  loading="eager"
+                  src="/shop/apparel/ls-0222-0.webp"
+                />
+              )}
+              {label}
+              {key === "wallpapers" && <span className="font-normal text-slate-600">$1</span>}
+            </Link>
+          ))}
         </div>
-      </div>
+      </nav>
+      {clothingOnly ? (
+        <p className="mx-auto max-w-[1440px] px-3 pt-4 text-sm text-slate-600 md:px-7">
+          {c.archive}
+        </p>
+      ) : (
+        <div className="border-b border-slate-200 bg-slate-50 shadow-sm">
+          <div className="mx-auto flex max-w-[1440px] flex-wrap items-center gap-x-5 gap-y-1 px-4 py-2 text-xs sm:text-sm md:px-7">
+            <b>
+              {c.wallpaper} US$1 · {t.once}
+            </b>
+            <span>{t.guest}</span>
+            <span className="inline-flex items-center gap-1">
+              <FiLock />
+              {t.secure}
+            </span>
+            <a className="ml-auto text-sky-800 hover:underline" href="#how">
+              {t.how}
+            </a>
+          </div>
+        </div>
+      )}
       <div className="mx-auto max-w-[1440px] px-3 py-5 md:px-7 md:py-7">
         <div className="flex items-start gap-6">
-          <aside className="hidden max-h-[76vh] overflow-y-auto w-48 shrink-0 border-r border-slate-200 pr-4 lg:block">
-            <h2 className="mb-3 font-bold">{t.filter}</h2>
-            {choices.map(({ label, value }) => (
-              <Link
-                key={value}
-                href={url({ tag: value })}
-                prefetch={false}
-                aria-current={tag === value ? "true" : undefined}
-                className="block rounded-md px-3 py-2 text-sm hover:underline aria-[current]:bg-slate-100 aria-[current]:font-bold"
-              >
-                {label}
-              </Link>
-            ))}
-          </aside>
+          {!clothingOnly && (
+            <aside className="hidden max-h-[76vh] overflow-y-auto w-48 shrink-0 border-r border-slate-200 pr-4 lg:block">
+              <h2 className="mb-3 font-bold">{t.filter}</h2>
+              {choices.map(({ label, value }) => (
+                <Link
+                  key={value}
+                  href={url({ tag: value })}
+                  prefetch={false}
+                  aria-current={tag === value ? "true" : undefined}
+                  className="block rounded-md px-3 py-2 text-sm hover:underline aria-[current]:bg-slate-100 aria-[current]:font-bold"
+                >
+                  {label}
+                </Link>
+              ))}
+            </aside>
+          )}
           <div className="min-w-0 flex-1">
             <div className="mb-4 flex flex-wrap items-center gap-2">
               <h1 className="w-full text-lg font-bold sm:w-auto sm:text-2xl">
-                {only === "1" ? t.saved : tag || t.all} {q && "“" + q + "”"}{" "}
+                {only === "1"
+                  ? t.saved
+                  : clothingOnly
+                    ? c.apparel
+                    : tag || (category ? t.all : c.all)}{" "}
+                {q && "“" + q + "”"}{" "}
                 <span className="text-base font-normal text-slate-600">({results.length})</span>
               </h1>
-              <select
-                aria-label={t.filter}
-                className={select + " flex-1 lg:hidden"}
-                value={tag}
-                onChange={(e) => router.push(url({ tag: e.target.value }))}
-              >
-                {choices.map(({ label, value }) => (
-                  <option key={value} value={value}>
-                    {label}
-                  </option>
-                ))}
-              </select>
-              <select
-                className={select + " ml-auto"}
-                aria-label={t.sort}
-                value={order}
-                onChange={(e) => router.push(url({ order: e.target.value }))}
-              >
-                <option value="">{t.newest}</option>
-                <option value="old">{t.oldest}</option>
-              </select>
+              {!clothingOnly && (
+                <>
+                  <select
+                    aria-label={t.filter}
+                    className={select + " flex-1 lg:hidden"}
+                    value={tag}
+                    onChange={(e) => router.push(url({ tag: e.target.value }))}
+                  >
+                    {choices.map(({ label, value }) => (
+                      <option key={value} value={value}>
+                        {label}
+                      </option>
+                    ))}
+                  </select>
+                  <select
+                    className={select + " ml-auto"}
+                    aria-label={t.sort}
+                    value={order}
+                    onChange={(e) => router.push(url({ order: e.target.value }))}
+                  >
+                    <option value="">{c.featured}</option>
+                    <option value="new">{t.newest}</option>
+                    <option value="old">{t.oldest}</option>
+                  </select>
+                </>
+              )}
             </div>
             {only === "1" && <p className="mb-3 text-sm">{t.local}</p>}
             {!results.length && (
@@ -283,9 +376,15 @@ export default function Shop({
               </div>
             )}
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-4 xl:grid-cols-4">
-              {results.slice((current - 1) * 24, current * 24).map((item) => (
-                <ProductCard key={item.code + "-" + item.variant} item={item} />
-              ))}
+              {results
+                .slice((current - 1) * 24, current * 24)
+                .map((item) =>
+                  "storesId" in item ? (
+                    <ApparelCard key={item.id} item={item} />
+                  ) : (
+                    <ProductCard key={item.code + "-" + item.variant} item={item} />
+                  ),
+                )}
             </div>
             {pages > 1 && (
               <div className="mt-8 flex items-center justify-center gap-5">
@@ -304,9 +403,11 @@ export default function Shop({
             )}
           </div>
         </div>
-        <div id="how">
-          <HowTo />
-        </div>
+        {!clothingOnly && (
+          <div id="how">
+            <HowTo />
+          </div>
+        )}
       </div>
     </div>
   );

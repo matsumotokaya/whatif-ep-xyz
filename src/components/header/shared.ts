@@ -130,7 +130,7 @@ export const sharedNavCopy: Record<
 > = {
   en: {
     works: { label: "Gallery", description: "Explore illustrations and short videos." },
-    shop: { label: "Wallpaper Shop · $1 each", description: "Get a logo-free wallpaper pack for your phone and desktop." },
+    shop: { label: "Shop", description: "Shop $1 wallpaper packs and explore past apparel releases." },
     templates: { label: "Templates", description: "Add your name, change colors and save your design." },
     premium: { label: "WHATIF Premium", description: "Unlimited wallpapers and premium design assets for $3 a month." },
     about: { label: "About WHATIF", description: "Learn how to buy a wallpaper or create your own." },
@@ -142,7 +142,7 @@ export const sharedNavCopy: Record<
   },
   ja: {
     works: { label: "ギャラリー", description: "イラストやショート動画を見る。" },
-    shop: { label: "壁紙ショップ　各 $1", description: "スマホ・PC用のロゴなし壁紙を買う。" },
+    shop: { label: "ショップ", description: "1ドルの壁紙と、これまでに販売したTシャツやスウェット。" },
     templates: { label: "テンプレート", description: "名前を入れたり、色を変えたりして自分のデザインを作る。" },
     premium: { label: "WHATIF Premium", description: "月額$3で壁紙がダウンロードし放題。限定のテンプレートや素材も使えます。" },
     about: { label: "WHATIFについて", description: "壁紙の買い方とデザインの作り方。" },
@@ -154,7 +154,7 @@ export const sharedNavCopy: Record<
   },
   "zh-CN": {
     works: { label: "画廊", description: "浏览插画和短视频。" },
-    shop: { label: "壁纸商店 · 每款 $1", description: "购买手机和电脑用的无标志壁纸。" },
+    shop: { label: "商店", description: "选购 1 美元壁纸包，浏览往期服饰。" },
     templates: { label: "模板", description: "添加名字、更改颜色并保存设计。" },
     premium: { label: "WHATIF Premium", description: "每月 $3，无限下载壁纸并使用高级模板和素材。" },
     about: { label: "关于 WHATIF", description: "了解如何购买壁纸或自己制作。" },
@@ -166,7 +166,7 @@ export const sharedNavCopy: Record<
   },
   "zh-TW": {
     works: { label: "藝廊", description: "瀏覽插畫與短片。" },
-    shop: { label: "桌布商店 · 每款 $1", description: "購買手機與電腦用的無標誌桌布。" },
+    shop: { label: "商店", description: "選購 1 美元桌布包，瀏覽歷年服飾。" },
     templates: { label: "範本", description: "加上名字、更換顏色並儲存設計。" },
     premium: { label: "WHATIF Premium", description: "每月 $3，無限下載桌布並使用進階範本與素材。" },
     about: { label: "關於 WHATIF", description: "了解如何購買桌布或自行設計。" },
@@ -178,7 +178,7 @@ export const sharedNavCopy: Record<
   },
   ko: {
     works: { label: "갤러리", description: "일러스트와 짧은 영상을 감상하세요." },
-    shop: { label: "배경화면 스토어 · 각 $1", description: "로고 없는 스마트폰 및 PC 배경화면을 구매하세요." },
+    shop: { label: "스토어", description: "1달러 배경화면과 이전에 판매한 의류를 만나보세요." },
     templates: { label: "템플릿", description: "이름을 넣고 색상을 바꿔 나만의 디자인을 만드세요." },
     premium: { label: "WHATIF Premium", description: "월 $3로 배경화면을 무제한 다운로드하고 프리미엄 템플릿과 소재를 이용하세요." },
     about: { label: "WHATIF 소개", description: "배경화면 구매 및 디자인 방법을 알아보세요." },

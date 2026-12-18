@@ -548,7 +548,7 @@ function WorksPageInner({
             variant="pill"
           />
           <Link href="/shop" className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-border px-3 py-2 text-sm font-semibold hover:bg-surface">
-            <FiShoppingBag aria-hidden />{shopCopy[lang].shop} · $1
+            <FiShoppingBag aria-hidden />{shopCopy[lang].shop}
           </Link>
           <SortToggle sort={sort} onSortChange={setSort} />
           <button

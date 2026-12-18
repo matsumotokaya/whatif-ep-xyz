@@ -1,6 +1,6 @@
 export const shopCopy = {
   ja: {
-    shop: "壁紙ショップ",
+    shop: "ショップ",
     search: "作品番号・キーワードで検索",
     saved: "お気に入り",
     orders: "購入履歴",
@@ -27,7 +27,7 @@ export const shopCopy = {
     prev: "前へ",
   },
   en: {
-    shop: "Wallpaper Shop",
+    shop: "Shop",
     search: "Search by artwork number or keyword",
     saved: "Saved",
     orders: "Orders",
@@ -54,7 +54,7 @@ export const shopCopy = {
     prev: "Previous",
   },
   "zh-CN": {
-    shop: "壁纸商店",
+    shop: "商店",
     search: "搜索作品编号或关键词",
     saved: "收藏",
     orders: "购买记录",
@@ -81,7 +81,7 @@ export const shopCopy = {
     prev: "上一页",
   },
   "zh-TW": {
-    shop: "桌布商店",
+    shop: "商店",
     search: "搜尋作品編號或關鍵字",
     saved: "收藏",
     orders: "購買紀錄",
@@ -108,7 +108,7 @@ export const shopCopy = {
     prev: "上一頁",
   },
   ko: {
-    shop: "배경화면 스토어",
+    shop: "스토어",
     search: "작품 번호 또는 키워드 검색",
     saved: "찜",
     orders: "구매 내역",

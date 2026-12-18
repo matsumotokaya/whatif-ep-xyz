@@ -173,7 +173,7 @@ export default function WallpaperPageContent({
       <ShopBar />
       <div className="mx-auto w-full max-w-6xl px-4 pt-2 pb-28 sm:px-6 sm:pt-5">
         <div className="flex items-center justify-between text-sm text-sky-800">
-          <Link href="/shop" className="hover:underline">
+          <Link href="/shop?category=wallpapers" className="hover:underline">
             ‹ {t.all}
           </Link>
           <Link
@@ -294,7 +294,7 @@ export default function WallpaperPageContent({
           <section className="mt-8">
             <div className="mb-4 flex items-center justify-between">
               <h2 className="text-xl font-bold">{t.related}</h2>
-              <Link href="/shop" className="text-sm text-sky-800">
+              <Link href="/shop?category=wallpapers" className="text-sm text-sky-800">
                 {t.all} ›
               </Link>
             </div>

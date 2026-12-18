@@ -29,7 +29,7 @@
 現在のアプリには次が同居している。
 
 - Gallery: `/works/recommend`, `/works/[series]/[code]`, `/about`
-- 壁紙ショップは `/shop`、商品は `/works/[series]/[code]/wallpaper`。編集への受け渡しは [gallery-entry.ts](../src/lib/gallery-entry.ts) で作品・絵柄を検証する。fromWork は戻り先と表示用で購入権限には使わない。
+- ショップは `/shop`、商品は `/works/[series]/[code]/wallpaper`。編集への受け渡しは [gallery-entry.ts](../src/lib/gallery-entry.ts) で作品・絵柄を検証する。fromWork は戻り先と表示用で購入権限には使わない。
 - Editor: `/imagine`, `/edit`, `/mydesign`, `/mypage`, `/plans`, `/success`
 - Admin: `/admin/content-factory`, `/admin/cover-lab`, `/admin/storage-cleanup`
 - Account / Auth: `/account`, `/auth/*`

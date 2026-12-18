@@ -12,7 +12,7 @@ test("About connects the wallpaper catalog and templates", async ({ page }) => {
   await guide.locator('a[href="#wallpapers"]').click();
   await expect(guide.locator('a[href$="/wallpaper"]').first()).toContainText("$1");
   await guide.locator('a[href="/shop"]').click();
-  await expect(page.getByRole("heading", { name: /すべての壁紙/ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /すべての商品/ })).toBeVisible();
 });
 
 test("the former opening leads to About and the guide supports all five languages", async ({ page }) => {

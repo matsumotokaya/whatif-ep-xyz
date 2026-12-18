@@ -8,7 +8,7 @@ WHATIF EP - Digital Art Gallery
 
 ## 現在の方針
 
-WHATIF はギャラリー、壁紙ショップ、テンプレート編集を一つのサイトで提供する。最初の目標は実際のお客様による1ドルの壁紙購入と受け取り。集客拡大の前に、閲覧から購入・編集・保存までの離脱を減らす。
+WHATIF はギャラリー、ショップ、テンプレート編集を一つのサイトで提供する。最初の目標は実際のお客様による1ドルの壁紙購入と受け取り。集客拡大の前に、閲覧から購入・編集・保存までの離脱を減らす。
 
 - [販売方針と優先順位](docs/PRODUCT_ROADMAP.md)・[進捗の早見表](docs/wallpaper-sales.html)・[資料一覧](docs/README.md)
 - [ショップと購入計測](docs/wallpaper-shop.md)・[編集とログイン計測](docs/whatif-brand.md)
@@ -54,7 +54,7 @@ src/
 ├── app/
 │   ├── page.tsx                      # Domain root → /works/recommend
 │   ├── about/page.tsx                # About, shop and template guide
-│   ├── shop/                         # $1 wallpaper catalog
+│   ├── shop/                         # Wallpaper and apparel catalog
 │   ├── account/                      # Account, membership and analytics exclusion
 │   ├── edit/                         # WHATIF editor routes (single-origin)
 │   ├── mydesign/                     # User banner/design library

@@ -5,7 +5,7 @@
 ## 販売とプロダクト
 
 - [販売状況の早見表](wallpaper-sales.html) — ローカルで開くHTML。現行画面と次の検証項目。
-- [壁紙ショップ](wallpaper-shop.md) — S01〜S05、購入イベント、STORESとの比較。
+- [ショップ](wallpaper-shop.md) — S01〜S06、購入イベント、STORESとの比較。
 - [ブランド、編集、計測](whatif-brand.md) — W01〜W07a、Google One Tap、言語、流入の除外、追加素材の候補。
 - [画面・決済の確認表](UX_BILLING_FIX_LIST.md) — 未確認項目と受け入れ条件。
 - [テンプレート紹介動画](IMAGINE_ABOUT_VIDEO.md) — Aboutとメニューの掲載先、旧名称の差し替え。

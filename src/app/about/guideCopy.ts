@@ -27,7 +27,7 @@ export const guide: Record<Language, Guide> = {
     pack: "好きな絵を、毎日の壁紙に。",
     checkout:
       "ロゴやクレジットのない高画質な壁紙を、絵柄ごとに1米ドルで購入できます。画像を選んで収録サイズを確認し、カードでお支払いください。登録不要の買い切りで、ダウンロードリンクはメールで届きます。",
-    browse: "壁紙ショップを見る",
+    browse: "ショップを見る",
     design: "好きな絵に、自分の言葉を。",
     example: "テンプレートの文字を自分の名前に変えると、オリジナルの待ち受けが作れます。SNSのヘッダーやアイコン、動画のサムネイルもブラウザで編集できます。",
     steps: [
@@ -51,7 +51,7 @@ export const guide: Record<Language, Guide> = {
     pack: "Take your favorite art to your phone or desktop.",
     checkout:
       "Each high-resolution, logo-free design costs US$1. Select a pack to check the sizes, then pay by card. It’s a one-time purchase with no account required. Your download link arrives by email.",
-    browse: "Browse all wallpapers",
+    browse: "Browse the shop",
     design: "Your words on the art you love.",
     example: "Replace the title on a template with your name to create a lock screen. You can also design a social header, profile icon or video thumbnail in your browser.",
     steps: [
@@ -75,7 +75,7 @@ export const guide: Record<Language, Guide> = {
     pack: "让喜欢的作品出现在手机和电脑上。",
     checkout:
       "每款高清无标志壁纸只需 1 美元。选择作品查看尺寸，刷卡付款后，下载链接会发送到你的邮箱。一次性购买，无需注册。",
-    browse: "浏览壁纸商店",
+    browse: "浏览商店",
     design: "喜欢的插画，配上你的文字。",
     example: "把模板中的标题换成自己的名字，就能做出专属锁屏。还可以在浏览器中设计社交平台横幅、头像和视频缩略图。",
     steps: ["选择尺寸并打开 FREE 模板。", "修改文字、颜色和位置。", "将设计保存为 PNG。"],
@@ -95,7 +95,7 @@ export const guide: Record<Language, Guide> = {
     pack: "讓喜愛的作品出現在手機和電腦上。",
     checkout:
       "每款高畫質無標誌桌布只需 1 美元。選擇作品查看尺寸，刷卡付款後，下載連結會寄到你的信箱。一次買斷，無需註冊。",
-    browse: "瀏覽桌布商店",
+    browse: "瀏覽商店",
     design: "喜歡的插畫，配上你的文字。",
     example: "把範本的標題換成自己的名字，就能做出專屬鎖定畫面。也可以在瀏覽器中設計社群封面、頭像和影片縮圖。",
     steps: ["選擇尺寸並開啟 FREE 範本。", "修改文字、顏色和位置。", "將設計儲存為 PNG。"],
@@ -115,7 +115,7 @@ export const guide: Record<Language, Guide> = {
     pack: "좋아하는 작품을 휴대폰과 PC 화면에.",
     checkout:
       "로고 없는 고화질 배경화면 한 디자인을 미화 1달러에 구매할 수 있습니다. 원하는 작품의 크기를 확인하고 카드로 결제하면 이메일로 다운로드 링크가 도착합니다. 가입 없이 한 번만 결제합니다.",
-    browse: "배경화면 스토어 보기",
+    browse: "스토어 보기",
     design: "좋아하는 그림에 나만의 문구를.",
     example: "템플릿에 내 이름을 넣어 나만의 잠금 화면을 만들어 보세요. 브라우저에서 SNS 헤더, 아이콘, 영상 썸네일도 디자인할 수 있습니다.",
     steps: [

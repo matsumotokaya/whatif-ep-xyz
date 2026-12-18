@@ -101,7 +101,7 @@ const COPY: Record<Language, {
     errorMessage: 'Something went wrong. Please try again.',
     singlePurchaseTitle: 'One wallpaper pack',
     singlePurchaseDescription: 'One design in multiple sizes. No subscription or account required.',
-    singlePurchaseCta: 'Shop wallpapers',
+    singlePurchaseCta: 'Visit the shop',
   },
   ja: {
     eyebrow: 'PLANS',
@@ -136,7 +136,7 @@ const COPY: Record<Language, {
     errorMessage: 'エラーが発生しました。もう一度お試しください。',
     singlePurchaseTitle: '壁紙1点の買い切り',
     singlePurchaseDescription: '1つの絵柄を複数サイズでまとめてダウンロード。会員登録も月額料金も不要です。',
-    singlePurchaseCta: '壁紙ショップを見る',
+    singlePurchaseCta: 'ショップを見る',
   },
   'zh-CN': {
     eyebrow: 'PLANS',
@@ -171,7 +171,7 @@ const COPY: Record<Language, {
     errorMessage: '发生错误，请重试。',
     singlePurchaseTitle: '单款壁纸包',
     singlePurchaseDescription: '一个图案，多种尺寸。无需注册或订阅。',
-    singlePurchaseCta: '浏览壁纸商店',
+    singlePurchaseCta: '浏览商店',
   },
   'zh-TW': {
     eyebrow: 'PLANS',
@@ -206,7 +206,7 @@ const COPY: Record<Language, {
     errorMessage: '發生錯誤，請重試。',
     singlePurchaseTitle: '單款桌布包',
     singlePurchaseDescription: '一款圖案，多種尺寸。無需註冊或訂閱。',
-    singlePurchaseCta: '瀏覽桌布商店',
+    singlePurchaseCta: '瀏覽商店',
   },
   ko: {
     eyebrow: 'PLANS',
@@ -241,7 +241,7 @@ const COPY: Record<Language, {
     errorMessage: '오류가 발생했습니다. 다시 시도해 주세요.',
     singlePurchaseTitle: '배경화면 팩 개별 구매',
     singlePurchaseDescription: '디자인 하나를 여러 크기로 받으세요. 회원가입이나 구독이 필요 없습니다.',
-    singlePurchaseCta: '배경화면 스토어 보기',
+    singlePurchaseCta: '스토어 보기',
   },
 };
 
