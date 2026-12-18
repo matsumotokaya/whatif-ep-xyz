@@ -1,3 +1,6 @@
+import { galleryEntry } from '@/lib/gallery-entry';
+import { GuestLimitModal } from '../components/GuestLimitModal';
+import type { TemplateRecord } from '../types/template';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useParams, useNavigate, useLocation, useSearchParams } from '@/components/editor/lib/router';
 import { useTranslation } from 'react-i18next';
@@ -85,14 +88,18 @@ export const BannerEditor = () => {
   // per browser session so it does not nag on every re-entry within a session.
   const [guestNoticeAcked, setGuestNoticeAcked] = useState(readGuestNoticeAck);
 
+  const [openedAt] = useState(() => new Date().toISOString());
   const isGuest = !id;
   const locationState = location.state as EditorLocationState | null;
   // "Back to list" target. Guests also return to the design list (/mydesign
   // renders their single localStorage design) so they can see their work was
   // saved, instead of the Gallery top.
-  const editorReturnTo = locationState?.returnTo || '/mydesign';
+  const entry = galleryEntry(searchParams.get('fromWork'));
+  const [conflict, setConflict] = useState<TemplateRecord | null>(null);
+  const [failed, setFailed] = useState(false);
+  const editorReturnTo = entry?.workHref || locationState?.returnTo || '/mydesign';
   const directOpenTemplateId = searchParams.get('template');
-  const hasGuestHandoff = Boolean(locationState?.template);
+
 
   const {
     data: bannerData,
@@ -113,28 +120,28 @@ export const BannerEditor = () => {
   // requested template (showing a previously edited episode).
   const guestSource = useMemo<GuestDocumentSource | null>(() => {
     if (!isGuest) return null;
-    if (locationState?.template) {
+    if (locationState?.template && (!directOpenTemplateId || directOpenTemplateId === locationState.template.id)) {
       return {
         kind: 'guest',
         name: locationState.name ?? '',
         template: locationState.template,
         elements: locationState.elements ?? [],
         canvasColor: locationState.canvasColor ?? '#FFFFFF',
-        createdAt: new Date().toISOString(),
+        createdAt: openedAt,
       };
     }
-    if (directOpenTemplateId) return null;
+    if (directOpenTemplateId) {
+      const saved = readStoredGuestDesign();
+      return !user && !authLoading && saved?.template.id === directOpenTemplateId ? saved : null;
+    }
     return readStoredGuestDesign();
-  }, [isGuest, locationState, directOpenTemplateId]);
+  }, [isGuest, locationState, directOpenTemplateId, authLoading, user, openedAt]);
 
   // Nothing to edit and nothing on the way: leave for the gallery.
   useEffect(() => {
     if (isGuest && !guestSource && !directOpenTemplateId) navigate('/');
   }, [isGuest, guestSource, directOpenTemplateId, navigate]);
 
-  // Direct-open receiver for /edit?template=<id> (Gallery "Edit in IMAGINE").
-  // Reuses the shared open flow (premium guard + login/guest branch). On a guest
-  // design conflict we overwrite, matching the GuestLimitModal confirm behavior.
   const openTemplateFromQuery = useOpenTemplate({
     onUpgradeRequired: () => setShowUpgradeModal(true),
     onLoginRequired: () => {
@@ -144,8 +151,16 @@ export const BannerEditor = () => {
       const redirectPath = `${location.pathname}${location.search}`;
       navigate(`/auth/login?next=${encodeURIComponent(redirectPath)}`);
     },
-    onGuestConflict: (template) => {
-      navigate('/edit', {
+    directSuffix: entry?.suffix ?? '',
+    onLoadError: () => setFailed(true),
+    onGuestConflict: setConflict,
+  });
+
+  const confirmReplacement = () => {
+      if (!conflict) return;
+      const template = conflict;
+      navigate('/edit' + (entry?.suffix ?? ''), {
+        replace: true,
         state: {
           template: {
             id: template.id,
@@ -162,13 +177,12 @@ export const BannerEditor = () => {
           templateId: template.id,
         },
       });
-    },
-  });
+  };
 
   const directOpenHandledRef = useRef(false);
   useEffect(() => {
     // Only fire when arriving via a fresh ?template link (no editor state present).
-    if (!directOpenTemplateId || hasGuestHandoff || directOpenHandledRef.current) {
+    if (!directOpenTemplateId || guestSource || directOpenHandledRef.current) {
       return;
     }
     // Wait for AuthContext to resolve before opening. Firing while auth is still
@@ -185,8 +199,8 @@ export const BannerEditor = () => {
       id: directOpenTemplateId,
       name: '',
       canvasColor: '#FFFFFF',
-    });
-  }, [directOpenTemplateId, hasGuestHandoff, authLoading, profileLoading, openTemplateFromQuery]);
+    }).catch(() => setFailed(true));
+  }, [directOpenTemplateId, guestSource, authLoading, profileLoading, openTemplateFromQuery]);
 
   const handleGuestNoticeConfirm = () => {
     try {
@@ -211,7 +225,21 @@ export const BannerEditor = () => {
 
   const loadingScreen = (
     <div className="flex h-dvh items-center justify-center bg-[#1e1e1e]">
-      <EditorSpinner label={t('common:status.loading')} />
+      {failed ? (
+        <div className="text-center text-white">
+          <p>{t('banner:templateLoadFailed')}</p>
+          <button className="mt-4 rounded bg-white px-4 py-2 text-black" onClick={() => navigate(editorReturnTo, {replace:true})}>{t('common:button.back')}</button>
+        </div>
+      ) : <EditorSpinner label={t('common:status.loading')} />}
+      <GuestLimitModal
+        isOpen={!!conflict}
+        onClose={() => navigate(editorReturnTo, {replace:true})}
+        onConfirm={confirmReplacement}
+        title={t('banner:guestLimitTitle')}
+        message={t('banner:guestOverwriteConfirm')}
+        cancelLabel={t('common:button.cancel')}
+        confirmLabel={t('banner:open')}
+      />
       {upgradeModal}
     </div>
   );
@@ -228,7 +256,7 @@ export const BannerEditor = () => {
           returnTo={editorReturnTo}
         />
         <GuestEditorNoticeModal
-          isOpen={!authLoading && !user && !guestNoticeAcked}
+          isOpen={!entry && !authLoading && !user && !guestNoticeAcked}
           onConfirm={handleGuestNoticeConfirm}
           title={t('banner:guestNoticeTitle')}
           message={t('banner:guestNoticeMessage')}

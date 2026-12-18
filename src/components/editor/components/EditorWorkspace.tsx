@@ -1,5 +1,9 @@
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
-import { useNavigate } from '@/components/editor/lib/router';
+import { GalleryGuide, guideCopy } from './GalleryGuide';
+import { useLanguage } from '@/context/LanguageContext';
+import { galleryEntry } from '@/lib/gallery-entry';
+import { sendEvent } from '@/lib/interaction-events';
+import { useNavigate, useSearchParams } from '@/components/editor/lib/router';
 import { useTranslation } from 'react-i18next';
 import { Header } from './Header';
 import { Sidebar } from './Sidebar';
@@ -309,19 +313,50 @@ export function EditorWorkspace({ source, returnTo }: EditorWorkspaceProps) {
 
   // --- Export, navigation, document settings ---
 
+  const [params] = useSearchParams();
+  const entry = galleryEntry(params.get('fromWork'));
+  const { lang } = useLanguage();
+  const backLabel = entry ? guideCopy[lang].back : undefined;
+  const [exporting, setExporting] = useState(false);
+  const [exported, setExported] = useState(false);
+  const event = useEventCallback((name: string, extra: Record<string,string> = {}) => sendEvent(name, {
+    entry_point: entry ? 'work' : 'editor',
+    ...(entry && { item_id: entry.itemId }),
+    editor_mode: storiesMode ? 'phone' : 'studio',
+    account_type: isGuest ? 'guest' : 'member',
+    ...extra,
+  }));
+  const opened = useRef(false);
+  const edited = useRef(false);
+  useEffect(() => {
+    if (!opened.current) {
+      opened.current = true;
+      event('editor_open');
+    }
+    if (!edited.current && canUndoDocument(doc)) {
+      edited.current = true;
+      event('editor_first_edit');
+    }
+  }, [doc, event]);
+
   const handleExport = useEventCallback(async () => {
     const canvas = canvasRef.current;
-    if (!canvas) return;
-
+    if (exporting) return;
+    event('editor_export_click');
+    setExporting(true);
     try {
+      if (!canvas) throw new Error('Canvas not ready');
       await canvas.whenReadyForExport();
       const dataURL = canvas.exportImage();
       if (!dataURL || dataURL.length < MIN_EXPORT_DATA_URL_LENGTH) {
+        event('editor_export_error');
         showEditorToast(t('message:error.imageGenerationFailed'), 'error');
         return;
       }
 
       const exportResult = await exportImageFromDataUrl(dataURL, `${name}.png`);
+      event('editor_export_started', { method: exportResult.method });
+      setExported(true);
       if (exportResult.isIOS && exportResult.method !== 'share-files') {
         showEditorToast(t('message:info.saveImageGuide'));
       }
@@ -330,9 +365,15 @@ export function EditorWorkspace({ source, returnTo }: EditorWorkspaceProps) {
       }
     } catch (error) {
       // The user closed the share sheet.
-      if (error instanceof Error && error.name === 'AbortError') return;
+      if (error instanceof Error && error.name === 'AbortError') {
+        event('editor_export_cancel');
+        return;
+      }
+      event('editor_export_error');
       console.error('Error exporting image:', error);
       showEditorToast(t('message:error.exportFailed'), 'error');
+    } finally {
+      setExporting(false);
     }
   });
 
@@ -352,6 +393,23 @@ export function EditorWorkspace({ source, returnTo }: EditorWorkspaceProps) {
       setIsNavigating(false);
     }
   });
+
+  const packHref = entry?.packHref;
+  const guide = entry && (
+    <GalleryGuide
+      key={exported && packHref ? 'pack' : 'text'}
+      guest={isGuest}
+      onAdd={text => actions.addCenteredText(text, {
+        fontWeight: 700,
+        fontSize: Math.min(template.width * 0.12, template.width * 0.8 / Array.from(text).length),
+        fill: canvasColor.toLowerCase() === '#ffffff' ? '#111111' : '#ffffff',
+      }, true)}
+      onPack={exported && packHref ? () => {
+        event('editor_wallpaper_click');
+        void handleInternalNavigation(packHref);
+      } : undefined}
+    />
+  );
 
   const handleBackToManager = useEventCallback(() => handleInternalNavigation(returnTo));
 
@@ -612,6 +670,10 @@ export function EditorWorkspace({ source, returnTo }: EditorWorkspaceProps) {
     return (
       <div className="flex h-dvh flex-col bg-[#1e1e1e]" data-editor-ready={editorReady}>
         <StoriesShell
+          onExport={handleExport}
+          exporting={exporting}
+          backLabel={backLabel}
+          guide={guide}
           canvasWidth={template.width}
           canvasHeight={template.height}
           renderCanvas={renderStoriesCanvas}
@@ -691,6 +753,7 @@ export function EditorWorkspace({ source, returnTo }: EditorWorkspaceProps) {
   return (
     <div className="flex h-dvh flex-col bg-[#1e1e1e]" data-editor-ready={editorReady}>
       <Header
+        backLabel={backLabel}
         onBackToManager={handleBackToManager}
         onInternalNavigate={handleInternalNavigation}
         bannerName={name}
@@ -700,6 +763,7 @@ export function EditorWorkspace({ source, returnTo }: EditorWorkspaceProps) {
         onSaveAsTemplate={handleSaveAsTemplate}
       />
 
+      {guide}
       {/* Editor layout: single canvas mount. Only the surrounding chrome
           (sidebar, toolbars, panels) is swapped responsively via CSS so that
           two Konva Stages never compete for the same canvasRef. */}

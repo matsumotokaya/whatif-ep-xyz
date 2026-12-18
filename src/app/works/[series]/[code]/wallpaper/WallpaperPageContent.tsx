@@ -222,6 +222,8 @@ export default function WallpaperPageContent({
                   </span>
                 ) : null}
                 <WallpaperDownloadButton
+                  itemId={id}
+                  access={isPremium ? "premium" : "purchase"}
                   downloadUrl={downloadUrl}
                   fallbackFilename={`whatif-${code}-${variantNumber}-pack.zip`}
                   idleNote={

@@ -1,5 +1,6 @@
 'use client';
 
+import { VisitExclusion } from '@/components/VisitExclusion';
 import { useTranslation } from 'react-i18next';
 import { EnglishContent } from './content/EnglishContent';
 import { JapaneseContent } from './content/JapaneseContent';
@@ -40,6 +41,7 @@ export function PrivacyPolicy() {
   return (
     <WhatifPublicPageLayout title={title} description={lastUpdated} contentClassName="space-y-6">
       {content}
+      <VisitExclusion />
     </WhatifPublicPageLayout>
   );
 }

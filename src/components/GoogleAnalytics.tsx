@@ -1,12 +1,24 @@
 "use client";
 
 import Script from "next/script";
-
-const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
+import { useEffect } from "react";
+import { useAuth } from "@/context/AuthContext";
+import { GA_ID, trackingAllowed, finishLogin } from "@/lib/interaction-events";
 
 export function GoogleAnalytics() {
-  if (!GA_ID || process.env.NODE_ENV !== "production") return null;
-
+  const { user, profile, loading } = useAuth();
+  const ready = !loading && (!user || profile?.id === user.id);
+  const enabled =
+    typeof window !== "undefined" && ready && profile?.role !== "admin" && trackingAllowed();
+  useEffect(() => {
+    if (loading) return;
+    if (GA_ID && process.env.NODE_ENV === "production") {
+      Reflect.set(window, "ga-disable-" + GA_ID, !enabled);
+      if (ready && !enabled) Reflect.deleteProperty(window, "whatifQueue");
+    }
+    if (user && ready) finishLogin(true);
+  }, [enabled, loading, user, ready]);
+  if (!enabled || !GA_ID) return null;
   return (
     <>
       <Script
@@ -18,8 +30,12 @@ export function GoogleAnalytics() {
           window.dataLayer = window.dataLayer || [];
           window.gtag = window.gtag || function(){window.dataLayer.push(arguments);};
           gtag('js', new Date());
-          const privateLink = /[?&](token|session_id)=/.test(location.search);
-          gtag('config', '${GA_ID}', privateLink ? {page_location: location.origin + location.pathname} : {});
+          const path = location.pathname;
+          const privatePath = path.startsWith('/edit/') ? '/edit' : path;
+          gtag('config', '${GA_ID}', privatePath !== path || /[?&](token|session_id|code)=/.test(location.search)
+            ? {page_location: location.origin + privatePath} : {});
+          for (const args of window.whatifQueue || []) gtag(...args);
+          delete window.whatifQueue;
         `}
       </Script>
     </>

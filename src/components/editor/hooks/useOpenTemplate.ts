@@ -25,6 +25,8 @@ function buildEditorTemplate(template: TemplateRecord): Template {
 }
 
 interface UseOpenTemplateOptions {
+  directSuffix?: string;
+  onLoadError?: () => void;
   // Shown when a logged-in free user (or a user without a profile) opens a premium template.
   onUpgradeRequired: () => void;
   // Called when a logged-out visitor opens a premium template, to send them to
@@ -40,7 +42,7 @@ interface UseOpenTemplateOptions {
 // /banner?template=<id> direct-open receiver. Mirrors the original
 // handleTemplateClick: getById resolution + premium guard + login/guest branch.
 export function useOpenTemplate(options: UseOpenTemplateOptions) {
-  const { onUpgradeRequired, onLoginRequired, onGuestConflict, onCreatingChange } = options;
+  const { onUpgradeRequired, onLoginRequired, onGuestConflict, onCreatingChange, directSuffix, onLoadError } = options;
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const { t } = useTranslation(['banner']);
@@ -52,7 +54,8 @@ export function useOpenTemplate(options: UseOpenTemplateOptions) {
         ? template
         : await templateStorage.getById(template.id);
       if (!resolvedTemplate?.elements) {
-        alert(t('banner:templateLoadFailed'));
+        if (onLoadError) onLoadError();
+        else alert(t('banner:templateLoadFailed'));
         return;
       }
 
@@ -92,7 +95,8 @@ export function useOpenTemplate(options: UseOpenTemplateOptions) {
           return;
         }
 
-        navigate('/edit', {
+        navigate('/edit' + (directSuffix ?? ''), {
+          replace: directSuffix !== undefined,
           state: {
             template: editorTemplate,
             elements: templateElements,
@@ -111,16 +115,18 @@ export function useOpenTemplate(options: UseOpenTemplateOptions) {
           // The insert already returned the full document. Let useBanner read
           // that response instead of fetching the same row again after navigation.
           queryClient.setQueryData(bannerKeys.detail(created.id), created);
-          navigate(`/edit/${created.id}`);
+          const path = `/edit/${created.id}`;
+          if (directSuffix === undefined) navigate(path);
+          else navigate(path + directSuffix, { replace: true });
           // Refresh other views without delaying the editor behind active lists.
           void invalidateBannerCollectionQueries(queryClient).catch(error => {
             console.warn('[useOpenTemplate] List refresh failed:', error);
           });
-        }
+        } else onLoadError?.();
       } finally {
         onCreatingChange?.(null);
       }
     },
-    [navigate, queryClient, t, user, profileLoading, hasPremiumAccess, onUpgradeRequired, onLoginRequired, onGuestConflict, onCreatingChange],
+    [navigate, queryClient, t, user, profileLoading, hasPremiumAccess, onUpgradeRequired, onLoginRequired, onGuestConflict, onCreatingChange, directSuffix, onLoadError],
   );
 }

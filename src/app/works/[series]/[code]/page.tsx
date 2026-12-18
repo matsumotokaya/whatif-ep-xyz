@@ -243,6 +243,7 @@ export default async function WorkDetailPage({
           ? `/episodes/${work.displayCode}/edit`
           : null
       }
+      source={`${work.seriesSlug}:${work.displayCode}:${currentVariant.variantNumber}${hasPack ? ":pack" : ""}`}
       imagineUrl={imagineUrl}
       storeUrl={resolveOfferUrl(storeOffer?.targetUrl)}
       offer={hasPack ? {

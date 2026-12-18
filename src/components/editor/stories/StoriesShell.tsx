@@ -18,6 +18,10 @@ interface StoriesShellProps {
   renderCanvas: (scale: number) => ReactNode;
   // Saves (autosave is always on) and returns to the design list.
   onClose: () => void;
+  backLabel?: string;
+  onExport: () => void;
+  exporting: boolean;
+  guide?: ReactNode;
   onUndo: () => void;
   canUndo: boolean;
   saveStatus: 'saved' | 'saving' | 'unsaved' | 'error';
@@ -54,7 +58,7 @@ export const StoriesShell = ({
   canvasWidth,
   canvasHeight,
   renderCanvas,
-  onClose,
+  onClose, backLabel, onExport, exporting, guide,
   onUndo,
   canUndo,
   saveStatus,
@@ -121,7 +125,7 @@ export const StoriesShell = ({
           className="flex h-10 items-center gap-1.5 rounded-full bg-black/40 pl-3 pr-4 text-sm font-medium text-white backdrop-blur-sm transition-transform active:scale-95 disabled:opacity-70"
         >
           <span className="material-symbols-outlined text-[20px]">arrow_back</span>
-          {saveStatus === 'saving' ? t('save.saving') : t('stories.saveAndExit')}
+          {saveStatus === 'saving' ? t('save.saving') : backLabel ?? t('stories.saveAndExit')}
         </button>
 
         <button
@@ -133,7 +137,17 @@ export const StoriesShell = ({
         >
           <span className="material-symbols-outlined text-[22px]">undo</span>
         </button>
+        <button
+          type="button"
+          onClick={onExport}
+          disabled={exporting}
+          className="flex h-10 items-center gap-1 rounded-full bg-white px-3 text-sm font-semibold text-black disabled:opacity-60"
+        >
+          <span aria-hidden="true" className="material-symbols-outlined text-[20px]">download</span>
+          {exporting ? '…' : 'PNG'}
+        </button>
       </div>
+      {guide}
 
       {/* Fit-to-screen canvas area: no zoom, no pan */}
       <div

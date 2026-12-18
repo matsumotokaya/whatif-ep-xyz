@@ -1,5 +1,6 @@
 "use client";
 
+import { VisitExclusion } from "@/components/VisitExclusion";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -487,6 +488,7 @@ export default function AccountPageClient({ view }: { view: AccountView }) {
               value={formatDate(view.createdAt, lang)}
             />
           </dl>
+          <VisitExclusion />
         </SectionCard>
 
         {/* Membership */}

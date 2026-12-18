@@ -1,5 +1,6 @@
 'use client';
 
+import { loginAttempt, finishLogin } from "@/lib/interaction-events";
 import { createContext, useContext, useEffect, useRef, useState } from 'react';
 import type { User, Session } from '@supabase/supabase-js';
 import { createClient } from '@/lib/supabase/client';
@@ -169,16 +170,20 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const signInWithGoogle = async (nextPath = '/') => {
     setAuthNextCookie(nextPath);
 
-    await supabase.auth.signInWithOAuth({
+    loginAttempt("google");
+    const {error} = await supabase.auth.signInWithOAuth({
       provider: 'google',
       options: {
         redirectTo: `${window.location.origin}/auth/callback`,
       },
     });
+    if (error) finishLogin(false);
   };
 
   const signInWithEmail = async (email: string, password: string) => {
+    loginAttempt("email");
     const { error } = await supabase.auth.signInWithPassword({ email, password });
+    if (error) finishLogin(false);
     return { error: error?.message || null };
   };
 
@@ -187,7 +192,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     if (!email) {
       return { error: "有効なユーザーIDを入力してください。" };
     }
+    loginAttempt("legacy");
     const { error } = await supabase.auth.signInWithPassword({ email, password });
+    if (error) finishLogin(false);
     return { error: error?.message || null };
   };
 

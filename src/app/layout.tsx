@@ -91,9 +91,9 @@ export default function RootLayout({
             __html: jsonLdGraph(organizationJsonLd, websiteJsonLd),
           }}
         />
-        <GoogleAnalytics />
         <LanguageProvider>
           <AuthProvider>
+            <GoogleAnalytics />
             <Header />
             <main className="flex-1 flex min-h-0 flex-col pt-14">{children}</main>
             <ConditionalFooter />

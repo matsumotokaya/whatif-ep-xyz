@@ -1,5 +1,7 @@
 "use client";
 
+import { galleryEditorHref, galleryEntry } from "@/lib/gallery-entry";
+import { sendEvent } from "@/lib/interaction-events";
 import { shopEvent } from "./shopEvents";
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -13,49 +15,49 @@ const COPY: Record<
   {
     edit: string;
     editIllustration: string;
-    editIllustrationPending: string;
+    browseTemplates: string;
     storeItem: string;
     purchased: string;
   }
 > = {
   en: {
     edit: "Edit",
-    editIllustration: "Edit illustration",
-    editIllustrationPending: "Edit illustration: coming soon",
+    editIllustration: "Add your name to this design",
+    browseTemplates: "Browse other templates",
     storeItem: "Store Item",
     purchased: "Purchased",
   },
   ja: {
     edit: "編集",
-    editIllustration: "イラストを編集",
-    editIllustrationPending: "イラストを編集: 準備中",
+    editIllustration: "この作品に名前や文字を入れる",
+    browseTemplates: "ほかの作品のテンプレートを見る",
     storeItem: "ストアアイテム",
     purchased: "購入済み",
   },
   "zh-CN": {
     edit: "编辑",
-    editIllustration: "编辑插画",
-    editIllustrationPending: "编辑插画：准备中",
+    editIllustration: "为作品添加名字或文字",
+    browseTemplates: "浏览其他模板",
     storeItem: "商店商品",
     purchased: "已购买",
   },
   "zh-TW": {
     edit: "編輯",
-    editIllustration: "編輯插畫",
-    editIllustrationPending: "編輯插畫：準備中",
+    editIllustration: "為作品加入名字或文字",
+    browseTemplates: "瀏覽其他範本",
     storeItem: "商店商品",
     purchased: "已購買",
   },
   ko: {
     edit: "편집",
-    editIllustration: "일러스트 편집",
-    editIllustrationPending: "일러스트 편집: 준비 중",
+    editIllustration: "작품에 이름이나 글자 넣기",
+    browseTemplates: "다른 템플릿 보기",
     storeItem: "스토어 아이템",
     purchased: "구매 완료",
   },
 };
 
-// AI sparkles icon (filled), used on the primary "Edit illustration" button.
+// AI sparkles icon (filled), used on the primary "Add your name to this design" button.
 function SparklesIcon({ className }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -68,17 +70,19 @@ function SparklesIcon({ className }: { className?: string }) {
 
 interface WorkDetailActionsProps {
   editHref: string | null;
+  source: string;
   imagineUrl: string | null;
   storeUrl: string | null;
   offer?: { series: string; code: string; variant: number; href: string; stateUrl: string; count: number; devices: string };
   /** Motion (video) works have no IMAGINE template or still download. */
   isVideo?: boolean;
-  /** Show the "Edit illustration (coming)" placeholder when no template exists. */
+  /** Link to the template catalog when no template exists. */
   showImaginePending?: boolean;
 }
 
 export function WorkDetailActions({
   editHref,
+  source,
   imagineUrl,
   storeUrl,
   offer,
@@ -105,9 +109,8 @@ export function WorkDetailActions({
 
         {imagineUrl ? (
           <a
-            href={imagineUrl}
-            target="_blank"
-            rel="noopener noreferrer"
+            href={galleryEditorHref(imagineUrl, source)}
+            onClick={() => sendEvent("gallery_edit_click", { item_id: galleryEntry(source)?.itemId })}
             aria-label={t.editIllustration}
             className={
               offer
@@ -119,10 +122,10 @@ export function WorkDetailActions({
             {t.editIllustration}
           </a>
         ) : isVideo || !showImaginePending ? null : (
-          <span className="inline-flex items-center justify-center gap-2 rounded-lg border border-dashed border-border px-4 py-2.5 text-sm text-muted">
+          <Link href="/imagine" className="inline-flex items-center justify-center gap-2 rounded-lg border hover:bg-surface-hover border-border px-4 py-2.5 text-sm text-muted">
             <SparklesIcon className="h-4 w-4" />
-            {t.editIllustrationPending}
-          </span>
+            {t.browseTemplates}
+          </Link>
         )}
 
         {storeUrl && (

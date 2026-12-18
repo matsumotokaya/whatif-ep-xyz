@@ -1,11 +1,14 @@
 "use client";
 
 import { useCallback, useRef, useState } from "react";
+import { sendEvent } from "@/lib/interaction-events";
 import type { WallpaperCopy } from "./copy";
 
 type Status = "idle" | "preparing" | "downloading" | "done" | "error";
 
 interface WallpaperDownloadButtonProps {
+  itemId: string;
+  access: "premium" | "purchase";
   // API route that streams the generated zip. Same-origin so cookies are sent.
   downloadUrl: string;
   // Fallback name if the server omits a Content-Disposition header.
@@ -43,6 +46,7 @@ function triggerBlobDownload(blob: Blob, filename: string) {
 }
 
 export default function WallpaperDownloadButton({
+  itemId, access,
   downloadUrl,
   fallbackFilename,
   idleNote,
@@ -60,6 +64,8 @@ export default function WallpaperDownloadButton({
       window.clearTimeout(resetTimer.current);
       resetTimer.current = null;
     }
+    const fields = { item_id: itemId, access };
+    sendEvent("wallpaper_download_click", fields);
     setPercent(0);
     setStatus("preparing");
 
@@ -103,12 +109,14 @@ export default function WallpaperDownloadButton({
       }
 
       triggerBlobDownload(blob, filename);
+      sendEvent("wallpaper_download_started", fields);
       setStatus("done");
       resetTimer.current = window.setTimeout(() => setStatus("idle"), 4000);
     } catch {
+      sendEvent("wallpaper_download_error", fields);
       setStatus("error");
     }
-  }, [busy, downloadUrl, fallbackFilename]);
+  }, [busy, downloadUrl, fallbackFilename, itemId, access]);
 
   const label =
     status === "preparing"

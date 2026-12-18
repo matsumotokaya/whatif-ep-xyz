@@ -147,12 +147,13 @@ export function useEditorActions({
   };
 
   // Add text centered on the artboard (Stories "Aa", pasted plain text).
-  const addCenteredText = useEventCallback((text: string, overrides: Partial<TextDefaults> = {}) => {
+  const addCenteredText = useEventCallback((text: string, overrides: Partial<TextDefaults> = {}, lowerThird = false) => {
     const defaults = { ...textDefaults, ...overrides };
     const block = estimateTextBlockSize(text, defaults.fontSize, defaults.lineHeight, (line) =>
       measureTextLine(line, defaults.fontSize, defaults.fontFamily),
     );
     const position = centeredPlacement(template.width, template.height, block.width, block.height);
+    if (lowerThird) position.y = Math.max(0, (template.height - block.height) * 0.85);
     addElements([createTextElement(createElementId('text'), text, position, defaults)]);
   });
 

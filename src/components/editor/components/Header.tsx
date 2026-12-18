@@ -15,6 +15,7 @@ import { AuthButton } from './AuthButton';
 import { LanguageSwitcher } from './LanguageSwitcher';
 
 interface HeaderProps {
+  backLabel?: string;
   onBackToManager?: () => void;
   onInternalNavigate?: (href: string) => Promise<void> | void;
   bannerName?: string;
@@ -24,7 +25,7 @@ interface HeaderProps {
   isAdmin?: boolean;
 }
 
-export const Header = ({ onBackToManager, onInternalNavigate, bannerName, bannerId, onBannerNameChange, onSaveAsTemplate, isAdmin }: HeaderProps) => {
+export const Header = ({ backLabel, onBackToManager, onInternalNavigate, bannerName, bannerId, onBannerNameChange, onSaveAsTemplate, isAdmin }: HeaderProps) => {
   const { t, i18n } = useTranslation(['banner', 'common', 'auth']);
   const navigate = useNavigate();
   const [isEditing, setIsEditing] = useState(false);
@@ -102,7 +103,7 @@ export const Header = ({ onBackToManager, onInternalNavigate, bannerName, banner
                   <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
                   </svg>
-                  <span className="hidden sm:inline">{t('banner:saveAndBack')}</span>
+                  <span className="hidden sm:inline">{backLabel ?? t('banner:saveAndBack')}</span>
                 </button>
               ) : (
                 <div className="h-9 w-9" aria-hidden="true" />
