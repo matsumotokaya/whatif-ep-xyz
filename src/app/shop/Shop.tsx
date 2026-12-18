@@ -79,21 +79,23 @@ function subscribe(update: () => void) {
   };
 }
 function useSaved() {
-  return useSyncExternalStore(subscribe, read, () => "")
-    .split(",")
-    .filter(Boolean);
+  // null distinguishes server HTML from an interactive, empty favorites list.
+  const snapshot = useSyncExternalStore<string | null>(subscribe, read, () => null);
+  return snapshot === null ? null : snapshot.split(",").filter(Boolean);
 }
 export function Save({ id }: { id: string }) {
   const ids = useSaved(),
-    active = ids.includes(id),
+    active = ids?.includes(id) ?? false,
     t = useCopy();
   return (
     <button
+      disabled={ids === null}
       aria-label={t.saved + " " + id}
       aria-pressed={active}
       title={t.local}
       className="grid size-10 shrink-0 place-items-center rounded-full border border-slate-200 bg-white text-slate-700 shadow-sm hover:bg-slate-50 aria-pressed:text-red-600"
       onClick={() => {
+        if (!ids) return;
         try {
           localStorage.setItem(
             key,
@@ -188,7 +190,7 @@ export default function Shop({
 }) {
   const t = useCopy(),
     router = useRouter(),
-    saved = useSaved();
+    saved = useSaved() ?? [];
   const { q = "", tag = "", order = "", saved: only, page } = filters;
   const terms = q.toLowerCase().replace(/^#/, "").split(/\s+/);
   const tags = Array.from(new Set(items.flatMap((item) => item.tags))).sort();

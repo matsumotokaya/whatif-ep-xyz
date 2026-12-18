@@ -51,6 +51,7 @@ test("shop keeps the saved design and separates checkout clicks, errors and star
   await expect(page).toHaveURL(/q=%230474/);
   const card = page.getByRole("article").filter({ hasText: "EPISODE 0474 / 2" });
   await card.getByRole("button").click();
+  await expect(card.getByRole("button")).toHaveAttribute("aria-pressed", "true");
   await page.getByRole("link", { name: "お気に入り", exact: true }).click();
   await expect(page.getByRole("article")).toHaveCount(1);
   await card.getByRole("link").click();
