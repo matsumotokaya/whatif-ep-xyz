@@ -317,7 +317,7 @@ export function EnglishContent({ setSelectedImage }: ContentProps) {
         <h3 className="text-xl font-bold text-white mb-3">Have Questions?</h3>
         <p className="text-purple-200 mb-6">Feel free to reach out to us</p>
         <Link
-          to="/contact"
+          to="/imagine/contact"
           className="inline-flex items-center gap-2 px-6 py-3 bg-white text-purple-600 rounded-full font-semibold hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200"
         >
           Contact Us

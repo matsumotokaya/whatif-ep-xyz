@@ -234,7 +234,7 @@ export function ChineseSimplifiedContent({ setSelectedImage }: ContentProps) {
       <Section title="联系我们">
         <p>
           如有任何问题，请通过我们的{' '}
-          <Link to="/contact" className="text-blue-600 hover:underline mx-1">
+          <Link to="/imagine/contact" className="text-blue-600 hover:underline mx-1">
             联系页面
           </Link>
           与我们联系。

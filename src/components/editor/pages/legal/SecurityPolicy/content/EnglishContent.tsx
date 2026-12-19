@@ -107,7 +107,7 @@ export function EnglishContent() {
       <Section title="9. Contact">
         <p>
           For security-related questions or reports, please contact us via the{" "}
-          <Link to="/contact" className="text-blue-600 hover:underline mx-1">
+          <Link to="/imagine/contact" className="text-blue-600 hover:underline mx-1">
             contact page
           </Link>
           or at contact@whatif-ep.xyz.

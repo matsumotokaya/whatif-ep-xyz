@@ -5,9 +5,10 @@ export function EnglishContent() {
     <>
       <Section title="1. Introduction">
         <p>
-          The WHATIF design editor (the &quot;Service&quot;) is a banner design assistant tool provided by Kaya Matsumoto (the &quot;Operator&quot;).
+          WHATIF (the &quot;Service&quot;) is a gallery, shop and design service provided by Kaya Matsumoto (the &quot;Operator&quot;).
           This Privacy Policy explains how we handle personal information in our Service.
         </p>
+        <p>WHATIF uses your email, order details and payment status to confirm and deliver purchases. Google Analytics measures product views, checkout starts, returns after cancellation and completed purchases.</p>
       </Section>
 
       <Section title="2. Information We Collect">
@@ -50,7 +51,7 @@ export function EnglishContent() {
             <strong>Stripe</strong>: Payment processing (USA)
           </li>
           <li>
-            <strong>Google</strong>: OAuth authentication (USA)
+            <strong>Google</strong>: Google Analytics / OAuth authentication (USA)
           </li>
           <li>
             <strong>Vercel</strong>: Hosting (USA)

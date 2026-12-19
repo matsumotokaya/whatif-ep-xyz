@@ -110,7 +110,7 @@ export function JapaneseContent() {
       <Section title="9. お問い合わせ">
         <p>
           セキュリティに関するご質問やご報告は、
-          <Link to="/contact" className="text-blue-600 hover:underline mx-1">
+          <Link to="/imagine/contact" className="text-blue-600 hover:underline mx-1">
             お問い合わせページ
           </Link>
           または contact@whatif-ep.xyz までご連絡ください。

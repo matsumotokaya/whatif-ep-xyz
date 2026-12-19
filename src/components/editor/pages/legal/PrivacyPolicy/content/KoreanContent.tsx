@@ -5,9 +5,10 @@ export function KoreanContent() {
     <>
       <Section title="1. 소개">
         <p>
-          WHATIF 디자인 편집 기능(이하 &quot;본 서비스&quot;)은 Kaya Matsumoto(이하 &quot;운영자&quot;)가 제공하는 배너 디자인 도우미 도구입니다.
+          WHATIF(이하 &quot;본 서비스&quot;)은 Kaya Matsumoto(이하 &quot;운영자&quot;)가 제공하는 갤러리, 상점 및 디자인 서비스입니다.
           본 개인정보처리방침은 본 서비스에서의 개인정보 취급에 대해 설명합니다.
         </p>
+        <p>구매 확인 및 배송을 위해 이메일, 주문 내역과 결제 상태를 사용합니다. Google Analytics로 상품 조회, 결제 시작, 취소 후 복귀 및 구매 완료를 측정합니다.</p>
       </Section>
 
       <Section title="2. 수집하는 정보">
@@ -50,7 +51,7 @@ export function KoreanContent() {
             <strong>Stripe</strong>: 결제 처리(미국)
           </li>
           <li>
-            <strong>Google</strong>: OAuth 인증(미국)
+            <strong>Google</strong>: Google Analytics / OAuth 인증(미국)
           </li>
           <li>
             <strong>Vercel</strong>: 호스팅(미국)

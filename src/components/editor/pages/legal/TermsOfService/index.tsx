@@ -30,11 +30,11 @@ export function TermsOfService() {
   }[pageLanguage];
 
   const lastUpdated = {
-    en: 'Last Updated: February 8, 2026',
-    ja: '最終更新日: 2026年2月8日',
-    ko: '최종 업데이트: 2026년 2월 8일',
-    'zh-CN': '最后更新: 2026年2月8日',
-    'zh-TW': '最後更新: 2026年2月8日',
+    en: 'Last Updated: December 19, 2026',
+    ja: '最終更新日: 2026年12月19日',
+    ko: '최종 업데이트: 2026년 12월 19일',
+    'zh-CN': '最后更新: 2026年12月19日',
+    'zh-TW': '最後更新: 2026年12月19日',
   }[pageLanguage];
 
   return (

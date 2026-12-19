@@ -234,7 +234,7 @@ export function ChineseTraditionalContent({ setSelectedImage }: ContentProps) {
       <Section title="聯絡我們">
         <p>
           如有任何問題，請透過我們的{' '}
-          <Link to="/contact" className="text-blue-600 hover:underline mx-1">
+          <Link to="/imagine/contact" className="text-blue-600 hover:underline mx-1">
             聯絡頁面
           </Link>
           與我們聯絡。

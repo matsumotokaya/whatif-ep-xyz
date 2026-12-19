@@ -180,13 +180,13 @@ export function Footer() {
               </Link>
             </div>
             <div className="flex flex-col items-center gap-4 md:items-start">
-              <Link href="/imagine/legal/privacy" className="text-sm text-muted transition-colors hover:text-foreground">
+              <Link href="/legal/privacy" className="text-sm text-muted transition-colors hover:text-foreground">
                 {t.privacyPolicy}
               </Link>
-              <Link href="/imagine/legal/terms" className="text-sm text-muted transition-colors hover:text-foreground">
+              <Link href="/legal/terms" className="text-sm text-muted transition-colors hover:text-foreground">
                 {t.termsOfService}
               </Link>
-              <Link href="/imagine/legal/security" className="text-sm text-muted transition-colors hover:text-foreground">
+              <Link href="/legal/security" className="text-sm text-muted transition-colors hover:text-foreground">
                 {t.securityPolicy}
               </Link>
             </div>
@@ -197,7 +197,7 @@ export function Footer() {
           <div className="flex items-center gap-4">
             <LanguageSwitcher dropUp />
             <Link
-              href="/imagine/legal/specified-commercial-transactions-act"
+              href="/legal/specified-commercial-transactions-act"
               className="text-xs text-muted transition-colors hover:text-foreground"
             >
               {t.legalInfo}

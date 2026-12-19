@@ -12,10 +12,10 @@
 // - makes each card's CTA reflect the signed-in user's actual plan instead
 //   of always showing a generic "start" action
 //
-// Checkout/portal calls hit the same Next.js API routes directly (no editor
-// utils import), same pattern as /account's ManageSubscriptionButton.
-
-import { useMemo, useState } from 'react';
+import { CheckoutPolicies } from '@/components/CheckoutPolicies';
+import { finishCheckout } from '@/lib/checkout-events';
+import { createCheckoutSessionUrl } from '@/components/editor/utils/subscription';
+import { useEffect, useMemo, useState } from 'react';
 import { useRouter, usePathname, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { useAuth } from '@/context/AuthContext';
@@ -334,7 +334,12 @@ export default function PlansPageClient() {
     () => resolveReturnTarget(searchParams.get('return_to')),
     [searchParams]
   );
-  const search = searchParams.toString();
+  useEffect(() => {
+    if (searchParams.get('checkout') === 'cancel') finishCheckout('premium', 'cancel');
+  }, [searchParams]);
+  const clean = new URLSearchParams(searchParams);
+  clean.delete('checkout');
+  const search = clean.toString();
   const currentPath = `${pathname}${search ? `?${search}` : ''}`;
   const isPremium = profile?.subscription_tier === 'premium';
 
@@ -350,14 +355,7 @@ export default function PlansPageClient() {
       const successPath = returnTarget
         ? `/success?return_to=${encodeURIComponent(returnTarget)}`
         : '/success';
-      const res = await fetch('/api/subscription/checkout', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ successPath, cancelPath: currentPath }),
-      });
-      const data = (await res.json().catch(() => null)) as { url?: string } | null;
-      if (!res.ok || !data?.url) throw new Error('checkout_session_failed');
-      window.location.href = data.url;
+      window.location.href = await createCheckoutSessionUrl({ successPath, cancelPath: currentPath });
     } catch (err) {
       console.error('Failed to start upgrade checkout:', err);
       setError(t.errorMessage);
@@ -472,6 +470,7 @@ export default function PlansPageClient() {
             badgeLabel={isPremium ? t.premiumCurrentBadge : null}
             highlighted
             features={t.premiumFeatures}
+            secondaryAction={<CheckoutPolicies />}
             action={
               <button
                 type="button"

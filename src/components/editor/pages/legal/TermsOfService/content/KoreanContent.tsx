@@ -6,7 +6,7 @@ export function KoreanContent() {
     <>
       <Section title="제1조 (적용)">
         <p>
-          본 약관은 마츠모토 카야(이하 &quot;운영자&quot;)가 제공하는 WHATIF 디자인 편집 기능(이하 &quot;본 서비스&quot;)의 이용 조건을 정합니다.
+          본 약관은 마츠모토 카야(이하 &quot;운영자&quot;)가 제공하는 WHATIF 갤러리, 상점, 디자인 편집 기능 및 Premium(이하 &quot;본 서비스&quot;)의 이용 조건을 정합니다.
           사용자는 본 서비스를 이용함으로써 본 약관에 동의한 것으로 간주됩니다.
         </p>
       </Section>
@@ -30,7 +30,7 @@ export function KoreanContent() {
 
       <Section title="제3조 (계정 등록)">
         <ol className="list-decimal list-inside space-y-2 text-gray-700">
-          <li>본 서비스 이용에는 Google 계정을 통한 인증이 필요합니다.</li>
+          <li>배경화면은 비회원으로 구매할 수 있습니다. Premium 가입에는 계정이 필요합니다.</li>
           <li>사용자는 등록 정보를 정확하고 최신 상태로 유지할 책임이 있습니다.</li>
           <li>계정 정보 관리 책임은 사용자에게 있으며, 제3자의 부정 사용이 있더라도 운영자는 일체의 책임을 지지 않습니다.</li>
           <li>1명의 사용자가 여러 계정을 생성하는 것을 금지합니다.</li>
@@ -45,6 +45,13 @@ export function KoreanContent() {
           <li>해지 후에도 현재 청구 기간이 종료될 때까지 서비스를 이용할 수 있습니다.</li>
           <li>원칙적으로 환불은 제공하지 않으나, 시스템 장애 등의 경우에는 개별적으로 대응합니다.</li>
         </ol>
+      </Section>
+
+      <Section title="배경화면 단건 구매">
+        <p>배경화면은 디자인당 미화 1달러이며 구매 시 한 번만 결제됩니다. 자동 갱신되지 않습니다.</p>
+        <p>결제 확인 후 구매 완료 페이지나 이메일 링크에서 다운로드할 수 있습니다.</p>
+        <p>디지털 상품은 단순 변심으로 인한 반품이나 환불이 원칙적으로 불가합니다. 중복 결제나 다운로드 문제는 구매일과 상품명을 적어 contact@whatif-ep.xyz 로 문의하세요. 법적 권리는 제한되지 않습니다.</p>
+        <Link to="/legal/specified-commercial-transactions-act#refunds" className="underline">판매 및 환불 조건</Link>
       </Section>
 
       <Section title="제5조 (금지 사항)">

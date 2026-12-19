@@ -6,7 +6,7 @@ export function JapaneseContent() {
     <>
       <Section title="第1条(適用)">
         <p>
-          本規約は、松本夏弥(以下「運営者」)が提供するWHATIFのデザイン編集機能(以下「本サービス」)の利用条件を定めるものです。
+          本規約は、松本夏弥(以下「運営者」)が提供するWHATIFのギャラリー、ショップ、デザイン編集機能、Premium(以下「本サービス」)の利用条件を定めるものです。
           ユーザーは、本サービスを利用することにより、本規約に同意したものとみなされます。
         </p>
       </Section>
@@ -30,7 +30,7 @@ export function JapaneseContent() {
 
       <Section title="第3条(アカウント登録)">
         <ol className="list-decimal list-inside space-y-2 text-gray-700">
-          <li>本サービスの利用には、Google アカウントによる認証が必要です。</li>
+          <li>壁紙はログインせず購入できます。Premiumの契約にはアカウントが必要です。</li>
           <li>ユーザーは、登録情報を正確かつ最新の状態に保つ責任を負います。</li>
           <li>アカウント情報の管理責任はユーザーにあり、第三者による不正利用があった場合でも、運営者は一切の責任を負いません。</li>
           <li>1人のユーザーが複数のアカウントを作成することを禁止します。</li>
@@ -45,6 +45,13 @@ export function JapaneseContent() {
           <li>解約後も、現在の請求期間が終了するまでサービスを利用できます。</li>
           <li>原則として返金には応じませんが、システム障害等の場合は個別に対応します。</li>
         </ol>
+      </Section>
+
+      <Section title="壁紙の単品購入">
+        <p>壁紙は1デザインにつき1米ドルの買い切りです。購入時に決済し、自動更新はありません。</p>
+        <p>決済確認後、購入完了画面またはメールのリンクからダウンロードできます。</p>
+        <p>デジタル商品のため、お客様都合の返品・返金は原則できません。二重請求やダウンロードの不具合は購入日と商品名を添えて contact@whatif-ep.xyz までご連絡ください。法令上の権利は制限されません。</p>
+        <Link to="/legal/specified-commercial-transactions-act#refunds" className="underline">販売条件・返金について</Link>
       </Section>
 
       <Section title="第5条(禁止事項)">

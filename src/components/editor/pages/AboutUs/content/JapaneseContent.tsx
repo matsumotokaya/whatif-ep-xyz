@@ -329,7 +329,7 @@ export function JapaneseContent({ setSelectedImage }: ContentProps) {
           {'\u304A\u6C17\u8EFD\u306B\u304A\u554F\u3044\u5408\u308F\u305B\u304F\u3060\u3055\u3044'}
         </p>
         <Link
-          to="/contact"
+          to="/imagine/contact"
           className="inline-flex items-center gap-2 px-6 py-3 bg-white text-purple-600 rounded-full font-semibold hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200"
         >
           {'\u304A\u554F\u3044\u5408\u308F\u305B'}

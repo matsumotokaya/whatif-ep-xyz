@@ -78,3 +78,10 @@ customer's current subscriptions from Stripe before updating the profile.
   idempotency window.
 
 Never ask a buyer to pay again while a paid Checkout Session is unreconciled.
+
+## WHATIF Checkout (P01–P06)
+
+- /legal/terms, /legal/privacy, /legal/security and /legal/specified-commercial-transactions-act are canonical. Refunds use the #refunds anchor. Keep redirects from /imagine/legal and the legacy app host. The shared account's existing business URLs and branding remain untouched.
+- Shop and Premium each use a separate payment method configuration in both live and sandbox. See src/lib/whatif-checkout.ts. Never switch the shared Default for a WHATIF rollout. Keep delayed methods disabled pending separate fulfillment tests. Wallet visibility depends on customer and device eligibility. Sandbox has an older monthly price. Verify the selected price before testing.
+- Compare [GA4 returns](wallpaper-shop.md) against Stripe. The purchase transaction ID is an independent browser nonce, not a Stripe lookup key. Browser returns can be missed. After rollout, run `node --env-file=.env.local scripts/whatif-checkout-report.mjs 7` for the last seven days in Sandbox. In a trusted live environment with STRIPE_SECRET_KEY already set, omit --env-file. Only Checkout sessions tagged whatif_product by the new code are counted. Open and expired sessions are distinct. A retry can create multiple sessions for one customer. Paid counts exclude renewals and do not subtract refunds.
+- Roll back the checkout code to 379bd83 if needed. Keep legal paths available to existing Checkout links. Dedicated configurations have no effect on callers that omit their IDs. The previous Premium product name was WHATIF / IMAGINE Premium.

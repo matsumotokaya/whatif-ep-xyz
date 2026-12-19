@@ -26,7 +26,7 @@ export const guide: Record<Language, Guide> = {
     create: "テンプレートで作る",
     pack: "好きな絵を、毎日の壁紙に。",
     checkout:
-      "ロゴやクレジットのない高画質な壁紙を、絵柄ごとに1米ドルで購入できます。画像を選んで収録サイズを確認し、カードでお支払いください。登録不要の買い切りで、ダウンロードリンクはメールで届きます。",
+      "ロゴやクレジットのない高画質な壁紙を、絵柄ごとに1米ドルで購入できます。画像を選んで収録サイズを確認し、Stripeでお支払いください。登録不要の買い切りで、ダウンロードリンクはメールで届きます。",
     browse: "ショップを見る",
     design: "好きな絵に、自分の言葉を。",
     example: "テンプレートの文字を自分の名前に変えると、オリジナルの待ち受けが作れます。SNSのヘッダーやアイコン、動画のサムネイルもブラウザで編集できます。",
@@ -50,7 +50,7 @@ export const guide: Record<Language, Guide> = {
     create: "Use a template",
     pack: "Take your favorite art to your phone or desktop.",
     checkout:
-      "Each high-resolution, logo-free design costs US$1. Select a pack to check the sizes, then pay by card. It’s a one-time purchase with no account required. Your download link arrives by email.",
+      "Each high-resolution, logo-free design costs US$1. Select a pack to check the sizes, then pay via Stripe. It’s a one-time purchase with no account required. Your download link arrives by email.",
     browse: "Browse the shop",
     design: "Your words on the art you love.",
     example: "Replace the title on a template with your name to create a lock screen. You can also design a social header, profile icon or video thumbnail in your browser.",
@@ -74,7 +74,7 @@ export const guide: Record<Language, Guide> = {
     create: "用模板创作",
     pack: "让喜欢的作品出现在手机和电脑上。",
     checkout:
-      "每款高清无标志壁纸只需 1 美元。选择作品查看尺寸，刷卡付款后，下载链接会发送到你的邮箱。一次性购买，无需注册。",
+      "每款高清无标志壁纸只需 1 美元。选择作品查看尺寸，付款后，下载链接会发送到你的邮箱。一次性购买，无需注册。",
     browse: "浏览商店",
     design: "喜欢的插画，配上你的文字。",
     example: "把模板中的标题换成自己的名字，就能做出专属锁屏。还可以在浏览器中设计社交平台横幅、头像和视频缩略图。",
@@ -94,7 +94,7 @@ export const guide: Record<Language, Guide> = {
     create: "用範本創作",
     pack: "讓喜愛的作品出現在手機和電腦上。",
     checkout:
-      "每款高畫質無標誌桌布只需 1 美元。選擇作品查看尺寸，刷卡付款後，下載連結會寄到你的信箱。一次買斷，無需註冊。",
+      "每款高畫質無標誌桌布只需 1 美元。選擇作品查看尺寸，付款後，下載連結會寄到你的信箱。一次買斷，無需註冊。",
     browse: "瀏覽商店",
     design: "喜歡的插畫，配上你的文字。",
     example: "把範本的標題換成自己的名字，就能做出專屬鎖定畫面。也可以在瀏覽器中設計社群封面、頭像和影片縮圖。",
@@ -114,7 +114,7 @@ export const guide: Record<Language, Guide> = {
     create: "템플릿으로 만들기",
     pack: "좋아하는 작품을 휴대폰과 PC 화면에.",
     checkout:
-      "로고 없는 고화질 배경화면 한 디자인을 미화 1달러에 구매할 수 있습니다. 원하는 작품의 크기를 확인하고 카드로 결제하면 이메일로 다운로드 링크가 도착합니다. 가입 없이 한 번만 결제합니다.",
+      "로고 없는 고화질 배경화면 한 디자인을 미화 1달러에 구매할 수 있습니다. 원하는 작품의 크기를 확인하고 결제하면 이메일로 다운로드 링크가 도착합니다. 가입 없이 한 번만 결제합니다.",
     browse: "스토어 보기",
     design: "좋아하는 그림에 나만의 문구를.",
     example: "템플릿에 내 이름을 넣어 나만의 잠금 화면을 만들어 보세요. 브라우저에서 SNS 헤더, 아이콘, 영상 썸네일도 디자인할 수 있습니다.",

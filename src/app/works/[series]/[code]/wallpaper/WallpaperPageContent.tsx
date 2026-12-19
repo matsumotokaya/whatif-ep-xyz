@@ -2,6 +2,8 @@
 
 import { ShopBar, HowTo, ProductCard, Save, type Product } from "@/app/shop/Shop";
 import { shopCopy } from "@/components/shopCopy";
+import { finishCheckout } from "@/lib/checkout-events";
+import { CheckoutPolicies } from "@/components/CheckoutPolicies";
 import { shopEvent } from "@/components/shopEvents";
 import { useEffect, useRef } from "react";
 import { FiLock } from "react-icons/fi";
@@ -165,6 +167,11 @@ export default function WallpaperPageContent({
       shopEvent("view_item", series, code, variantNumber);
     }
   }, [series, code, variantNumber, entitled, id]);
+  useEffect(() => {
+    if (justPurchased) finishCheckout(id, hasPurchased ? "paid" : "unconfirmed");
+    else if (new URLSearchParams(location.search).get("checkout") === "cancel")
+      finishCheckout(id, "cancel");
+  }, [justPurchased, hasPurchased, id]);
   const offer = offers[lang];
   const sizeGroups = buildSizeGroups(pack.wallpapers, copy);
 
@@ -258,6 +265,7 @@ export default function WallpaperPageContent({
                   <FiLock />
                   {t.secure}
                 </p>
+                <CheckoutPolicies />
                 {!isLoggedIn && (
                   <p className="mt-3 text-center text-xs text-muted">
                     {copy.alreadyMember}{" "}

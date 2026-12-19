@@ -13,7 +13,7 @@ export function ChineseTraditionalContent() {
   return (
     <>
       <Section title="服務名稱">
-        <p>WHATIF - 設計製作輔助工具</p>
+        <p>WHATIF 藝廊、商店、設計編輯及 Premium 服務</p>
       </Section>
 
       <Section title="聯絡方式">
@@ -28,7 +28,8 @@ export function ChineseTraditionalContent() {
       </Section>
 
       <Section title="銷售價格">
-        <p>月費 $3.00 (美元)</p>
+        <p>每款桌布 1 美元，購買時一次付清，不自動續費。</p>
+        <p>Premium 每月 3 美元。</p>
         <p className="text-sm text-gray-600 mt-1">
           ※價格含稅。日圓換算金額因匯率而變動。
         </p>
@@ -39,26 +40,24 @@ export function ChineseTraditionalContent() {
       </Section>
 
       <Section title="其他費用">
-        <p>除上述月費外，無其他費用。</p>
+        <p>發卡機構可能收取換匯手續費。</p>
       </Section>
 
       <Section title="付款方式">
-        <p>信用卡付款</p>
-        <p className="text-sm text-gray-600 mt-1">
-          支援的卡: Visa, Mastercard, American Express, JCB等
-        </p>
+        <p>透過 Stripe 使用信用卡付款。支援的環境下還可使用 Apple Pay、Google Pay 和 Link。</p>
       </Section>
 
       <Section title="付款時期">
-        <p>訂閱註冊時進行首次付款，之後每月自動續訂。</p>
+        <p>桌布在購買時一次付清。Premium 在訂閱時首次扣款，此後按月自動續費。</p>
       </Section>
 
       <Section title="服務提供時期">
         <p>付款完成後可立即使用。</p>
+        <p>確認付款後，可從購買成功頁面或電子郵件連結下載。</p>
       </Section>
 
       <Section title="退貨條款">
-        <p>本服務為數位內容，原則上不予退款。</p>
+        <p id="refunds" className="scroll-mt-24">數位商品原則上不接受因個人因素提出的退換或退款。如遇重複扣款或下載問題，請將購買日期及商品名稱寄至 contact@whatif-ep.xyz。您的法定權利不受影響。</p>
         <p className="mt-2">
           但是，以下情況將考慮退款:
         </p>

@@ -10,6 +10,7 @@
 //   after checkout. This replaces the react-query `profiles` invalidation the
 //   IMAGINE original relied on.
 
+import { finishCheckout } from "@/lib/checkout-events";
 import { useEffect, useRef, useState } from 'react';
 import { useSearchParams } from '@/components/editor/lib/router';
 import { useTranslation } from 'react-i18next';
@@ -71,7 +72,10 @@ export const PaymentSuccess = () => {
           });
           const payload = await response.json().catch(() => null);
           if (response.ok && payload?.tier === 'premium') {
-            if (active) setPhase('success');
+            if (active) {
+              finishCheckout('premium', 'paid');
+              setPhase('success');
+            }
             return;
           }
           if (response.status !== 202) {
@@ -82,7 +86,10 @@ export const PaymentSuccess = () => {
         }
         await new Promise((resolve) => window.setTimeout(resolve, 1_000));
       }
-      if (active) setPhase('error');
+      if (active) {
+        finishCheckout('premium', 'unconfirmed');
+        setPhase('error');
+      }
     };
     void confirm();
 

@@ -13,7 +13,7 @@ export function EnglishContent() {
   return (
     <>
       <Section title="Service Name">
-        <p>WHATIF - Design Creation Assistant Tool</p>
+        <p>WHATIF gallery, shop, design editor and Premium service</p>
       </Section>
 
       <Section title="Contact">
@@ -28,7 +28,8 @@ export function EnglishContent() {
       </Section>
 
       <Section title="Price">
-        <p>$3.00 USD per month</p>
+        <p>Each wallpaper design costs US$1, charged once at checkout. It does not renew.</p>
+        <p>Premium costs US$3 per month.</p>
         <p className="text-sm text-gray-600 mt-1">
           ※Prices include applicable taxes. JPY equivalent may vary based on exchange rates.
         </p>
@@ -39,26 +40,24 @@ export function EnglishContent() {
       </Section>
 
       <Section title="Other Fees">
-        <p>No fees other than the monthly subscription fee.</p>
+        <p>Your card issuer may charge currency conversion fees.</p>
       </Section>
 
       <Section title="Payment Method">
-        <p>Credit Card</p>
-        <p className="text-sm text-gray-600 mt-1">
-          Accepted cards: Visa, Mastercard, American Express, JCB, etc.
-        </p>
+        <p>Card payments via Stripe. Apple Pay, Google Pay and Link are available where supported.</p>
       </Section>
 
       <Section title="Payment Timing">
-        <p>Initial payment is charged upon subscription registration, then automatically renewed monthly.</p>
+        <p>Wallpapers are charged once at purchase. Premium is charged at signup and renews monthly.</p>
       </Section>
 
       <Section title="Service Delivery">
         <p>Service is available immediately after payment completion.</p>
+        <p>Download your files from the confirmation page or the emailed link once payment is confirmed.</p>
       </Section>
 
       <Section title="Return Policy">
-        <p>As this is a digital service, refunds are generally not provided.</p>
+        <p id="refunds" className="scroll-mt-24">Digital purchases are generally non-refundable for changes of mind. For duplicate charges or download issues, email contact@whatif-ep.xyz with the purchase date and item name. Your statutory rights are unaffected.</p>
         <p className="mt-2">
           However, refunds may be considered in the following cases:
         </p>

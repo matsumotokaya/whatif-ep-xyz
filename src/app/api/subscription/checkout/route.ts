@@ -1,3 +1,4 @@
+import { whatifCheckout } from "@/lib/whatif-checkout";
 import { NextRequest, NextResponse } from "next/server";
 import { getAccountData } from "@/lib/account/membership";
 import { safeLocalUrl } from "@/lib/safe-return-url";
@@ -84,18 +85,18 @@ export async function POST(request: NextRequest) {
   const successUrl = safeLocalUrl(origin, body.successPath, "/success");
   const cancelUrl = safeLocalUrl(origin, body.cancelPath, "/plans");
 
+  cancelUrl.searchParams.set("checkout", "cancel");
   const session = await stripe.checkout.sessions.create(
     {
       mode: "subscription",
-      branding_settings: { display_name: "WHATIF" },
-      payment_method_types: ["card"],
+      ...whatifCheckout("premium"),
       line_items: [{ price: priceId, quantity: 1 }],
       success_url: stripeCheckoutSuccessUrl(successUrl),
       cancel_url: cancelUrl.toString(),
       client_reference_id: account.user.id,
       customer: customerId ?? undefined,
       customer_email: customerId ? undefined : account.user.email,
-      metadata: { user_id: account.user.id },
+      metadata: { user_id: account.user.id, whatif_product: "premium" },
       subscription_data: { metadata: { user_id: account.user.id } },
     },
     {

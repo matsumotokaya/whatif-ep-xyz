@@ -13,7 +13,7 @@ export function JapaneseContent() {
   return (
     <>
       <Section title="サービス名">
-        <p>WHATIF - デザイン制作アシスタントツール</p>
+        <p>WHATIFのギャラリー、ショップ、デザイン編集機能、Premium</p>
       </Section>
 
       <Section title="連絡先">
@@ -28,7 +28,8 @@ export function JapaneseContent() {
       </Section>
 
       <Section title="販売価格">
-        <p>月額 $3.00（米ドル）</p>
+        <p>壁紙は1デザインにつき1米ドルの買い切りです。購入時に決済し、自動更新はありません。</p>
+        <p>Premiumは月額3米ドルです。</p>
         <p className="text-sm text-gray-600 mt-1">
           ※価格は税込みです。為替レートにより日本円換算額は変動します。
         </p>
@@ -39,26 +40,24 @@ export function JapaneseContent() {
       </Section>
 
       <Section title="その他の費用">
-        <p>上記の月額料金以外に費用はかかりません。</p>
+        <p>カード発行会社の為替手数料等がかかる場合があります。</p>
       </Section>
 
       <Section title="支払い方法">
-        <p>クレジットカード決済</p>
-        <p className="text-sm text-gray-600 mt-1">
-          対応カード: Visa, Mastercard, American Express, JCB等
-        </p>
+        <p>Stripeでのカード決済。対応環境ではApple Pay、Google Pay、Linkも利用できます。</p>
       </Section>
 
       <Section title="支払い時期">
-        <p>サブスクリプション登録時に初回決済が行われ、以降は毎月自動更新されます。</p>
+        <p>壁紙は購入時に一括決済します。Premiumは登録時と以降毎月の更新時に課金されます。</p>
       </Section>
 
       <Section title="サービス提供時期">
         <p>決済完了後、即時ご利用いただけます。</p>
+        <p>決済確認後、購入完了画面またはメールのリンクからダウンロードできます。</p>
       </Section>
 
       <Section title="返品特約">
-        <p>本サービスはデジタルコンテンツのため、原則として返金には応じかねます。</p>
+        <p id="refunds" className="scroll-mt-24">デジタル商品のため、お客様都合の返品・返金は原則できません。二重請求やダウンロードの不具合は購入日と商品名を添えて contact@whatif-ep.xyz までご連絡ください。法令上の権利は制限されません。</p>
         <p className="mt-2">
           ただし、以下の場合は返金対応を検討いたします：
         </p>

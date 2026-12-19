@@ -1,7 +1,10 @@
 import { NextRequest } from "next/server";
-import { expect, test, vi } from "vitest";
+import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { POST as subscribe } from "@/app/api/subscription/checkout/route";
 import { POST } from "@/app/api/works/[series]/[code]/wallpaper/checkout/route";
+
+beforeEach(() => { vi.stubEnv("STRIPE_SECRET_KEY", "sk_test_example"); });
+afterEach(() => { vi.unstubAllEnvs(); });
 
 const create = vi.hoisted(() => vi.fn());
 vi.mock("@/lib/stripe", () => ({
@@ -35,6 +38,8 @@ test("wallpaper checkout uses a session-specific WHATIF header", async () => {
     expect(create.mock.lastCall?.[0]).toMatchObject({
       branding_settings: { display_name: "WHATIF" },
       mode: "payment",
+      cancel_url: expect.stringContaining("variant=2&checkout=cancel"),
+      payment_method_configuration: "pmc_1UoCOdLhSi3I8k5l9JdEBTwz",
       line_items: [{ price: "price_test", quantity: 1 }],
       metadata: { variant_number: "2" },
     });
@@ -51,6 +56,8 @@ test("Premium checkout shares the WHATIF header and keeps subscription billing",
   expect(response.status).toBe(200);
   expect(create.mock.lastCall?.[0]).toMatchObject({
     mode: "subscription",
+    cancel_url: expect.stringContaining("checkout=cancel"),
+    payment_method_configuration: "pmc_1UoCOeLhSi3I8k5ltse5TKu5",
     branding_settings: { display_name: "WHATIF" },
     line_items: [{ price: "price_premium", quantity: 1 }],
     subscription_data: { metadata: { user_id: "test-user" } },

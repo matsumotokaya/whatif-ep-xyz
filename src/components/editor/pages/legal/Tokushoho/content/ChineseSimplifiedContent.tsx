@@ -13,7 +13,7 @@ export function ChineseSimplifiedContent() {
   return (
     <>
       <Section title="服务名称">
-        <p>WHATIF - 设计制作辅助工具</p>
+        <p>WHATIF 画廊、商店、设计编辑及 Premium 服务</p>
       </Section>
 
       <Section title="联系方式">
@@ -28,7 +28,8 @@ export function ChineseSimplifiedContent() {
       </Section>
 
       <Section title="销售价格">
-        <p>月费 $3.00 (美元)</p>
+        <p>每款壁纸 1 美元，购买时一次付清，不自动续费。</p>
+        <p>Premium 每月 3 美元。</p>
         <p className="text-sm text-gray-600 mt-1">
           ※价格含税。日元换算金额因汇率而变动。
         </p>
@@ -39,26 +40,24 @@ export function ChineseSimplifiedContent() {
       </Section>
 
       <Section title="其他费用">
-        <p>除上述月费外，无其他费用。</p>
+        <p>发卡机构可能收取换汇手续费。</p>
       </Section>
 
       <Section title="支付方式">
-        <p>信用卡支付</p>
-        <p className="text-sm text-gray-600 mt-1">
-          支持的卡: Visa, Mastercard, American Express, JCB等
-        </p>
+        <p>通过 Stripe 使用银行卡支付。支持的环境下还可使用 Apple Pay、Google Pay 和 Link。</p>
       </Section>
 
       <Section title="支付时期">
-        <p>订阅注册时进行首次支付，之后每月自动续订。</p>
+        <p>壁纸在购买时一次付清。Premium 在订阅时首次扣款，此后按月自动续费。</p>
       </Section>
 
       <Section title="服务提供时期">
         <p>支付完成后可立即使用。</p>
+        <p>确认付款后，可从购买成功页面或邮件链接下载。</p>
       </Section>
 
       <Section title="退货条款">
-        <p>本服务为数字内容，原则上不予退款。</p>
+        <p id="refunds" className="scroll-mt-24">数字商品原则上不接受因个人原因提出的退换或退款。如遇重复扣款或下载问题，请将购买日期和商品名称发送至 contact@whatif-ep.xyz。您的法定权利不受影响。</p>
         <p className="mt-2">
           但是，以下情况将考虑退款:
         </p>

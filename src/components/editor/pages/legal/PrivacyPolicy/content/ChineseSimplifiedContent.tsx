@@ -5,9 +5,10 @@ export function ChineseSimplifiedContent() {
     <>
       <Section title="1. 简介">
         <p>
-          WHATIF 的设计编辑功能（以下简称&quot;本服务&quot;）是由Kaya Matsumoto（以下简称&quot;运营方&quot;）提供的横幅设计辅助工具。
+          WHATIF（以下简称&quot;本服务&quot;）是由Kaya Matsumoto（以下简称&quot;运营方&quot;）提供的画廊、商店与设计服务。
           本隐私政策说明本服务如何处理个人信息。
         </p>
+        <p>我们使用邮箱、订单信息和付款状态确认购买并交付商品。我们使用 Google Analytics 统计商品浏览、开始结账、取消后返回及购买完成情况。</p>
       </Section>
 
       <Section title="2. 收集的信息">
@@ -50,7 +51,7 @@ export function ChineseSimplifiedContent() {
             <strong>Stripe</strong>: 支付处理（美国）
           </li>
           <li>
-            <strong>Google</strong>: OAuth认证（美国）
+            <strong>Google</strong>: Google Analytics / OAuth认证（美国）
           </li>
           <li>
             <strong>Vercel</strong>: 托管（美国）

@@ -6,7 +6,7 @@ export function EnglishContent() {
     <>
       <Section title="Article 1 (Application)">
         <p>
-          These Terms of Service (&quot;Terms&quot;) govern the use of the WHATIF design editor (&quot;Service&quot;) provided by Kaya Matsumoto (&quot;Operator&quot;).
+          These Terms of Service (&quot;Terms&quot;) govern the use of the WHATIF gallery, shop, design editor and Premium service (&quot;Service&quot;) provided by Kaya Matsumoto (&quot;Operator&quot;).
           By using the Service, users agree to be bound by these Terms.
         </p>
       </Section>
@@ -30,7 +30,7 @@ export function EnglishContent() {
 
       <Section title="Article 3 (Account Registration)">
         <ol className="list-decimal list-inside space-y-2 text-gray-700">
-          <li>Using the Service requires authentication via Google Account.</li>
+          <li>You can buy wallpapers as a guest. Premium requires an account.</li>
           <li>Users are responsible for keeping their registration information accurate and up-to-date.</li>
           <li>Users are responsible for managing their account information. The Operator is not liable for unauthorized use by third parties.</li>
           <li>Creating multiple accounts per user is prohibited.</li>
@@ -45,6 +45,13 @@ export function EnglishContent() {
           <li>After cancellation, service access continues until the end of the current billing period.</li>
           <li>Refunds are generally not provided, except in cases of system failures or other exceptional circumstances.</li>
         </ol>
+      </Section>
+
+      <Section title="Wallpaper purchases">
+        <p>Each wallpaper design costs US$1, charged once at checkout. It does not renew.</p>
+        <p>Download your files from the confirmation page or the emailed link once payment is confirmed.</p>
+        <p>Digital purchases are generally non-refundable for changes of mind. For duplicate charges or download issues, email contact@whatif-ep.xyz with the purchase date and item name. Your statutory rights are unaffected.</p>
+        <Link to="/legal/specified-commercial-transactions-act#refunds" className="underline">Sales and refund policy</Link>
       </Section>
 
       <Section title="Article 5 (Prohibited Activities)">

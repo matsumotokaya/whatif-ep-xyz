@@ -3,7 +3,6 @@ type EventName =
   | "select_item"
   | "view_item"
   | "wallpaper_buy_click"
-  | "begin_checkout"
   | "wallpaper_checkout_error";
 export function shopEvent(
   name: EventName,

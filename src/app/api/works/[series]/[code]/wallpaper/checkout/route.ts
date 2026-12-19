@@ -1,3 +1,4 @@
+import { whatifCheckout } from "@/lib/whatif-checkout";
 import { NextRequest, NextResponse } from "next/server";
 import { canAccessClub, getClubAccess } from "@/lib/club/access";
 import { getPublishedWallpaperPack } from "@/lib/wallpaper";
@@ -67,6 +68,7 @@ export async function POST(
   // user_id is only present for signed-in buyers; its absence marks a guest
   // purchase for the webhook / success fallback.
   const metadata: Record<string, string> = {
+    whatif_product: "shop",
     wallpaper_id: wallpaperId,
     series_slug: series,
     display_code: code,
@@ -84,11 +86,7 @@ export async function POST(
     const session = await getStripe().checkout.sessions.create(
       {
         mode: "payment",
-        // Only override this Checkout header. Premium shares the Stripe account.
-        branding_settings: { display_name: "WHATIF" },
-        // Keep fulfillment synchronous until async-payment event delivery is
-        // explicitly enabled and tested in production.
-        payment_method_types: ["card"],
+        ...whatifCheckout("shop"),
         line_items: [{ price: priceId, quantity: 1 }],
         client_reference_id: access.user?.id,
         // Signed-in buyers get their email prefilled; guests type theirs in
@@ -98,7 +96,7 @@ export async function POST(
         metadata,
         payment_intent_data: { metadata },
         success_url: `${origin}/works/${series}/${code}/wallpaper?variant=${variant}&purchased=1&session_id={CHECKOUT_SESSION_ID}`,
-        cancel_url: `${origin}/works/${series}/${code}/wallpaper?variant=${variant}`,
+        cancel_url: `${origin}/works/${series}/${code}/wallpaper?variant=${variant}&checkout=cancel`,
       },
       attemptId ? { idempotencyKey: `wallpaper-checkout:${attemptId}` } : undefined
     );

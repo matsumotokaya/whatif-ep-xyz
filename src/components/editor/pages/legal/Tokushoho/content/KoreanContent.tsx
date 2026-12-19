@@ -13,7 +13,7 @@ export function KoreanContent() {
   return (
     <>
       <Section title="서비스명">
-        <p>WHATIF - 디자인 제작 어시스턴트 도구</p>
+        <p>WHATIF 갤러리, 상점, 디자인 편집 기능 및 Premium</p>
       </Section>
 
       <Section title="연락처">
@@ -28,7 +28,8 @@ export function KoreanContent() {
       </Section>
 
       <Section title="판매 가격">
-        <p>월 $3.00 (미국 달러)</p>
+        <p>배경화면은 디자인당 미화 1달러이며 구매 시 한 번만 결제됩니다. 자동 갱신되지 않습니다.</p>
+        <p>Premium은 월 미화 3달러입니다.</p>
         <p className="text-sm text-gray-600 mt-1">
           ※가격은 세금 포함입니다. 환율에 따라 일본 엔 환산액은 변동될 수 있습니다.
         </p>
@@ -39,26 +40,24 @@ export function KoreanContent() {
       </Section>
 
       <Section title="기타 비용">
-        <p>위의 월정액 외에 비용은 발생하지 않습니다.</p>
+        <p>카드사에서 환전 수수료를 부과할 수 있습니다.</p>
       </Section>
 
       <Section title="결제 방법">
-        <p>신용카드 결제</p>
-        <p className="text-sm text-gray-600 mt-1">
-          지원 카드: Visa, Mastercard, American Express, JCB 등
-        </p>
+        <p>Stripe 카드 결제. 지원 환경에서는 Apple Pay, Google Pay, Link도 이용할 수 있습니다.</p>
       </Section>
 
       <Section title="결제 시기">
-        <p>구독 등록 시 첫 결제가 이루어지며, 이후 매월 자동 갱신됩니다.</p>
+        <p>배경화면은 구매 시 한 번, Premium은 가입 시 및 매월 갱신 시 결제됩니다.</p>
       </Section>
 
       <Section title="서비스 제공 시기">
         <p>결제 완료 후 즉시 이용하실 수 있습니다.</p>
+        <p>결제 확인 후 구매 완료 페이지나 이메일 링크에서 다운로드할 수 있습니다.</p>
       </Section>
 
       <Section title="반품 특약">
-        <p>본 서비스는 디지털 콘텐츠이므로 원칙적으로 환불에 응하지 않습니다.</p>
+        <p id="refunds" className="scroll-mt-24">디지털 상품은 단순 변심으로 인한 반품이나 환불이 원칙적으로 불가합니다. 중복 결제나 다운로드 문제는 구매일과 상품명을 적어 contact@whatif-ep.xyz 로 문의하세요. 법적 권리는 제한되지 않습니다.</p>
         <p className="mt-2">
           단, 다음의 경우 환불 대응을 검토합니다:
         </p>

@@ -3,15 +3,15 @@ import { Suspense } from "react";
 import { ImaginePublicPagesApp } from "@/components/editor/ImaginePublicPagesApp";
 
 export const metadata: Metadata = {
-  title: "WHATIF Privacy Policy",
-  description: "WHATIF privacy policy.",
-  alternates: { canonical: "/imagine/legal/privacy" },
+  title: "WHATIF Terms of Service",
+  description: "WHATIF terms of service.",
+  alternates: { canonical: "/legal/terms" },
 };
 
-export default function ImaginePrivacyPage() {
+export default function ImagineTermsPage() {
   return (
     <Suspense fallback={null}>
-      <ImaginePublicPagesApp page="privacy" />
+      <ImaginePublicPagesApp page="terms" />
     </Suspense>
   );
 }

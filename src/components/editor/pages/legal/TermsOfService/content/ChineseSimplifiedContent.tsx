@@ -6,7 +6,7 @@ export function ChineseSimplifiedContent() {
     <>
       <Section title="第1条 (适用)">
         <p>
-          本条款规定了松本夏弥(以下简称&quot;运营者&quot;)提供的WHATIF 的设计编辑功能(以下简称&quot;本服务&quot;)的使用条件。
+          本条款规定了松本夏弥(以下简称&quot;运营者&quot;)提供的WHATIF 画廊、商店、设计编辑及 Premium 服务(以下简称&quot;本服务&quot;)的使用条件。
           用户通过使用本服务即表示同意本条款。
         </p>
       </Section>
@@ -30,7 +30,7 @@ export function ChineseSimplifiedContent() {
 
       <Section title="第3条 (账户注册)">
         <ol className="list-decimal list-inside space-y-2 text-gray-700">
-          <li>使用本服务需要通过Google账户进行身份验证。</li>
+          <li>购买壁纸无需登录。订阅 Premium 需要账户。</li>
           <li>用户有责任保持注册信息的准确性和最新状态。</li>
           <li>账户信息的管理责任在于用户,即使发生第三方未经授权使用的情况,运营者也不承担任何责任。</li>
           <li>禁止一个用户创建多个账户。</li>
@@ -45,6 +45,13 @@ export function ChineseSimplifiedContent() {
           <li>取消后,用户可以继续使用服务直到当前计费周期结束。</li>
           <li>原则上不提供退款,但在系统故障等情况下会单独处理。</li>
         </ol>
+      </Section>
+
+      <Section title="单次购买壁纸">
+        <p>每款壁纸 1 美元，购买时一次付清，不自动续费。</p>
+        <p>确认付款后，可从购买成功页面或邮件链接下载。</p>
+        <p>数字商品原则上不接受因个人原因提出的退换或退款。如遇重复扣款或下载问题，请将购买日期和商品名称发送至 contact@whatif-ep.xyz。您的法定权利不受影响。</p>
+        <Link to="/legal/specified-commercial-transactions-act#refunds" className="underline">销售与退款条款</Link>
       </Section>
 
       <Section title="第5条 (禁止事项)">

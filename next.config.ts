@@ -46,14 +46,26 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      // M5 host-level cutover: once app.whatif-ep.xyz still points at this
-      // deployment, redirect every legacy request to the gallery top.
-      // The product decision is to prioritize a fast retirement of the legacy
-      // IMAGINE app over deep-link preservation because usage is negligible.
-      //
-      // Use an explicit 301 because the cutover requirement is permanent host
-      // canonicalization for legacy GET deep links. Next's `permanent: true`
-      // emits 308 by default, which is not what ops wants here.
+      // Preserve shared Stripe links before the retired editor host catch-all.
+      ...["/legal", "/imagine/legal"].map((base) => ({
+        source: base + "/:slug(terms|privacy|security|specified-commercial-transactions-act)",
+        has: [{ type: "host" as const, value: "app\\.whatif-ep\\.xyz" }],
+        destination: "https://whatif-ep.xyz/legal/:slug",
+        permanent: true,
+      })),
+      {
+        source: "/imagine/legal/:slug(terms|privacy|security|specified-commercial-transactions-act)",
+        destination: "/legal/:slug",
+        permanent: true,
+      },
+      {
+        source: "/contact",
+        has: [{ type: "host", value: "app\\.whatif-ep\\.xyz" }],
+        destination: "https://whatif-ep.xyz/imagine/contact",
+        permanent: true,
+      },
+      { source: "/contact", destination: "/imagine/contact", permanent: true },
+      // Remaining legacy host traffic goes to the gallery.
       {
         source: "/:path*",
         has: [

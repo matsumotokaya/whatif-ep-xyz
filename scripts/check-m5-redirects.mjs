@@ -8,6 +8,11 @@ const CANONICAL_ORIGIN = process.env.M5_CANONICAL_ORIGIN ?? "https://whatif-ep.x
 const REQUEST_BASE = process.env.M5_REQUEST_BASE ?? null;
 
 const cases = [
+  ...["terms", "privacy", "security", "specified-commercial-transactions-act"].map(slug => ({
+    name: "legal " + slug,
+    path: "/legal/" + slug,
+    expected: [{ status: 308, location: `${CANONICAL_ORIGIN}/legal/${slug}` }],
+  })),
   {
     name: "banner query",
     path: "/banner?template=test-template",

@@ -234,7 +234,7 @@ export function KoreanContent({ setSelectedImage }: ContentProps) {
       <Section title="문의하기">
         <p>
           궁금한 점이 있으시면{' '}
-          <Link to="/contact" className="text-blue-600 hover:underline mx-1">
+          <Link to="/imagine/contact" className="text-blue-600 hover:underline mx-1">
             문의 페이지
           </Link>
           에서 연락 주시기 바랍니다.

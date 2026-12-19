@@ -109,7 +109,7 @@ export function ChineseTraditionalContent() {
       <Section title="9. 聯絡我們">
         <p>
           有關安全的問題或報告，請透過
-          <Link to="/contact" className="text-blue-600 hover:underline mx-1">
+          <Link to="/imagine/contact" className="text-blue-600 hover:underline mx-1">
             聯絡頁面
           </Link>
           或 contact@whatif-ep.xyz 與我們聯絡。

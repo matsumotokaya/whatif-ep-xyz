@@ -5,9 +5,10 @@ export function JapaneseContent() {
     <>
       <Section title="1. はじめに">
         <p>
-          WHATIFのデザイン編集機能（以下「当サービス」）は、松本夏弥（以下「運営者」）が提供するバナーデザインアシスタントツールです。
+          WHATIF（以下「当サービス」）は、松本夏弥（以下「運営者」）が提供するギャラリー、ショップ、デザイン編集のサービスです。
           本プライバシーポリシーは、当サービスにおける個人情報の取扱いについて説明するものです。
         </p>
+        <p>WHATIFでは、購入確認と商品のお届けにメールアドレス、注文内容、決済状況を利用します。Google Analyticsで商品閲覧、決済開始、キャンセル後の復帰、購入完了を計測します。</p>
       </Section>
 
       <Section title="2. 収集する情報">
@@ -50,7 +51,7 @@ export function JapaneseContent() {
             <strong>Stripe</strong>: 決済処理（米国）
           </li>
           <li>
-            <strong>Google</strong>: OAuth認証（米国）
+            <strong>Google</strong>: Google Analytics / OAuth認証（米国）
           </li>
           <li>
             <strong>Vercel</strong>: ホスティング（米国）

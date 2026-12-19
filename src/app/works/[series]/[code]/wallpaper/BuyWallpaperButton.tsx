@@ -1,5 +1,6 @@
 "use client";
 
+import { beginCheckout } from "@/lib/checkout-events";
 import { shopEvent } from "@/components/shopEvents";
 import { useEffect, useRef, useState } from "react";
 import { useLanguage, type Language } from "@/context/LanguageContext";
@@ -88,7 +89,7 @@ export default function BuyWallpaperButton({ series, code, variant }: BuyWallpap
       }
 
       if (response.ok && data.url) {
-        shopEvent("begin_checkout", series, code, variant);
+        beginCheckout(`${series}-${code}-${variant}`);
         window.location.href = data.url;
         return;
       }

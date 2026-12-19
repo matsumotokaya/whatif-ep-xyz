@@ -1,3 +1,6 @@
+import { beginCheckout } from '@/lib/checkout-events';
+import { sendEvent } from '@/lib/interaction-events';
+
 export interface SubscriptionPortalErrorDetails {
   code: string;
   errorId?: string;
@@ -85,19 +88,22 @@ export interface CheckoutSessionOptions {
 export async function createCheckoutSessionUrl(
   options: CheckoutSessionOptions = {},
 ) {
-  const response = await fetch('/api/subscription/checkout', {
-    method: 'POST',
-    credentials: 'same-origin',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(options),
-  });
-  const data = await response.json().catch(() => null);
-
-  if (!response.ok || !data?.url) {
-    throw new Error('checkout_session_failed');
+  sendEvent('premium_checkout_click');
+  try {
+    const response = await fetch('/api/subscription/checkout', {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(options),
+    });
+    const data = await response.json().catch(() => null);
+    if (!response.ok || !data?.url) throw new Error('checkout_session_failed');
+    beginCheckout('premium');
+    return data.url as string;
+  } catch (error) {
+    sendEvent('premium_checkout_error');
+    throw error;
   }
-
-  return data.url as string;
 }
 
 export async function createPortalSessionUrl(returnPath = '/account') {

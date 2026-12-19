@@ -110,7 +110,7 @@ export function KoreanContent() {
       <Section title="9. 문의하기">
         <p>
           보안 관련 질문이나 신고는
-          <Link to="/contact" className="text-blue-600 hover:underline mx-1">
+          <Link to="/imagine/contact" className="text-blue-600 hover:underline mx-1">
             문의 페이지
           </Link>
           또는 contact@whatif-ep.xyz로 연락해 주세요.

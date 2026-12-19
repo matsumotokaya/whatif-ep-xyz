@@ -109,7 +109,7 @@ export function ChineseSimplifiedContent() {
       <Section title="9. 联系我们">
         <p>
           有关安全的问题或报告，请通过
-          <Link to="/contact" className="text-blue-600 hover:underline mx-1">
+          <Link to="/imagine/contact" className="text-blue-600 hover:underline mx-1">
             联系页面
           </Link>
           或 contact@whatif-ep.xyz 与我们联系。

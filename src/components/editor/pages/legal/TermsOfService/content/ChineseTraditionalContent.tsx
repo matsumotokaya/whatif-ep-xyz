@@ -6,7 +6,7 @@ export function ChineseTraditionalContent() {
     <>
       <Section title="第1條 (適用)">
         <p>
-          本條款規定了松本夏彌(以下簡稱「運營者」)提供的WHATIF 的設計編輯功能(以下簡稱「本服務」)的使用條件。
+          本條款規定了松本夏彌(以下簡稱「運營者」)提供的WHATIF 藝廊、商店、設計編輯及 Premium 服務(以下簡稱「本服務」)的使用條件。
           使用者透過使用本服務即表示同意本條款。
         </p>
       </Section>
@@ -30,7 +30,7 @@ export function ChineseTraditionalContent() {
 
       <Section title="第3條 (帳戶註冊)">
         <ol className="list-decimal list-inside space-y-2 text-gray-700">
-          <li>使用本服務需要透過Google帳戶進行身分驗證。</li>
+          <li>購買桌布無需登入。訂閱 Premium 需要帳號。</li>
           <li>使用者有責任保持註冊資訊的準確性和最新狀態。</li>
           <li>帳戶資訊的管理責任在於使用者,即使發生第三方未經授權使用的情況,運營者也不承擔任何責任。</li>
           <li>禁止一個使用者建立多個帳戶。</li>
@@ -45,6 +45,13 @@ export function ChineseTraditionalContent() {
           <li>取消後,使用者可以繼續使用服務直到當前計費週期結束。</li>
           <li>原則上不提供退款,但在系統故障等情況下會單獨處理。</li>
         </ol>
+      </Section>
+
+      <Section title="單次購買桌布">
+        <p>每款桌布 1 美元，購買時一次付清，不自動續費。</p>
+        <p>確認付款後，可從購買成功頁面或電子郵件連結下載。</p>
+        <p>數位商品原則上不接受因個人因素提出的退換或退款。如遇重複扣款或下載問題，請將購買日期及商品名稱寄至 contact@whatif-ep.xyz。您的法定權利不受影響。</p>
+        <Link to="/legal/specified-commercial-transactions-act#refunds" className="underline">銷售與退款條款</Link>
       </Section>
 
       <Section title="第5條 (禁止事項)">
